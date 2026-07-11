@@ -1,11 +1,12 @@
 services:
   - type: web
-    name: busiada-boarding
+    name: busiada_web
     env: python
     plan: free
     branch: busiada_boarding
-    buildCommand: "pip install -r requirements.txt"
-    startCommand: "cd Busiada_Boarding && python -m gunicorn config.wsgi --bind 0.0.0.0:$PORT"
+    rootDir: Busiada_Boarding
+    buildCommand: "pip install -r ../requirements.txt"
+    startCommand: "python -m gunicorn Busiada_Boarding.config.wsgi --bind 0.0.0.0:$PORT"
     envVars:
       - key: DJANGO_DEBUG
         value: "False"
@@ -14,10 +15,8 @@ services:
       - key: DJANGO_SECRET_KEY
         generator: "secret"
       - key: DJANGO_SERVE_MEDIA
-        value: "False"
-    # deployCommand temporarily removed to isolate build issues.
-    # Re-enable after confirming the build succeeds.
-    # deployCommand: "python manage.py migrate && python manage.py collectstatic --noinput && python create_admin.py"
+        value: "True"
+    deployCommand: "python manage.py migrate --noinput && python manage.py collectstatic --noinput"
 
 databases:
   - name: busiada-boarding-db
