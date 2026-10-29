@@ -1466,12 +1466,12 @@
     <section class="site-utility-bar text-white" aria-label="School contact information and social media">
         <div class="utility-bar-inner mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 text-sm sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                {% if site_settings.phone_number %}
-                <a href="tel:{{ site_settings.phone_number_href }}" class="utility-phone-link" aria-label="Call the school at {{ site_settings.phone_number }}">
+                {% with contact_phone=site_settings.phone_number|default:'+254700000000' contact_phone_href=site_settings.phone_number_href|default:'+254700000000' %}
+                <a href="tel:{{ contact_phone_href }}" class="utility-phone-link" aria-label="Call the school at {{ contact_phone }}">
                     <svg class="utility-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h2A1.5 1.5 0 0 1 10 4.2l.8 3.2a1.5 1.5 0 0 1-.7 1.7l-1.4.9a14 14 0 0 0 5.5 5.5l.9-1.4a1.5 1.5 0 0 1 1.7-.7l3.2.8a1.5 1.5 0 0 1 1.2 1.5v2A2.5 2.5 0 0 1 18.7 20 15.7 15.7 0 0 1 4 5.5Z"/></svg>
-                    <span>{{ site_settings.phone_number }}</span>
+                    <span>{{ contact_phone }}</span>
                 </a>
-                {% endif %}
+                {% endwith %}
                 <span class="hidden items-center gap-2 md:inline-flex">
                     <svg class="utility-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 9h16M8 5v4m8-4v4M8 13h3m2 0h3M8 16h3"/></svg>
                     <span>P.O. Box 35-50404, Bumala, Busia County, Kenya</span>
@@ -1483,16 +1483,16 @@
             </div>
             <div class="utility-actions flex items-center gap-2">
                 <div class="utility-mobile-contacts" aria-label="Quick contact links">
-                    {% if site_settings.phone_number %}
-                    <a href="tel:{{ site_settings.phone_number_href }}" class="utility-mobile-contact-link" aria-label="Call the school at {{ site_settings.phone_number }}">
+                    {% with contact_phone=site_settings.phone_number|default:'+254700000000' contact_phone_href=site_settings.phone_number_href|default:'+254700000000' %}
+                    <a href="tel:{{ contact_phone_href }}" class="utility-mobile-contact-link" aria-label="Call the school at {{ contact_phone }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h2A1.5 1.5 0 0 1 10 4.2l.8 3.2a1.5 1.5 0 0 1-.7 1.7l-1.4.9a14 14 0 0 0 5.5 5.5l.9-1.4a1.5 1.5 0 0 1 1.7-.7l3.2.8a1.5 1.5 0 0 1 1.2 1.5v2A2.5 2.5 0 0 1 18.7 20 15.7 15.7 0 0 1 4 5.5Z"/></svg>
-                        <span>{{ site_settings.phone_number }}</span>
+                        <span>{{ contact_phone }}</span>
                     </a>
-                    <a href="https://wa.me/{{ site_settings.phone_number_href|cut:'+' }}" target="_blank" rel="noopener noreferrer" class="utility-mobile-contact-link" aria-label="Contact the school on WhatsApp">
+                    <a href="https://wa.me/{{ contact_phone_href|cut:'+' }}" target="_blank" rel="noopener noreferrer" class="utility-mobile-contact-link" aria-label="Contact the school on WhatsApp">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.96 9.96 0 1 0 12.04 2Zm0 18.05a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.04.8.81-2.96-.2-.31a8.09 8.09 0 1 1 6.85 3.78Zm4.44-6.06c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
                         <span>WhatsApp</span>
                     </a>
-                    {% endif %}
+                    {% endwith %}
                     <a href="mailto:info@busiadagirls.ac.ke" class="utility-mobile-contact-link" aria-label="Email the school at info@busiadagirls.ac.ke">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
                         <span>Email</span>
