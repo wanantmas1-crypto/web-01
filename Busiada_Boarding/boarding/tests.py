@@ -484,6 +484,10 @@ class PublicPagesTests(TestCase):
         html = response.content.decode()
         self.assertLess(html.index('class="site-nav'), html.index('class="site-utility-bar'))
         self.assertContains(response, 'tel:+254700000000')
+        self.assertContains(response, 'https://wa.me/254700000000')
+        self.assertContains(response, 'aria-label="Contact the school on WhatsApp"')
+        self.assertContains(response, 'mailto:info@busiadagirls.ac.ke')
+        self.assertContains(response, 'aria-label="Email the school at info@busiadagirls.ac.ke"')
 
     @patch(
         'boarding.views._safe_file_url',
