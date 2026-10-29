@@ -983,8 +983,28 @@ class NavigationMenuTests(TestCase):
         self.assertContains(response, '>Fee Payment</a>')
         self.assertContains(response, 'Events & Announcements')
         self.assertContains(response, '8-4-4 Curriculum')
-        self.assertContains(response, 'Revision Materials')
+        self.assertContains(response, '>Location</a>')
+        self.assertContains(response, '>Admission Process</a>')
+        self.assertNotContains(response, 'href="/academics/8-4-4/resources/assignments/"')
+        self.assertNotContains(response, 'href="/academics/8-4-4/resources/revision-materials/"')
+        self.assertNotContains(response, 'href="/academics/8-4-4/resources/past-kcse-papers/"')
         self.assertContains(response, 'mobile-menu-open')
+
+    def test_location_and_admission_process_pages_are_created_when_missing(self):
+        location_response = self.client.get('/page/location/')
+        admission_response = self.client.get('/page/admission-process/')
+
+        self.assertEqual(location_response.status_code, 200)
+        self.assertContains(location_response, 'Our Location')
+        self.assertContains(location_response, 'Find Busiada Girls Senior School on the map below.')
+        self.assertContains(location_response, 'title="Busiada Girls Senior School location"')
+        self.assertTrue(SitePage.objects.filter(slug='location', status='published').exists())
+
+        self.assertEqual(admission_response.status_code, 200)
+        self.assertContains(admission_response, 'Admission Process')
+        self.assertContains(admission_response, 'How to Join Grade 10')
+        self.assertContains(admission_response, 'Complete Grade 9')
+        self.assertTrue(SitePage.objects.filter(slug='admission-process', status='published').exists())
 
 
 class AcademicsPageTests(TestCase):

@@ -599,11 +599,29 @@ def site_page(request, slug):
             'gallery_categories': GalleryCategory.objects.all(),
         })
 
-    page = SitePage.objects.filter(slug=slug).prefetch_related('images', 'videos', 'documents').first()
-    page = get_object_or_404(
-        SitePage.objects.prefetch_related('images', 'videos', 'documents'),
-        slug=slug,
-    )
+    pages = SitePage.objects.prefetch_related('images', 'videos', 'documents')
+    page = pages.filter(slug=slug).first()
+    if page is None:
+        page_defaults = {
+            'location': {
+                'title': 'Our Location',
+                'category': 'About',
+                'content': '<p>Find Busiada Girls Senior School on the map below.</p>',
+                'status': 'published',
+            },
+            'admission-process': {
+                'title': 'Admission Process',
+                'category': 'Admissions',
+                'content': '',
+                'status': 'published',
+            },
+        }
+        defaults = page_defaults.get(slug)
+        if defaults is not None:
+            page, _created = SitePage.objects.get_or_create(slug=slug, defaults=defaults)
+            page = pages.get(pk=page.pk)
+        else:
+            page = get_object_or_404(pages, slug=slug)
     embed_map = None
     if slug == 'location':
         embed_map = (
