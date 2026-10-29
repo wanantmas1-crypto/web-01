@@ -24,11 +24,6 @@ class Migration(migrations.Migration):
                 'verbose_name_plural': 'Site settings',
             },
         ),
-        migrations.AddField(
-            model_name='sitepage',
-            name='sections',
-            field=models.JSONField(blank=True, default=list, help_text='Ordered list of blocks (JSON)', null=True),
-        ),
         migrations.AlterField(
             model_name='document',
             name='file',
