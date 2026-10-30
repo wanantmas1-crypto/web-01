@@ -13,8 +13,15 @@ def serve_site_page_media(request, path):
     except Http404:
         return serve(request, path, document_root=settings.BASE_DIR / 'site_pages')
 
+
+def admin_urlpatterns(path_prefix):
+    if not path_prefix:
+        return []
+    return [path(f'{path_prefix}/', admin.site.urls)]
+
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    *admin_urlpatterns(settings.ADMIN_URL_PREFIX),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),
     path('', include('boarding.urls')),
 ]

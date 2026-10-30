@@ -1,6 +1,8 @@
 from pathlib import Path
 import os
+import re
 import sys
+from django.core.exceptions import ImproperlyConfigured
 import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -77,6 +79,16 @@ else:
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
+
+ADMIN_URL_PREFIX = (
+    os.environ.get('DJANGO_ADMIN_PATH') or ('admin' if DEBUG else '')
+).strip('/')
+if ADMIN_URL_PREFIX and not (
+    DEBUG and ADMIN_URL_PREFIX == 'admin'
+) and not re.fullmatch(r'[A-Za-z0-9_-]{32,128}', ADMIN_URL_PREFIX):
+    raise ImproperlyConfigured(
+        'DJANGO_ADMIN_PATH must be a 32-128 character secret path segment.'
+    )
 
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 

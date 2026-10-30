@@ -12,11 +12,25 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
+from config.urls import admin_urlpatterns
 from .admin import SchoolAnthemAdminForm, SitePageAdminForm, SiteSettingsAdminForm
 from .models import Announcement, Document, GalleryCategory, HistoryImage, Leadership, PageImage, PageVideo, SchoolAnthem, SitePage, SiteSettings
 
 
 TEST_MEDIA_ROOT = tempfile.mkdtemp()
+
+
+class AdminUrlConfigurationTests(TestCase):
+    def test_admin_route_is_disabled_when_no_secret_path_is_configured(self):
+        self.assertEqual(admin_urlpatterns(''), [])
+
+    def test_admin_route_uses_only_the_configured_secret_path(self):
+        secret_path = 'school-admin-' + 'a' * 32
+
+        patterns = admin_urlpatterns(secret_path)
+
+        self.assertEqual(len(patterns), 1)
+        self.assertEqual(patterns[0].pattern._route, f'{secret_path}/')
 
 
 class RichTextAdminFormTests(TestCase):
