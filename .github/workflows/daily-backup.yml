@@ -1,0 +1,54 @@
+name: Daily encrypted backup
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: busiada-daily-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+      BACKUP_EMAIL_TO: ${{ vars.BACKUP_EMAIL_TO }}
+      BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
+      BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET || 'school-backups' }}
+      BACKUP_RETENTION_DAYS: "30"
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: "587"
+
+    steps:
+      - name: Check out backup script
+        uses: actions/checkout@v4
+        with:
+          ref: busiada_boarding
+          path: backup-source
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backup tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes age postgresql-client
+          python -m pip install --disable-pip-version-check requests
+
+      - name: Create, encrypt, store, and notify
+        run: python backup-source/scripts/daily_backup.py
