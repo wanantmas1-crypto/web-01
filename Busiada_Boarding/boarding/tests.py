@@ -342,7 +342,7 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, page.title)
         self.assertContains(response, 'Welcome to the homepage.')
 
-    def test_footer_photo_highlights_only_shows_uploaded_photos(self):
+    def test_home_photo_highlights_follow_principal_message_and_use_blue_theme(self):
         page = SitePage.objects.create(
             slug='home',
             title='Home',
@@ -362,13 +362,23 @@ class PublicPagesTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Photo Highlights')
         self.assertContains(response, 'Moments from Busiada Girls School')
-        self.assertContains(response, 'Photos are uploaded and managed by the school administrator.')
-        self.assertContains(response, 'Uploaded by Admin', count=1)
+        self.assertContains(response, 'class="home-photo-highlights')
+        self.assertContains(response, 'bg-[#164785]')
+        self.assertNotContains(response, 'Uploaded by Admin')
+        self.assertNotContains(response, 'uploaded and managed by the school administrator')
         self.assertNotContains(response, 'Upload Photo')
         self.assertContains(response, '/media/school-celebration.jpg')
+        body = response.content.decode()
+        self.assertLess(body.index('principal-signature'), body.index('class="home-photo-highlights'))
+        self.assertLess(body.index('class="home-photo-highlights'), body.index('Services We Offer'))
+        footer = body[body.index('<footer'):]
+        self.assertNotIn('Photo Highlights', footer)
+        self.assertNotIn('photo-highlights-grid', footer)
+        self.assertNotIn('School Updates', footer)
+        self.assertNotIn('View Announcements', footer)
         self.assertNotContains(response, '<h3 class="footer-heading font-semibold text-white">Contact Us</h3>', html=False)
 
-    def test_footer_photo_highlights_is_hidden_without_uploaded_photos(self):
+    def test_home_photo_highlights_are_hidden_without_uploaded_photos(self):
         SitePage.objects.create(
             slug='home',
             title='Home',
@@ -481,7 +491,6 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, 'principal-portrait')
         self.assertContains(response, 'principal-signature')
         self.assertContains(response, 'href="/contact/"')
-        self.assertContains(response, 'View Announcements')
         self.assertContains(response, 'Principal portrait placeholder')
         self.assertContains(response, 'home-map-frame')
         self.assertNotContains(response, 'Photo Highlights')

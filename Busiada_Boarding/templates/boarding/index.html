@@ -37,6 +37,26 @@
         @media (max-width: 640px) {
             .landing-page-heading { font-size: clamp(2.5rem, 11vw, 3.5rem); }
         }
+        .home-photo-highlights { animation: photo-highlights-enter .65s ease-out both; }
+        .photo-highlights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+        .photo-highlight-item { overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 1rem; background: #1E5AA8; animation: photo-highlight-enter .55s ease-out backwards; transition: transform .25s ease, box-shadow .25s ease; }
+        .photo-highlight-item:nth-child(2) { animation-delay: .1s; }
+        .photo-highlight-item:nth-child(3) { animation-delay: .2s; }
+        .photo-highlight-item:nth-child(4) { animation-delay: .3s; }
+        .photo-highlight-item:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 12px 24px rgba(0,0,0,.2); }
+        .photo-highlight-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .45s ease; }
+        .photo-highlight-item:hover .photo-highlight-image { transform: scale(1.06); }
+        @keyframes photo-highlights-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes photo-highlight-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (min-width: 768px) {
+            .photo-highlights-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .home-photo-highlights,
+            .photo-highlight-item { animation: none; transition: none; }
+            .photo-highlight-item:hover,
+            .photo-highlight-item:hover .photo-highlight-image { transform: none; }
+        }
     </style>
     <div class="absolute inset-0 bg-[#2D63B8]">
         {% if hero_video_url %}
@@ -196,6 +216,29 @@
         </div>
     </div>
 </section>
+
+{% if photo_highlights %}
+<section class="home-photo-highlights relative overflow-hidden bg-[#164785] py-14 text-white sm:py-16" aria-labelledby="photo-highlights-title">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#1E5AA8] via-[#164785] to-[#123965]" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 text-center sm:mb-10">
+            <p class="mb-2 text-sm font-semibold uppercase tracking-[0.24em] text-blue-100">Life at Busiada</p>
+            <h2 id="photo-highlights-title" class="flex items-center justify-center gap-3 text-2xl font-bold text-white sm:text-3xl">
+                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                Photo Highlights
+            </h2>
+            <p class="mt-2 text-sm text-blue-100 sm:text-base">Moments from Busiada Girls School</p>
+        </div>
+        <div class="photo-highlights-grid">
+            {% for photo in photo_highlights %}
+            <article class="photo-highlight-item">
+                <img class="photo-highlight-image" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy">
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 
 <!-- Services We Offer Section -->
 <section class="relative overflow-hidden bg-[#F8FAFC] py-20">

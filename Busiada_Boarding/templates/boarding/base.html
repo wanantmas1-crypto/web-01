@@ -345,25 +345,8 @@
         .footer-contact-list { display: grid; gap: 0.7rem; }
         .footer-contact-item { display: flex; align-items: flex-start; gap: 0.7rem; color: rgba(255,255,255,0.84); font-size: 0.92rem; line-height: 1.5; }
         .footer-contact-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.14); color: #ffffff; flex-shrink: 0; }
-        .photo-highlights-card { grid-column: 1 / -1; animation: photo-highlights-enter .65s ease-out both; }
-        .photo-highlights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-        .photo-highlight-item { overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: .9rem; background: rgba(30,90,168,.62); animation: photo-highlight-enter .55s ease-out backwards; transition: transform .25s ease, box-shadow .25s ease; }
-        .photo-highlight-item:nth-child(2) { animation-delay: .1s; }
-        .photo-highlight-item:nth-child(3) { animation-delay: .2s; }
-        .photo-highlight-item:nth-child(4) { animation-delay: .3s; }
-        .photo-highlight-item:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 12px 24px rgba(0,0,0,.2); }
-        .photo-highlight-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .45s ease; }
-        .photo-highlight-item:hover .photo-highlight-image { transform: scale(1.06); }
-        .photo-highlight-placeholder { display: flex; aspect-ratio: 4 / 3; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; color: rgba(255,255,255,.9); font-size: .9rem; font-weight: 600; }
-        .photo-highlight-placeholder i { color: #fff; font-size: 1.5rem; }
-        .photo-highlight-caption { padding: .5rem .65rem; color: rgba(255,255,255,.82); font-size: .75rem; text-align: center; }
-        .photo-highlights-note { color: rgba(255,255,255,.68); font-size: .75rem; text-align: center; }
-        @keyframes photo-highlights-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes photo-highlight-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
         @media (min-width: 768px) {
             .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-            .photo-highlights-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
         }
         @media (max-width: 767.98px) {
             .site-footer-mobile {
@@ -393,12 +376,6 @@
                 width: 1.8rem;
                 height: 1.8rem;
             }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .photo-highlights-card,
-            .photo-highlight-item { animation: none; transition: none; }
-            .photo-highlight-item:hover,
-            .photo-highlight-item:hover .photo-highlight-image { transform: none; }
         }
         .site-nav { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; }
         .site-nav.scrolled { box-shadow: 0 4px 20px rgba(28, 71, 127, 0.2); }
@@ -1562,38 +1539,6 @@
 
     <footer class="site-footer-mobile bg-[#1C477F] text-white py-3 sm:py-4">
         <div class="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-            <div class="footer-grid">
-                <div class="footer-card">
-                    <h3 class="footer-heading font-semibold text-white">School Updates</h3>
-                    <p class="footer-small text-white/70">Explore the latest school announcements or get in touch with our team.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <a href="{% url 'announcements' %}" class="inline-flex w-fit items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">View Announcements</a>
-                        <a href="{% url 'contact_page' %}" class="inline-flex w-fit items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Contact Us</a>
-                    </div>
-                </div>
-
-                {% if photo_highlights %}
-                <section class="footer-card photo-highlights-card" aria-labelledby="photo-highlights-title">
-                    <div class="text-center">
-                        <h2 id="photo-highlights-title" class="footer-heading flex items-center justify-center gap-2 font-semibold text-white">
-                            <i class="fa-solid fa-camera" aria-hidden="true"></i>
-                            Photo Highlights
-                        </h2>
-                        <p class="footer-small mt-1 text-white/80">Moments from Busiada Girls School</p>
-                    </div>
-                    <div class="photo-highlights-grid">
-                        {% for photo in photo_highlights %}
-                        <article class="photo-highlight-item">
-                            <img class="photo-highlight-image" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy">
-                            <p class="photo-highlight-caption">Uploaded by Admin</p>
-                        </article>
-                        {% endfor %}
-                    </div>
-                    <p class="photo-highlights-note">Photos are uploaded and managed by the school administrator.</p>
-                </section>
-                {% endif %}
-            </div>
-
             <div class="mt-3 border-t border-white/10 pt-3 text-center text-[0.72rem] text-white/60">
                 © 2026 Busiada Girls Senior School. All Rights Reserved.
             </div>
