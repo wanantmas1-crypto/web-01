@@ -6,13 +6,11 @@ def photo_highlights(request):
     if request.path != '/':
         return {'photo_highlights': []}
 
-    home_page = SitePage.objects.filter(slug='home').first()
+    gallery_page = SitePage.objects.filter(slug='school-gallery').first()
     photos = []
 
-    if home_page:
-        for image in home_page.images.exclude(
-            category__slug='why-parents-choose-us'
-        ).order_by('order', 'uploaded_at'):
+    if gallery_page:
+        for image in gallery_page.images.order_by('order', 'uploaded_at'):
             src = image.display_url()
             if src:
                 photos.append({

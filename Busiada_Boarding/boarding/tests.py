@@ -562,14 +562,19 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, 'Welcome to the homepage.')
 
     def test_home_photo_highlights_follow_principal_message_and_use_blue_theme(self):
-        page = SitePage.objects.create(
+        SitePage.objects.create(
             slug='home',
             title='Home',
             content='<p>Welcome to the homepage.</p>',
             status='published',
         )
+        gallery_page = SitePage.objects.create(
+            slug='school-gallery',
+            title='Busiada in Pictures',
+            status='published',
+        )
         PageImage.objects.create(
-            page=page,
+            page=gallery_page,
             title='School celebration',
             image='pages/school-celebration.jpg',
             order=1,
@@ -588,8 +593,22 @@ class PublicPagesTests(TestCase):
         self.assertNotContains(response, 'Upload Photo')
         self.assertContains(response, '/media/school-celebration.jpg')
         body = response.content.decode()
-        self.assertLess(body.index('principal-signature'), body.index('class="home-photo-highlights'))
-        self.assertLess(body.index('class="home-photo-highlights'), body.index('Services We Offer'))
+        content_markers = [
+            'landing-page-heading',
+            '<!-- Motto / Identity Section -->',
+            'principal-signature',
+            '<!-- Why Parents Choose Us Section -->',
+            'class="home-photo-highlights',
+            '<!-- Services We Offer Section -->',
+            'Curriculum pathways',
+            'Co-Curricular & Talent Development',
+            'Learner Support Services',
+            'Parental & Stakeholder Engagement',
+            'Additional Value-Added Services',
+            'Find Us — Our Location',
+        ]
+        marker_positions = [body.index(marker) for marker in content_markers]
+        self.assertEqual(marker_positions, sorted(marker_positions))
         footer = body[body.index('<footer'):]
         self.assertNotIn('Photo Highlights', footer)
         self.assertNotIn('photo-highlights-grid', footer)
@@ -612,18 +631,28 @@ class PublicPagesTests(TestCase):
         self.assertNotContains(response, 'Upload Photo')
 
     def test_home_photo_highlights_rotate_all_images_and_link_to_school_gallery(self):
-        page = SitePage.objects.create(
+        SitePage.objects.create(
             slug='home',
             title='Home',
             status='published',
         )
+        gallery_page = SitePage.objects.create(
+            slug='school-gallery',
+            title='Busiada in Pictures',
+            status='published',
+        )
         for index in range(6):
             PageImage.objects.create(
-                page=page,
+                page=gallery_page,
                 title=f'Campus moment {index + 1}',
                 image=f'pages/campus-{index + 1}.jpg',
                 order=index,
             )
+        PageImage.objects.create(
+            page=SitePage.objects.get(slug='home'),
+            title='Homepage-only image',
+            image='pages/home-only.jpg',
+        )
 
         with patch.object(
             PageImage,
@@ -637,10 +666,20 @@ class PublicPagesTests(TestCase):
         self.assertEqual(len(response.context['photo_highlights']), 6)
         self.assertContains(response, 'id="photo-highlights-data"', html=False)
         self.assertContains(response, '/media/pages/campus-6.jpg')
-        self.assertEqual(response.content.count(b'class="photo-highlight-link"'), 4)
+        self.assertNotIn(
+            'Homepage-only image',
+            [photo['alt'] for photo in response.context['photo_highlights']],
+        )
+        self.assertEqual(response.content.count(b'class="photo-highlight-link"'), 1)
         self.assertContains(response, 'href="/school-gallery/"')
         self.assertContains(response, 'Explore the full gallery')
-        self.assertContains(response, 'window.setInterval(rotateImages, 7000)')
+        self.assertIn(
+            b'window.setInterval(() => showImage(activeIndex + 1), 6500)',
+            response.content,
+        )
+        self.assertContains(response, 'data-photo-highlight-previous')
+        self.assertContains(response, 'data-photo-highlight-next')
+        self.assertEqual(response.content.count(b'data-photo-highlight-dot='), 6)
         self.assertContains(response, 'prefers-reduced-motion: reduce')
         self.assertContains(response, "section.addEventListener('mouseenter', stopRotation)")
         self.assertContains(response, "section.addEventListener('focusin', stopRotation)")
