@@ -294,6 +294,16 @@
                 {% for vid in page.videos.all %}
                 <article class="video-card reveal-on-scroll" role="listitem">
                     <div class="video-card__media">
+                        {% if vid.external_url %}
+                        <a href="{{ vid.external_url }}" target="_blank" rel="noopener noreferrer" aria-label="Watch {{ vid.title|default:'video' }}">
+                            {% if vid.thumbnail_image_url %}
+                            <img src="{{ vid.thumbnail_image_url }}" alt="{{ vid.title|default:'Video thumbnail' }}" loading="lazy">
+                            {% else %}
+                            <div class="video-card__placeholder" aria-hidden="true"><i class="fa-solid fa-film"></i></div>
+                            {% endif %}
+                            <span class="video-card__overlay"><i class="fa-solid fa-circle-play" aria-hidden="true"></i></span>
+                        </a>
+                        {% else %}
                         <video controls preload="metadata" playsinline muted loop class="video-card__video">
                             <source src="{{ vid.video.url }}" type="video/mp4" />
                             Your browser does not support the video tag.
@@ -301,6 +311,7 @@
                         <div class="video-card__overlay">
                             <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
                         </div>
+                        {% endif %}
                     </div>
                     <div class="video-card__info">
                         <h3 class="video-card__title">{{ vid.title|default:'Video' }}</h3>
@@ -379,6 +390,9 @@
             display: block;
             background: #000;
         }
+        .video-card__media > a { position: relative; display: block; width: 100%; height: 100%; }
+        .video-card__media > a img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .video-card__placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: #fff; background: linear-gradient(120deg, #1E3A5F, #152A45); font-size: 2rem; }
         .video-card__overlay {
             position: absolute;
             inset: 0;

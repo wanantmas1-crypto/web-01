@@ -3,10 +3,23 @@ from django.contrib import admin
 from django import forms
 from django.utils.text import slugify
 from django.core.files.base import ContentFile
+import logging
 import time
+from django.contrib import messages
+from django.db import router, transaction
 from .models import Inquiry, SitePage, PageImage, PageVideo, Document, Announcement, HistoryImage, SchoolAnthem, GalleryCategory, Leadership
 from .models import SiteSettings
-from .validators import compress_image, get_file_size_display
+from .validators import (
+    compress_image,
+    get_file_size_display,
+    validate_document_file_size,
+    validate_image_file_size,
+    validate_logo_file_size,
+    validate_video_file_size,
+)
+
+
+logger = logging.getLogger(__name__)
 
 
 class RichTextAdminForm(forms.ModelForm):
@@ -40,6 +53,8 @@ class RichTextAdminForm(forms.ModelForm):
 
 class SitePageAdminForm(RichTextAdminForm):
     rich_text_fields = ('content',)
+    featured_image = forms.ImageField(required=False, validators=[validate_image_file_size])
+    background_image = forms.ImageField(required=False, validators=[validate_image_file_size])
 
     class Meta:
         model = SitePage
@@ -108,6 +123,8 @@ class SitePageAdminForm(RichTextAdminForm):
 
 class SiteSettingsAdminForm(RichTextAdminForm):
     rich_text_fields = ('principal_message',)
+    logo = forms.ImageField(required=False, validators=[validate_logo_file_size])
+    principal_image = forms.ImageField(required=False, validators=[validate_image_file_size])
 
     class Meta:
         model = SiteSettings
@@ -126,6 +143,42 @@ class SchoolAnthemAdminForm(RichTextAdminForm):
     class Meta:
         model = SchoolAnthem
         fields = '__all__'
+
+
+class PageImageInlineForm(forms.ModelForm):
+    image = forms.ImageField(validators=[validate_image_file_size])
+
+
+class PageVideoInlineForm(forms.ModelForm):
+    video = forms.FileField(
+        required=False,
+        validators=[validate_video_file_size],
+        help_text='Optional; use a hosted video link for large files.',
+    )
+    external_url = forms.URLField(
+        required=False,
+        help_text='Hosted video link. External videos are displayed as clickable thumbnails.',
+    )
+    thumbnail_url = forms.URLField(
+        required=False,
+        help_text='Optional thumbnail image URL for non-YouTube links. YouTube thumbnails are automatic.',
+    )
+
+
+class DocumentInlineForm(forms.ModelForm):
+    file = forms.FileField(validators=[validate_document_file_size])
+
+
+class DocumentAdminForm(forms.ModelForm):
+    file = forms.FileField(validators=[validate_document_file_size])
+
+
+class AnnouncementAdminForm(forms.ModelForm):
+    image = forms.ImageField(required=False, validators=[validate_image_file_size])
+
+
+class LeadershipAdminForm(forms.ModelForm):
+    portrait = forms.ImageField(required=False, validators=[validate_image_file_size])
 
 
 @admin.register(Inquiry)
@@ -159,6 +212,7 @@ class GalleryCategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Leadership)
 class LeadershipAdmin(admin.ModelAdmin):
+    form = LeadershipAdminForm
     list_display = ['name', 'position', 'role_category', 'is_active', 'order']
     list_filter = ['role_category', 'is_active']
     search_fields = ['name', 'position', 'description']
@@ -183,6 +237,7 @@ class LeadershipAdmin(admin.ModelAdmin):
 
 class PageImageInline(admin.TabularInline):
     model = PageImage
+    form = PageImageInlineForm
     fk_name = 'page'
     template = 'admin/edit_inline/tabular.html'
     extra = 0
@@ -206,11 +261,15 @@ class PageImageInline(admin.TabularInline):
 
 class PageVideoInline(admin.TabularInline):
     model = PageVideo
+    form = PageVideoInlineForm
     fk_name = 'page'
     template = 'admin/edit_inline/tabular.html'
-    verbose_name_plural = 'Videos (first ordered video on Home takes priority over homepage images and is used as the hero background)'
+    verbose_name_plural = 'Videos (paste hosted links for large videos; external links show as thumbnails. The first Home video takes priority over homepage images.)'
     extra = 0
-    fields = ['title', 'caption', 'description', 'video', 'order', 'uploaded_at', 'updated_at', 'uploaded_by']
+    fields = [
+        'title', 'caption', 'description', 'video', 'external_url',
+        'thumbnail_url', 'order', 'uploaded_at', 'updated_at', 'uploaded_by',
+    ]
     readonly_fields = ['uploaded_at', 'updated_at', 'uploaded_by']
     ordering = ['order', 'uploaded_at']
     
@@ -226,6 +285,7 @@ class PageVideoInline(admin.TabularInline):
 
 class DocumentInline(admin.TabularInline):
     model = Document
+    form = DocumentInlineForm
     fk_name = 'page'
     template = 'admin/edit_inline/tabular.html'
     extra = 0
@@ -259,7 +319,7 @@ class SitePageAdmin(admin.ModelAdmin):
         ('Content', {
             'fields': ('content', 'featured_image', 'background_image', 'sections'),
             'classes': ('wide',),
-            'description': 'featured_image is used in page galleries and carousels. background_image is used as the page background. On student-life pages, featured_image is an optional hero photo and Page Images add an optional gallery; both are omitted when no media is uploaded. On the School Gallery page, assign each Page Image a category from the dropdown. Use the + icon beside Category to add a category, or manage them from Gallery categories in the admin. New categories automatically become School Gallery filters. On the School Chaplaincy page, background_image is the hero background; featured_image and multiple Page Images below create an automatically transitioning introduction slideshow, while Page Images also populate the Growing Through Connection gallery. On the Home page, uploaded Page Images are used as an automatically transitioning hero slideshow in admin order; an uploaded video takes priority, and background_image is the fallback when no hero images or video are available. To add photos to the “Why Parents Choose Us” homepage slideshow, add Page Images to Home and choose the “Why Parents Choose Us Slideshow” category; order controls the slideshow sequence. On the CBE page, add any number of Page Images titled “STEM”, “Social Sciences”, or “Arts & Sports Science” to populate each pathway gallery. STEM Laboratory and Computer Lab titles are also treated as STEM images. Images appear in their admin-defined order; pathways without uploads show no image area. On the 8-4-4 Curriculum page, upload Documents to the pages with slugs “844-assignments”, “844-revision-materials”, and “844-past-kcse-papers” to publish downloads on the matching resource pages.'
+            'description': 'featured_image is used in page galleries and carousels. background_image is used as the page background. On student-life pages, featured_image is an optional hero photo and Page Images add an optional gallery; both are omitted when no media is uploaded. On the School Gallery page, assign each Page Image a category from the dropdown. Use the + icon beside Category to add a category, or manage them from Gallery categories in the admin. New categories automatically become School Gallery filters. On the School Chaplaincy page, background_image is the hero background; featured_image and multiple Page Images below create an automatically transitioning introduction slideshow, while Page Images also populate the Growing Through Connection gallery. On the Home page, uploaded Page Images are used as an automatically transitioning hero slideshow in admin order; the first Page Video takes priority. For large videos, paste a hosted video URL instead of uploading the video file; the website displays a clickable thumbnail. YouTube thumbnails are generated automatically; paste a thumbnail image URL for other providers. background_image is the fallback when no hero images or video are available. To add photos to the “Why Parents Choose Us” homepage slideshow, add Page Images to Home and choose the “Why Parents Choose Us Slideshow” category; order controls the slideshow sequence. On the CBE page, add any number of Page Images titled “STEM”, “Social Sciences”, or “Arts & Sports Science” to populate each pathway gallery. STEM Laboratory and Computer Lab titles are also treated as STEM images. Images appear in their admin-defined order; pathways without uploads show no image area. On the 8-4-4 Curriculum page, upload Documents to the pages with slugs “844-assignments”, “844-revision-materials”, and “844-past-kcse-papers” to publish downloads on the matching resource pages.'
         }),
         ('Senior School Pathway Populations', {
             'fields': ('stem_learner_population', 'social_sciences_learner_population'),
@@ -283,9 +343,42 @@ class SitePageAdmin(admin.ModelAdmin):
         
         super().save_model(request, obj, form, change)
 
+    def save_formset(self, request, form, formset, change):
+        deleted_files = []
+        for deleted_form in formset.deleted_forms:
+            instance = deleted_form.instance
+            for field_name in ('image', 'video', 'file'):
+                field_file = getattr(instance, field_name, None)
+                if field_file and field_file.name:
+                    deleted_files.append((field_file.storage, field_file.name))
+
+        super().save_formset(request, form, formset, change)
+
+        using = router.db_for_write(formset.model)
+        for storage, name in deleted_files:
+            transaction.on_commit(
+                lambda storage=storage, name=name: self._delete_inline_media(
+                    request, storage, name
+                ),
+                using=using,
+            )
+
+    @staticmethod
+    def _delete_inline_media(request, storage, name):
+        try:
+            storage.delete(name)
+        except Exception:
+            logger.exception('Could not delete SitePage inline media from storage: %s', name)
+            messages.error(
+                request,
+                'The media record was deleted, but its stored file could not be removed. '
+                'Please contact the site administrator.',
+            )
+
 
 @admin.register(Announcement)
 class AnnouncementAdmin(admin.ModelAdmin):
+    form = AnnouncementAdminForm
     list_display = ['title', 'category', 'is_active', 'is_featured', 'is_important', 'date', 'event_date']
     list_filter = ['is_active', 'is_featured', 'is_important', 'category', 'date']
     search_fields = ['title', 'subtitle', 'content']
@@ -329,6 +422,7 @@ class AnnouncementAdmin(admin.ModelAdmin):
 
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
+    form = DocumentAdminForm
     list_display = ['title', 'page', 'uploaded_by', 'uploaded_at', 'updated_at']
     list_filter = ['uploaded_at', 'updated_at', 'page']
     search_fields = ['title', 'description']

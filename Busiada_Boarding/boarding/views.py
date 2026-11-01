@@ -239,6 +239,7 @@ def _render_student_life_page(request, slug):
             video_items.append({
                 'src': video_url,
                 'external': bool(video.external_url),
+                'thumbnail': video.thumbnail_image_url,
                 'title': video.title or 'School video',
                 'caption': video.caption,
                 'description': video.description,
@@ -281,8 +282,18 @@ def home(request):
         )
 
     page_background_image_url = _safe_file_url(getattr(page, 'background_image', None))
-    hero_video = PageVideo.objects.filter(page=page).exclude(video='').first() if page else None
-    hero_video_url = _safe_file_url(hero_video.video) if hero_video else ''
+    hero_video = (
+        PageVideo.objects.filter(page=page)
+        .filter(Q(video__gt='') | Q(external_url__gt=''))
+        .first()
+        if page else None
+    )
+    hero_video_url = (
+        _safe_file_url(hero_video.video)
+        if hero_video and not hero_video.external_url else ''
+    )
+    hero_video_link = hero_video.external_url if hero_video and hero_video.external_url else ''
+    hero_video_thumbnail_url = hero_video.thumbnail_image_url if hero_video_link else ''
     hero_images = []
     why_parents_images = []
     if page:
@@ -310,6 +321,8 @@ def home(request):
         'page': page,
         'page_background_image_url': page_background_image_url,
         'hero_video_url': hero_video_url,
+        'hero_video_link': hero_video_link,
+        'hero_video_thumbnail_url': hero_video_thumbnail_url,
         'hero_images': hero_images,
         'why_parents_images': why_parents_images,
         'gallery_items': gallery_items,

@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
+from urllib.parse import parse_qs, urlparse
 import os
 import hashlib
 import time
@@ -273,9 +275,19 @@ class PageVideo(models.Model):
     page = models.ForeignKey(SitePage, on_delete=models.CASCADE, related_name='videos')
     video = models.FileField(
         upload_to=video_upload_to,
-        validators=[validate_video_file_size]
+        validators=[validate_video_file_size],
+        blank=True,
+        null=True,
     )
-    external_url = models.URLField(blank=True, null=True, help_text='Optional external video URL (YouTube, Cloudinary, etc.)')
+    external_url = models.URLField(
+        blank=True,
+        null=True,
+        help_text='Link to a hosted video (for example YouTube or Cloudinary). External videos show as a thumbnail link.',
+    )
+    thumbnail_url = models.URLField(
+        blank=True,
+        help_text='Optional thumbnail image URL for non-YouTube links. YouTube thumbnails are generated automatically.',
+    )
     title = models.CharField(max_length=200, blank=True)
     caption = models.CharField(max_length=250, blank=True)
     description = models.TextField(blank=True)
@@ -297,6 +309,42 @@ class PageVideo(models.Model):
             return safe_file_url(self.video)
         except Exception:
             return ''
+
+    @property
+    def thumbnail_image_url(self):
+        if self.thumbnail_url:
+            return self.thumbnail_url
+        if not self.external_url:
+            return ''
+
+        parsed_url = urlparse(self.external_url)
+        hostname = (parsed_url.hostname or '').lower()
+        if hostname == 'youtu.be':
+            video_id = parsed_url.path.strip('/').split('/')[0]
+        elif hostname == 'youtube.com' or hostname.endswith('.youtube.com'):
+            if parsed_url.path == '/watch':
+                video_id = parse_qs(parsed_url.query).get('v', [''])[0]
+            elif parsed_url.path.startswith(('/embed/', '/shorts/')):
+                video_id = parsed_url.path.split('/')[2]
+            else:
+                video_id = ''
+        else:
+            video_id = ''
+
+        if video_id and re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id):
+            return f'https://img.youtube.com/vi/{video_id}/hqdefault.jpg'
+        return ''
+
+    def clean(self):
+        super().clean()
+        if not self.external_url and not self.video:
+            raise ValidationError({
+                'video': 'Upload a video file or provide a video link.',
+            })
+        if self.external_url and self.video:
+            raise ValidationError({
+                'external_url': 'Use either a video link or an uploaded file, not both.',
+            })
 
     class Meta:
         ordering = ['order', 'uploaded_at']

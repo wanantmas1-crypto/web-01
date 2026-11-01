@@ -85,9 +85,11 @@
         {% for video in video_items %}
         <article class="student-life-media-card">
           {% if video.external %}
-          <a class="student-life-external-video" href="{{ video.src }}" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z" /></svg>
-            <span>Watch video</span>
+          <a class="student-life-external-video" href="{{ video.src }}" target="_blank" rel="noopener noreferrer" aria-label="Watch {{ video.title }}">
+            {% if video.thumbnail %}
+            <img src="{{ video.thumbnail }}" alt="{{ video.title }} thumbnail" loading="lazy">
+            {% endif %}
+            <span class="student-life-external-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z" /></svg></span>
           </a>
           {% else %}
           <video class="student-life-video" controls preload="metadata" playsinline>
@@ -166,9 +168,12 @@
   .student-life-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; }
   .student-life-media-card { overflow: hidden; border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; box-shadow: 0 16px 45px -35px rgba(21,42,69,.38); }
   .student-life-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #152A45; object-fit: contain; }
-  .student-life-external-video { display: flex; min-height: 12rem; align-items: center; justify-content: center; gap: .65rem; background: linear-gradient(120deg, #1E3A5F, #152A45); color: #fff; font-weight: 600; text-decoration: none; }
+  .student-life-external-video { position: relative; display: flex; min-height: 12rem; aspect-ratio: 16 / 9; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(120deg, #1E3A5F, #152A45); color: #fff; font-weight: 600; text-decoration: none; }
   .student-life-external-video:hover { background: #152A45; color: #fff; }
-  .student-life-external-video svg { width: 1.5rem; fill: currentColor; }
+  .student-life-external-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .student-life-external-video > svg { width: 1.5rem; fill: currentColor; }
+  .student-life-external-video-play { position: absolute; display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 50%; background: rgba(15, 42, 69, .78); }
+  .student-life-external-video-play svg { width: 1.6rem; fill: currentColor; }
   .student-life-media-copy { padding: 1.2rem 1.35rem 1.4rem; }
   .student-life-media-copy h3, .student-life-document-copy h3 { margin: 0; color: #1E3A5F; font-size: 1.1rem; font-weight: 600; }
   .student-life-media-copy p, .student-life-document-copy p { margin: .4rem 0 0; color: #475569; line-height: 1.65; }

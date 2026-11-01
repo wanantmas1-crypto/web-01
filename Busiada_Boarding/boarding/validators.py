@@ -20,42 +20,35 @@ SIZE_LIMITS = {
 
 def validate_image_file_size(file_obj, max_size_mb=5):
     """Validate image file size. Default 5MB."""
+    _validate_file_size(file_obj, max_size_mb, 'Image')
+
+
+def _validate_file_size(file_obj, max_size_mb, file_type):
+    size = getattr(file_obj, 'size', None)
+    if size is None:
+        return
+
     max_bytes = max_size_mb * 1024 * 1024
-    if file_obj.size > max_bytes:
+    if size > max_bytes:
         raise ValidationError(
-            f'Image file too large. Max size is {max_size_mb}MB. '
-            f'Your file is {round(file_obj.size / 1024 / 1024, 2)}MB.'
+            f'{file_type} file too large. Max size is {max_size_mb}MB. '
+            f'Your file is {round(size / 1024 / 1024, 2)}MB.'
         )
 
 
 def validate_video_file_size(file_obj, max_size_mb=100):
     """Validate video file size. Default 100MB."""
-    max_bytes = max_size_mb * 1024 * 1024
-    if file_obj.size > max_bytes:
-        raise ValidationError(
-            f'Video file too large. Max size is {max_size_mb}MB. '
-            f'Your file is {round(file_obj.size / 1024 / 1024, 2)}MB.'
-        )
+    _validate_file_size(file_obj, max_size_mb, 'Video')
 
 
 def validate_document_file_size(file_obj, max_size_mb=50):
     """Validate document file size. Default 50MB."""
-    max_bytes = max_size_mb * 1024 * 1024
-    if file_obj.size > max_bytes:
-        raise ValidationError(
-            f'Document file too large. Max size is {max_size_mb}MB. '
-            f'Your file is {round(file_obj.size / 1024 / 1024, 2)}MB.'
-        )
+    _validate_file_size(file_obj, max_size_mb, 'Document')
 
 
 def validate_logo_file_size(file_obj, max_size_mb=2):
     """Validate logo file size. Default 2MB."""
-    max_bytes = max_size_mb * 1024 * 1024
-    if file_obj.size > max_bytes:
-        raise ValidationError(
-            f'Logo file too large. Max size is {max_size_mb}MB. '
-            f'Your file is {round(file_obj.size / 1024 / 1024, 2)}MB.'
-        )
+    _validate_file_size(file_obj, max_size_mb, 'Logo')
 
 
 def compress_image(image_file, quality=85, max_width=2000, max_height=2000):

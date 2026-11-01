@@ -63,6 +63,8 @@
         <video class="hero-background-media" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
             <source src="{{ hero_video_url }}">
         </video>
+        {% elif hero_video_link and hero_video_thumbnail_url %}
+        <img class="hero-background-media" src="{{ hero_video_thumbnail_url }}" alt="" aria-hidden="true">
         {% elif hero_images %}
         {% for image in hero_images %}
         <img
@@ -98,6 +100,9 @@
                 <div class="flex flex-wrap justify-center gap-4">
                     <a href="{% url 'site_page' slug='admission-process' %}" class="landing-cta-button inline-flex items-center justify-center gap-2 rounded-full bg-[#1E5AA8] px-8 py-3.5 font-semibold text-white shadow-lg transition hover:bg-[#164785]"><i class="fa-solid fa-file-signature text-lg" aria-hidden="true"></i>Admission Process</a>
                     <a href="{% url 'school_history' %}" class="landing-cta-button inline-flex items-center justify-center gap-2 rounded-full border border-white/60 bg-[#164785] px-8 py-3.5 font-semibold text-white transition hover:bg-[#1E5AA8]"><i class="fa-solid fa-book-open text-lg" aria-hidden="true"></i>Our History</a>
+                    {% if hero_video_link %}
+                    <a href="{{ hero_video_link }}" target="_blank" rel="noopener noreferrer" class="landing-cta-button inline-flex items-center justify-center gap-2 rounded-full border border-white/60 bg-white/15 px-8 py-3.5 font-semibold text-white transition hover:bg-white/25"><i class="fa-solid fa-circle-play text-lg" aria-hidden="true"></i>Watch School Video</a>
+                    {% endif %}
                     <a href="{% url 'contact_page' %}" class="landing-cta-button inline-flex items-center justify-center gap-2 rounded-full border border-white/60 bg-[#164785] px-8 py-3.5 font-semibold text-white transition hover:bg-[#1E5AA8]"><i class="fa-solid fa-address-book text-lg" aria-hidden="true"></i>Contact Us</a>
                 </div>
             </div>

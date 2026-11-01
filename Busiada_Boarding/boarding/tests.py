@@ -8,13 +8,30 @@ from unittest.mock import patch
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.contrib.admin.sites import AdminSite
 from django.contrib.auth import get_user_model
-from django.test import TestCase, override_settings
+from django.core.exceptions import ValidationError
+from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 from config.urls import admin_urlpatterns
-from .admin import SchoolAnthemAdminForm, SitePageAdminForm, SiteSettingsAdminForm
+from .admin import (
+    DocumentInline,
+    PageVideoInline,
+    SchoolAnthemAdminForm,
+    SitePageAdmin,
+    SitePageAdminForm,
+    SiteSettingsAdminForm,
+)
 from .models import Announcement, Document, GalleryCategory, HistoryImage, Leadership, PageImage, PageVideo, SchoolAnthem, SitePage, SiteSettings
+from .validators import (
+    validate_document_file_size,
+    validate_image_file_size,
+    validate_logo_file_size,
+    validate_video_file_size,
+)
 
 
 TEST_MEDIA_ROOT = tempfile.mkdtemp()
@@ -31,6 +48,135 @@ class AdminUrlConfigurationTests(TestCase):
 
         self.assertEqual(len(patterns), 1)
         self.assertEqual(patterns[0].pattern._route, f'{secret_path}/')
+
+
+class FileSizeValidatorTests(TestCase):
+    def test_file_size_validators_allow_unknown_size_without_type_error(self):
+        class FileWithoutKnownSize:
+            size = None
+
+        validators = (
+            validate_document_file_size,
+            validate_image_file_size,
+            validate_logo_file_size,
+            validate_video_file_size,
+        )
+        for validator in validators:
+            with self.subTest(validator=validator.__name__):
+                validator(FileWithoutKnownSize())
+
+    def test_file_size_validators_continue_rejecting_oversized_files(self):
+        class SizedFile:
+            size = 51 * 1024 * 1024
+
+        with self.assertRaises(ValidationError):
+            validate_document_file_size(SizedFile())
+
+
+class SitePageInlineMediaDeletionTests(TestCase):
+    def test_deleting_inline_media_removes_storage_file_after_database_commit(self):
+        storage = Mock()
+        deleted_instance = SimpleNamespace(
+            image=SimpleNamespace(storage=storage, name='pages/admission.jpg'),
+            video=None,
+            file=None,
+        )
+        formset = SimpleNamespace(
+            deleted_forms=[SimpleNamespace(instance=deleted_instance)],
+            model=PageImage,
+            save=Mock(),
+        )
+        request = RequestFactory().post('/')
+        site_page_admin = SitePageAdmin(SitePage, AdminSite())
+
+        with self.captureOnCommitCallbacks(execute=True):
+            site_page_admin.save_formset(request, None, formset, True)
+
+        storage.delete.assert_called_once_with('pages/admission.jpg')
+
+
+class SitePageInlineUploadValidationTests(TestCase):
+    def test_oversized_document_shows_admin_form_error_without_saving(self):
+        class OversizedUploadedFile(SimpleUploadedFile):
+            @property
+            def size(self):
+                return self._reported_size
+
+            @size.setter
+            def size(self, _value):
+                self._reported_size = 51 * 1024 * 1024
+
+        request = RequestFactory().post('/')
+        request.user = SimpleNamespace(has_perm=lambda permission: True)
+        formset_class = DocumentInline(SitePage, AdminSite()).get_formset(request)
+        formset = formset_class(
+            data={
+                'documents-TOTAL_FORMS': '1',
+                'documents-INITIAL_FORMS': '0',
+                'documents-MIN_NUM_FORMS': '0',
+                'documents-MAX_NUM_FORMS': '1000',
+                'documents-0-title': 'Oversized document',
+                'documents-0-description': '',
+            },
+            files={
+                'documents-0-file': OversizedUploadedFile(
+                    'oversized.pdf',
+                    b'not a real PDF',
+                    content_type='application/pdf',
+                ),
+            },
+            instance=SitePage(slug='admission-process', title='Admission Process'),
+            prefix='documents',
+        )
+
+        self.assertFalse(formset.is_valid())
+        self.assertIn(
+            'Document file too large. Max size is 50MB.',
+            str(formset.errors),
+        )
+        self.assertIn(
+            'Document file too large. Max size is 50MB.',
+            str(formset.forms[0]),
+        )
+        self.assertEqual(Document.objects.count(), 0)
+
+    def test_video_inline_saves_external_link_without_uploading_video(self):
+        page = SitePage.objects.create(
+            slug='video-link-page',
+            title='Video Link Page',
+        )
+        request = RequestFactory().post('/')
+        request.user = SimpleNamespace(has_perm=lambda permission: True)
+        formset_class = PageVideoInline(SitePage, AdminSite()).get_formset(request)
+        formset = formset_class(
+            data={
+                'videos-TOTAL_FORMS': '1',
+                'videos-INITIAL_FORMS': '0',
+                'videos-MIN_NUM_FORMS': '0',
+                'videos-MAX_NUM_FORMS': '1000',
+                'videos-0-title': 'Campus Tour',
+                'videos-0-caption': '',
+                'videos-0-description': '',
+                'videos-0-video': '',
+                'videos-0-external_url': 'https://youtu.be/AbCdEfGhI_1',
+                'videos-0-thumbnail_url': '',
+                'videos-0-order': '0',
+            },
+            instance=page,
+            prefix='videos',
+        )
+
+        self.assertIn('external_url', formset.form.base_fields)
+        self.assertIn('thumbnail_url', formset.form.base_fields)
+        self.assertTrue(formset.is_valid(), formset.errors)
+        video = formset.save()[0]
+
+        self.assertEqual(video.external_url, 'https://youtu.be/AbCdEfGhI_1')
+        self.assertFalse(video.video)
+        self.assertEqual(
+            video.thumbnail_image_url,
+            'https://img.youtube.com/vi/AbCdEfGhI_1/hqdefault.jpg',
+        )
 
 
 class RichTextAdminFormTests(TestCase):
@@ -543,6 +689,29 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, 'animation: hero-ken-burns 20s ease-in-out infinite alternate')
         self.assertContains(response, 'rgba(34, 79, 148, 0.1)')
         self.assertContains(response, 'Existing hero content.')
+
+    def test_home_page_shows_hosted_video_thumbnail_without_playing_video(self):
+        page = SitePage.objects.create(
+            slug='home',
+            title='Home',
+            status='published',
+        )
+        PageVideo.objects.create(
+            page=page,
+            external_url='https://youtu.be/AbCdEfGhI_1',
+            title='Campus tour',
+        )
+
+        response = self.client.get('/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            'https://img.youtube.com/vi/AbCdEfGhI_1/hqdefault.jpg',
+        )
+        self.assertContains(response, 'Watch School Video')
+        self.assertContains(response, 'href="https://youtu.be/AbCdEfGhI_1"')
+        self.assertNotContains(response, '<video class="hero-background-media"', html=False)
 
     @patch(
         'boarding.models.safe_file_url',
@@ -1344,6 +1513,31 @@ class DynamicPageImageSourceTests(TestCase):
         self.assertContains(response, '/media/')
         self.assertContains(response, 'video')
 
+    def test_dynamic_page_shows_hosted_video_thumbnail_link_only(self):
+        page = SitePage.objects.create(
+            slug='hosted-video-page',
+            title='Hosted Video Page',
+            status='published',
+        )
+        PageVideo.objects.create(
+            page=page,
+            external_url='https://videos.example.org/campus-tour',
+            thumbnail_url='https://images.example.org/campus-tour.jpg',
+            title='Campus Tour',
+        )
+
+        response = self.client.get('/page/hosted-video-page/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            '<a href="https://videos.example.org/campus-tour" target="_blank" rel="noopener noreferrer"',
+            html=False,
+        )
+        self.assertContains(response, 'src="https://images.example.org/campus-tour.jpg"', html=False)
+        self.assertNotContains(response, '<video', html=False)
+        self.assertNotContains(response, '<iframe', html=False)
+
     def test_dynamic_page_renders_media_sections_in_image_video_download_order(self):
         page = SitePage.objects.create(
             slug='media-order',
@@ -1536,3 +1730,25 @@ class DynamicPageImageSourceTests(TestCase):
         self.assertContains(response, 'Guidance for club members.')
         self.assertContains(response, document.file.url)
         self.assertContains(response, 'Downloads &amp; Documents')
+
+    def test_student_life_page_shows_external_video_thumbnail(self):
+        page = SitePage.objects.create(
+            slug='clubs-societies',
+            title='Clubs & Societies',
+            status='published',
+        )
+        PageVideo.objects.create(
+            page=page,
+            title='Robotics Showcase',
+            external_url='https://youtu.be/AbCdEfGhI_1',
+        )
+
+        response = self.client.get('/clubs-and-societies/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response,
+            'https://img.youtube.com/vi/AbCdEfGhI_1/hqdefault.jpg',
+        )
+        self.assertContains(response, 'href="https://youtu.be/AbCdEfGhI_1"')
+        self.assertNotContains(response, '<iframe', html=False)
