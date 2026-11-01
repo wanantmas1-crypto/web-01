@@ -714,29 +714,12 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, '/student-health/')
         self.assertContains(response, '/guiding-and-counselling/')
 
-    def test_homepage_pathways_icons_and_admin_managed_parent_reasons_slideshow(self):
-        page = SitePage.objects.create(
+    def test_homepage_pathways_are_button_links_with_arrows_and_icons(self):
+        SitePage.objects.create(
             slug='home',
             title='Home',
             content='<p>Welcome to the homepage.</p>',
             status='published',
-        )
-        slideshow_category = GalleryCategory.objects.get(slug='why-parents-choose-us')
-        PageImage.objects.create(
-            page=page,
-            title='School community',
-            image='pages/community.jpg',
-            external_url='https://media.example.test/community.jpg',
-            category=slideshow_category,
-            order=1,
-        )
-        PageImage.objects.create(
-            page=page,
-            title='School event',
-            image='pages/event.jpg',
-            external_url='https://media.example.test/event.jpg',
-            category=slideshow_category,
-            order=2,
         )
 
         response = self.client.get('/')
@@ -744,13 +727,15 @@ class PublicPagesTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'curriculum-pathway-844')
         self.assertContains(response, 'curriculum-pathway-cbe')
+        self.assertContains(response, 'href="/academics/8-4-4/"')
+        self.assertContains(response, 'href="/academics/2-6-3-3-3/"')
+        self.assertEqual(response.content.count(b'Explore pathway'), 2)
+        self.assertEqual(response.content.count(b'<svg class="ml-3 h-4 w-4"'), 2)
         self.assertContains(response, 'fa-futbol')
         self.assertContains(response, 'fa-people-group')
         self.assertContains(response, 'fa-hand-holding-heart')
         self.assertContains(response, 'fa-palette')
-        self.assertContains(response, 'why-parents-slide')
-        self.assertContains(response, 'https://media.example.test/community.jpg')
-        self.assertContains(response, 'https://media.example.test/event.jpg')
+        self.assertContains(response, '.why-parents-section { background: #F1F6FC; }')
         self.assertNotContains(
             response,
             'class="hero-background-media hero-background-slide',
