@@ -7,6 +7,7 @@ import logging
 import time
 from django.contrib import messages
 from django.db import router, transaction
+from django.db.models import Max
 from .models import Inquiry, SitePage, PageImage, PageVideo, Document, Announcement, HistoryImage, SchoolAnthem, GalleryCategory, Leadership
 from .models import SiteSettings
 from .validators import (
@@ -20,6 +21,22 @@ from .validators import (
 
 
 logger = logging.getLogger(__name__)
+
+
+class MultipleImageInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
+class MultipleImageField(forms.ImageField):
+    widget = MultipleImageInput
+
+    def clean(self, data, initial=None):
+        if not isinstance(data, (list, tuple)):
+            data = [data] if data else []
+        cleaned_images = []
+        for image in data:
+            cleaned_images.append(super(MultipleImageField, self).clean(image))
+        return cleaned_images
 
 
 class RichTextAdminForm(forms.ModelForm):
@@ -55,6 +72,11 @@ class SitePageAdminForm(RichTextAdminForm):
     rich_text_fields = ('content',)
     featured_image = forms.ImageField(required=False, validators=[validate_image_file_size])
     background_image = forms.ImageField(required=False, validators=[validate_image_file_size])
+    additional_images = MultipleImageField(
+        required=False,
+        validators=[validate_image_file_size],
+        help_text='Select multiple image files to add them to this page at once. You can edit captions, categories, and order in Page Images below.',
+    )
 
     class Meta:
         model = SitePage
@@ -317,7 +339,7 @@ class SitePageAdmin(admin.ModelAdmin):
             'fields': ('title', 'slug', 'category', 'status')
         }),
         ('Content', {
-            'fields': ('content', 'featured_image', 'background_image', 'sections'),
+            'fields': ('content', 'featured_image', 'background_image', 'additional_images', 'sections'),
             'classes': ('wide',),
             'description': 'featured_image is used in page galleries and carousels. background_image is used as the page background. On student-life pages, featured_image is an optional hero photo and Page Images add an optional gallery; both are omitted when no media is uploaded. On the School Gallery page, assign each Page Image a category from the dropdown. Use the + icon beside Category to add a category, or manage them from Gallery categories in the admin. New categories automatically become School Gallery filters. On the School Chaplaincy page, background_image is the hero background; featured_image and multiple Page Images below create an automatically transitioning introduction slideshow, while Page Images also populate the Growing Through Connection gallery. On the Home page, uploaded Page Images are used as an automatically transitioning hero slideshow in admin order; the first Page Video takes priority. For large videos, paste a hosted video URL instead of uploading the video file; the website displays a clickable thumbnail. YouTube thumbnails are generated automatically; paste a thumbnail image URL for other providers. background_image is the fallback when no hero images or video are available. To add photos to the “Why Parents Choose Us” homepage slideshow, add Page Images to Home and choose the “Why Parents Choose Us Slideshow” category; order controls the slideshow sequence. On the CBE page, add any number of Page Images titled “STEM”, “Social Sciences”, or “Arts & Sports Science” to populate each pathway gallery. STEM Laboratory and Computer Lab titles are also treated as STEM images. Images appear in their admin-defined order; pathways without uploads show no image area. On the 8-4-4 Curriculum page, upload Documents to the pages with slugs “844-assignments”, “844-revision-materials”, and “844-past-kcse-papers” to publish downloads on the matching resource pages.'
         }),
@@ -342,6 +364,24 @@ class SitePageAdmin(admin.ModelAdmin):
             obj.background_image = compress_image(form.files['background_image'], quality=80)
         
         super().save_model(request, obj, form, change)
+
+    def save_related(self, request, form, formsets, change):
+        images = form.cleaned_data.get('additional_images', [])
+        super().save_related(request, form, formsets, change)
+        if not images:
+            return
+
+        page = form.instance
+        last_order = page.images.aggregate(max_order=Max('order'))['max_order']
+        next_order = (last_order + 1) if last_order is not None else 0
+        for image in images:
+            PageImage.objects.create(
+                page=page,
+                image=compress_image(image, quality=85),
+                order=next_order,
+                uploaded_by=request.user,
+            )
+            next_order += 1
 
     def save_formset(self, request, form, formset, change):
         deleted_files = []

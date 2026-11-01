@@ -1,3 +1,4 @@
+import io
 import os
 import shutil
 import tempfile
@@ -13,6 +14,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
+from PIL import Image
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -96,6 +98,77 @@ class SitePageInlineMediaDeletionTests(TestCase):
 
 
 class SitePageInlineUploadValidationTests(TestCase):
+    def test_admin_can_upload_multiple_page_images_in_one_submission(self):
+        page = SitePage.objects.create(
+            slug='bulk-image-page',
+            title='Bulk Image Page',
+        )
+        admin_user = get_user_model().objects.create_superuser(
+            username='bulk-image-admin',
+            email='bulk-image-admin@example.com',
+            password='bulk-image-admin-password',
+        )
+        self.client.force_login(admin_user)
+
+        get_response = self.client.get(f'/admin/boarding/sitepage/{page.pk}/change/')
+        self.assertEqual(get_response.status_code, 200)
+        self.assertContains(get_response, 'name="additional_images"')
+        self.assertContains(get_response, 'multiple')
+
+        def image_upload(name):
+            image_data = io.BytesIO()
+            Image.new('RGB', (4, 4), color='blue').save(image_data, format='JPEG')
+            return SimpleUploadedFile(
+                name,
+                image_data.getvalue(),
+                content_type='image/jpeg',
+            )
+
+        data = {
+            'title': page.title,
+            'slug': page.slug,
+            'category': '',
+            'content': '',
+            'sections': '[]',
+            'stem_learner_population': '',
+            'social_sciences_learner_population': '',
+            'author': '',
+            'status': 'draft',
+            '_save': 'Save',
+            'images-TOTAL_FORMS': '0',
+            'images-INITIAL_FORMS': '0',
+            'images-MIN_NUM_FORMS': '0',
+            'images-MAX_NUM_FORMS': '1000',
+            'videos-TOTAL_FORMS': '0',
+            'videos-INITIAL_FORMS': '0',
+            'videos-MIN_NUM_FORMS': '0',
+            'videos-MAX_NUM_FORMS': '1000',
+            'documents-TOTAL_FORMS': '0',
+            'documents-INITIAL_FORMS': '0',
+            'documents-MIN_NUM_FORMS': '0',
+            'documents-MAX_NUM_FORMS': '1000',
+            'additional_images': [
+                image_upload('first.jpg'),
+                image_upload('second.jpg'),
+            ],
+        }
+        storage = PageImage._meta.get_field('image').storage
+        with patch.object(
+            storage,
+            'save',
+            side_effect=lambda name, content, max_length=None: f'bulk/{name}',
+        ):
+            response = self.client.post(
+                f'/admin/boarding/sitepage/{page.pk}/change/',
+                data=data,
+            )
+
+        self.assertEqual(response.status_code, 302)
+        images = list(page.images.order_by('order'))
+        self.assertEqual(len(images), 2)
+        self.assertEqual([image.order for image in images], [0, 1])
+        self.assertEqual([image.uploaded_by for image in images], [admin_user, admin_user])
+
     def test_oversized_document_shows_admin_form_error_without_saving(self):
         class OversizedUploadedFile(SimpleUploadedFile):
             @property
@@ -537,6 +610,40 @@ class PublicPagesTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, 'Photo Highlights')
         self.assertNotContains(response, 'Upload Photo')
+
+    def test_home_photo_highlights_rotate_all_images_and_link_to_school_gallery(self):
+        page = SitePage.objects.create(
+            slug='home',
+            title='Home',
+            status='published',
+        )
+        for index in range(6):
+            PageImage.objects.create(
+                page=page,
+                title=f'Campus moment {index + 1}',
+                image=f'pages/campus-{index + 1}.jpg',
+                order=index,
+            )
+
+        with patch.object(
+            PageImage,
+            'display_url',
+            autospec=True,
+            side_effect=lambda image: f'/media/{image.image.name}',
+        ):
+            response = self.client.get('/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['photo_highlights']), 6)
+        self.assertContains(response, 'id="photo-highlights-data"', html=False)
+        self.assertContains(response, '/media/pages/campus-6.jpg')
+        self.assertEqual(response.content.count(b'class="photo-highlight-link"'), 4)
+        self.assertContains(response, 'href="/school-gallery/"')
+        self.assertContains(response, 'Explore the full gallery')
+        self.assertContains(response, 'window.setInterval(rotateImages, 7000)')
+        self.assertContains(response, 'prefers-reduced-motion: reduce')
+        self.assertContains(response, "section.addEventListener('mouseenter', stopRotation)")
+        self.assertContains(response, "section.addEventListener('focusin', stopRotation)")
 
     def test_home_page_displays_services_we_offer_section(self):
         SitePage.objects.create(
@@ -1632,6 +1739,42 @@ class DynamicPageImageSourceTests(TestCase):
         self.assertContains(response, 'data-gallery-open')
         self.assertContains(response, 'New photos for this category are coming soon.')
         self.assertContains(response, 'aria-modal="true"')
+
+    @patch(
+        'boarding.views._safe_file_url',
+        side_effect=lambda image: {
+            'pages/home-highlight.jpg': '/media/pages/home-highlight.jpg',
+            'pages/gallery-photo.jpg': '/media/pages/gallery-photo.jpg',
+        }.get(getattr(image, 'name', ''), ''),
+    )
+    def test_school_gallery_includes_homepage_highlight_images(self, _safe_file_url):
+        home_page = SitePage.objects.create(
+            slug='home',
+            title='Home',
+            status='published',
+        )
+        gallery_page = SitePage.objects.create(
+            slug='school-gallery',
+            title='Busiada in Pictures',
+            status='published',
+        )
+        PageImage.objects.create(
+            page=home_page,
+            title='Homepage highlight',
+            image='pages/home-highlight.jpg',
+        )
+        PageImage.objects.create(
+            page=gallery_page,
+            title='Gallery photo',
+            image='pages/gallery-photo.jpg',
+        )
+
+        response = self.client.get('/school-gallery/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '/media/pages/home-highlight.jpg')
+        self.assertContains(response, '/media/pages/gallery-photo.jpg')
+        self.assertContains(response, 'Homepage highlight')
 
     def test_admin_can_create_categories_and_school_gallery_uses_them_as_filters(self):
         category = GalleryCategory.objects.create(

@@ -606,9 +606,23 @@ def site_page(request, slug):
             },
         )
         page = SitePage.objects.prefetch_related('images').get(pk=page.pk)
+        gallery_items = _page_gallery_items(page, include_featured=False)
+        home_page = (
+            SitePage.objects
+            .prefetch_related('images__category')
+            .filter(slug='home')
+            .first()
+        )
+        if home_page and home_page.pk != page.pk:
+            existing_sources = {item['src'] for item in gallery_items}
+            for item in _page_gallery_items(home_page, include_featured=False):
+                if item['src'] not in existing_sources:
+                    gallery_items.append(item)
+                    existing_sources.add(item['src'])
+
         return render(request, 'boarding/school_gallery.html', {
             'page': page,
-            'gallery_items': _page_gallery_items(page, include_featured=False),
+            'gallery_items': gallery_items,
             'gallery_categories': GalleryCategory.objects.all(),
         })
 

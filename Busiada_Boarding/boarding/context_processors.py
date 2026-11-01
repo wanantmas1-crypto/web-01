@@ -3,13 +3,16 @@ from .utils import safe_file_url
 
 
 def photo_highlights(request):
+    if request.path != '/':
+        return {'photo_highlights': []}
+
     home_page = SitePage.objects.filter(slug='home').first()
     photos = []
 
     if home_page:
         for image in home_page.images.exclude(
             category__slug='why-parents-choose-us'
-        ).order_by('order', 'uploaded_at')[:4]:
+        ).order_by('order', 'uploaded_at'):
             src = image.display_url()
             if src:
                 photos.append({
