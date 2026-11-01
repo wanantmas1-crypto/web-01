@@ -798,6 +798,8 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, 'class="utility-mobile-contact-link" aria-label="Call the school at +254700000000"')
         self.assertContains(response, 'aria-label="Contact the school on WhatsApp"')
         self.assertContains(response, 'class="utility-social-link" aria-label="Contact the school on WhatsApp"')
+        self.assertContains(response, 'class="utility-social-link utility-desktop-whatsapp-link" aria-label="Contact the school on WhatsApp"')
+        self.assertContains(response, '.utility-desktop-whatsapp-link { display: none; }')
         self.assertContains(response, 'mailto:info@busiadagirls.ac.ke')
         self.assertContains(response, 'aria-label="Email the school at info@busiadagirls.ac.ke"')
         self.assertContains(response, 'class="utility-social-link" aria-label="Email the school at info@busiadagirls.ac.ke"')
