@@ -630,7 +630,7 @@ class PublicPagesTests(TestCase):
         self.assertNotContains(response, 'Photo Highlights')
         self.assertNotContains(response, 'Upload Photo')
 
-    def test_home_photo_highlights_rotate_all_images_and_link_to_school_gallery(self):
+    def test_home_photo_highlights_scroll_all_gallery_images_continuously(self):
         SitePage.objects.create(
             slug='home',
             title='Home',
@@ -664,25 +664,28 @@ class PublicPagesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.context['photo_highlights']), 6)
-        self.assertContains(response, 'id="photo-highlights-data"', html=False)
-        self.assertContains(response, '/media/pages/campus-6.jpg')
+        self.assertContains(response, 'data-photo-highlight-track')
+        self.assertEqual(response.content.count(b'class="photo-highlight-link"'), 12)
+        self.assertEqual(response.content.count(b'class="photo-highlight-image"'), 12)
+        self.assertEqual(response.content.count(b'/media/pages/campus-6.jpg'), 2)
         self.assertNotIn(
             'Homepage-only image',
             [photo['alt'] for photo in response.context['photo_highlights']],
         )
-        self.assertEqual(response.content.count(b'class="photo-highlight-link"'), 1)
         self.assertContains(response, 'href="/school-gallery/"')
-        self.assertContains(response, 'Explore the full gallery')
+        self.assertContains(response, 'View Full Gallery')
+        self.assertContains(response, 'height: 245px')
+        self.assertContains(response, 'width: 245px; height: 180px')
         self.assertIn(
-            b'window.setInterval(() => showImage(activeIndex + 1), 6500)',
+            b'@keyframes photo-highlights-scroll { to { transform: translateX(-50%); } }',
             response.content,
         )
-        self.assertContains(response, 'data-photo-highlight-previous')
-        self.assertContains(response, 'data-photo-highlight-next')
-        self.assertEqual(response.content.count(b'data-photo-highlight-dot='), 6)
-        self.assertContains(response, 'prefers-reduced-motion: reduce')
-        self.assertContains(response, "section.addEventListener('mouseenter', stopRotation)")
-        self.assertContains(response, "section.addEventListener('focusin', stopRotation)")
+        self.assertIn(
+            b'section.classList.toggle(\'is-visible\', entry.isIntersecting)',
+            response.content,
+        )
+        self.assertIn(b'photoSet.getBoundingClientRect().width / 24', response.content)
+        self.assertNotContains(response, "section.addEventListener('mouseenter', stopRotation)")
 
     def test_home_page_displays_services_we_offer_section(self):
         SitePage.objects.create(

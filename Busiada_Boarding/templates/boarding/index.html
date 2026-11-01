@@ -38,29 +38,24 @@
             .landing-page-heading { font-size: clamp(2.5rem, 11vw, 3.5rem); }
         }
         .home-photo-highlights { animation: photo-highlights-enter .65s ease-out both; }
-        .photo-highlights-carousel { position: relative; width: min(100%, 58rem); margin-inline: auto; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 1.25rem; background: #1E5AA8; box-shadow: 0 24px 60px rgba(5,24,54,.28); }
-        .photo-highlight-link { position: relative; display: block; overflow: hidden; }
-        .photo-highlight-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; opacity: 1; transition: opacity .8s ease, transform 7s ease; }
-        .photo-highlight-image.is-changing { opacity: .2; transform: scale(1.035); }
+        .photo-highlights-viewport { width: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 1.25rem; background: #1E5AA8; box-shadow: 0 24px 60px rgba(5,24,54,.28); }
+        .photo-highlight-track { display: flex; width: max-content; transform: translateX(0); }
+        .home-photo-highlights.is-visible .photo-highlight-track { animation: photo-highlights-scroll var(--photo-highlight-duration, 80s) linear infinite; will-change: transform; }
+        .photo-highlight-set { display: flex; flex: 0 0 auto; gap: 1.25rem; padding-right: 1.25rem; }
+        .photo-highlight-link { display: block; width: 340px; height: 245px; flex: 0 0 auto; overflow: hidden; border-radius: .75rem; }
+        .photo-highlight-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 8s ease; }
+        .photo-highlight-link:hover .photo-highlight-image { transform: scale(1.04); }
         .photo-highlight-link:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
-        .photo-highlight-caption { position: absolute; inset: auto 0 0; padding: 3.5rem 1.25rem 1.25rem; color: #fff; background: linear-gradient(transparent, rgba(5,24,54,.78)); font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
-        .photo-highlight-control { position: absolute; z-index: 1; top: 50%; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; transform: translateY(-50%); border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(15,42,69,.68); color: #fff; cursor: pointer; transition: background-color .2s ease; }
-        .photo-highlight-control:hover, .photo-highlight-control:focus-visible { background: #1E5AA8; outline: 2px solid #fff; outline-offset: 2px; }
-        .photo-highlight-control-previous { left: .75rem; }
-        .photo-highlight-control-next { right: .75rem; }
-        .photo-highlight-pagination { display: flex; justify-content: center; gap: .55rem; margin-top: 1rem; }
-        .photo-highlight-dot { width: .65rem; height: .65rem; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.45); cursor: pointer; transition: width .25s ease, background-color .25s ease; }
-        .photo-highlight-dot[aria-current="true"] { width: 1.7rem; background: #fff; }
         .photo-highlight-cta { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .5rem; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; padding: .65rem 1rem; color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
         .photo-highlight-cta:hover, .photo-highlight-cta:focus-visible { background: rgba(255,255,255,.15); color: #fff; }
         @keyframes photo-highlights-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes photo-highlights-scroll { to { transform: translateX(-50%); } }
         @media (max-width: 560px) {
-            .photo-highlight-control { width: 2.35rem; height: 2.35rem; }
-            .photo-highlight-caption { padding: 2.75rem .9rem .9rem; font-size: .9rem; }
+            .photo-highlight-set { gap: .85rem; padding-right: .85rem; }
+            .photo-highlight-link { width: 245px; height: 180px; }
         }
         @media (prefers-reduced-motion: reduce) {
             .home-photo-highlights { animation: none; }
-            .photo-highlight-image { transition: none; }
         }
     </style>
     <div class="absolute inset-0 bg-[#2D63B8]">
@@ -298,129 +293,52 @@
             </h2>
             <p class="mt-2 text-sm text-blue-100 sm:text-base">Moments from Busiada Girls School</p>
         </div>
-        <div class="photo-highlights-carousel" data-photo-highlights-carousel aria-live="polite">
-            {% with photo=photo_highlights.0 %}
-            <a class="photo-highlight-link" href="{% url 'school_gallery' %}" aria-label="Open the school gallery: {{ photo.alt }}">
-                <img class="photo-highlight-image" data-photo-highlight-image src="{{ photo.src }}" alt="{{ photo.alt }}" loading="eager" decoding="async">
-                <span class="photo-highlight-caption" data-photo-highlight-caption>{{ photo.alt }}</span>
-            </a>
-            {% endwith %}
-            {% if photo_highlights|length > 1 %}
-            <button type="button" class="photo-highlight-control photo-highlight-control-previous" data-photo-highlight-previous aria-label="Show previous gallery photo">
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-            </button>
-            <button type="button" class="photo-highlight-control photo-highlight-control-next" data-photo-highlight-next aria-label="Show next gallery photo">
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-            </button>
-            {% endif %}
+        <div class="photo-highlights-viewport" aria-label="Scrolling school gallery photos">
+            <div class="photo-highlight-track" data-photo-highlight-track>
+                <div class="photo-highlight-set">
+                    {% for photo in photo_highlights %}
+                    <a class="photo-highlight-link" href="{% url 'school_gallery' %}" aria-label="View gallery photo: {{ photo.alt }}">
+                        <img class="photo-highlight-image" src="{{ photo.src }}" alt="{{ photo.alt }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+                    </a>
+                    {% endfor %}
+                </div>
+                <div class="photo-highlight-set" aria-hidden="true">
+                    {% for photo in photo_highlights %}
+                    <a class="photo-highlight-link" href="{% url 'school_gallery' %}" tabindex="-1">
+                        <img class="photo-highlight-image" src="{{ photo.src }}" alt="" loading="lazy" decoding="async">
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
-        {% if photo_highlights|length > 1 %}
-        <div class="photo-highlight-pagination" role="group" aria-label="Choose a gallery photo">
-            {% for photo in photo_highlights %}
-            <button type="button" class="photo-highlight-dot" data-photo-highlight-dot="{{ forloop.counter0 }}" aria-label="Show photo {{ forloop.counter }} of {{ photo_highlights|length }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
-            {% endfor %}
-        </div>
-        {% endif %}
         <div class="mt-7 text-center">
             <a class="photo-highlight-cta" href="{% url 'school_gallery' %}">
-                Explore the full gallery
+                View Full Gallery
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
         </div>
     </div>
 </section>
-{{ photo_highlights|json_script:"photo-highlights-data" }}
-{% if photo_highlights|length > 1 %}
 <script>
     (() => {
         const section = document.querySelector('.home-photo-highlights');
-        const data = document.getElementById('photo-highlights-data');
-        const images = data ? JSON.parse(data.textContent) : [];
-        const image = section && section.querySelector('[data-photo-highlight-image]');
-        const caption = section && section.querySelector('[data-photo-highlight-caption]');
-        const dots = section ? Array.from(section.querySelectorAll('[data-photo-highlight-dot]')) : [];
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!section || !image || images.length < 2) return;
+        const track = section && section.querySelector('[data-photo-highlight-track]');
+        const photoSet = track && track.querySelector('.photo-highlight-set');
+        if (!section || !track || !photoSet) return;
 
-        let activeIndex = 0;
-        let timer = null;
-        let isRotating = false;
-
-        function preload(src) {
-            return new Promise((resolve) => {
-                const nextImage = new Image();
-                nextImage.onload = () => resolve(true);
-                nextImage.onerror = () => resolve(false);
-                nextImage.src = src;
-                if (nextImage.complete) resolve(nextImage.naturalWidth > 0);
-            });
+        function updateDuration() {
+            track.style.setProperty('--photo-highlight-duration', `${photoSet.getBoundingClientRect().width / 24}s`);
         }
 
-        function updatePagination() {
-            dots.forEach((dot, index) => {
-                dot.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
-            });
-        }
+        updateDuration();
+        window.addEventListener('resize', updateDuration, { passive: true });
 
-        async function showImage(index) {
-            if (isRotating) return;
-            isRotating = true;
-            const nextIndex = (index + images.length) % images.length;
-            if (!await preload(images[nextIndex].src)) {
-                isRotating = false;
-                return;
-            }
-            image.classList.add('is-changing');
-            window.setTimeout(() => {
-                activeIndex = nextIndex;
-                image.src = images[activeIndex].src;
-                image.alt = images[activeIndex].alt;
-                caption.textContent = images[activeIndex].alt;
-                image.classList.remove('is-changing');
-                updatePagination();
-                isRotating = false;
-            }, reducedMotion ? 0 : 400);
-        }
-
-        function startRotation() {
-            if (!timer && !document.hidden && !reducedMotion) {
-                timer = window.setInterval(() => showImage(activeIndex + 1), 6500);
-            }
-        }
-
-        function stopRotation() {
-            window.clearInterval(timer);
-            timer = null;
-        }
-
-        section.querySelector('[data-photo-highlight-previous]')?.addEventListener('click', () => {
-            stopRotation();
-            showImage(activeIndex - 1).then(startRotation);
-        });
-        section.querySelector('[data-photo-highlight-next]')?.addEventListener('click', () => {
-            stopRotation();
-            showImage(activeIndex + 1).then(startRotation);
-        });
-        dots.forEach((dot) => {
-            dot.addEventListener('click', () => {
-                stopRotation();
-                showImage(Number(dot.dataset.photoHighlightDot)).then(startRotation);
-            });
-        });
-        section.addEventListener('mouseenter', stopRotation);
-        section.addEventListener('mouseleave', startRotation);
-        section.addEventListener('focusin', stopRotation);
-        section.addEventListener('focusout', (event) => {
-            if (!section.contains(event.relatedTarget)) startRotation();
-        });
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) stopRotation();
-            else startRotation();
-        });
-        startRotation();
+        const observer = new IntersectionObserver(([entry]) => {
+            section.classList.toggle('is-visible', entry.isIntersecting);
+        }, { threshold: 0.1 });
+        observer.observe(section);
     })();
 </script>
-{% endif %}
 {% endif %}
 
 <!-- Services We Offer Section -->
