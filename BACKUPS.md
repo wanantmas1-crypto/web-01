@@ -1,9 +1,11 @@
 # Daily encrypted backups
 
 The GitHub Actions workflow creates a daily PostgreSQL custom dump and downloads
-all image, video, and raw assets in the configured Cloudinary account. It packs
-them into a gzip tar archive, encrypts the archive with `age`, uploads the
-encrypted file to a private Supabase Storage bucket, and emails a notification.
+all image, video, and raw assets in the configured Cloudinary account, including
+private and authenticated delivery types. It uses short-lived signed Cloudinary
+download URLs rather than making protected assets public. It packs the files
+into a gzip tar archive, encrypts the archive with `age`, uploads the encrypted
+file to a private Supabase Storage bucket, and emails a notification.
 Archives up to 15 MiB are attached; larger archives get a seven-day signed
 download link. Backups older than 30 days are removed after the email succeeds.
 
@@ -73,6 +75,8 @@ production without first taking a fresh backup.
 - The workflow requires GitHub Actions, a private Supabase bucket with enough
   storage quota, Cloudinary Admin API access, and Gmail SMTP app-password
   access.
+- Cloudinary's signed download URLs expire after 15 minutes and are used only
+  for the active backup job.
 - Email attachment delivery is attempted only for encrypted archives up to
   15 MiB. Larger archives remain encrypted in the private bucket and use a
   seven-day signed link.

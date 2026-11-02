@@ -3,10 +3,12 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from daily_backup import (
     cloudinary_media_path,
     database_connection,
+    download_cloudinary_media,
     make_archive,
     sha256_file,
 )
@@ -55,6 +57,82 @@ class CloudinaryMediaPathTests(unittest.TestCase):
                 {"resource_type": "image", "public_id": "school/photo", "format": "../jpg"},
                 Path("C:/tmp/media"),
             )
+
+
+class CloudinaryDownloadTests(unittest.TestCase):
+    def test_downloads_all_delivery_types_using_signed_urls(self):
+        class FakeResponse:
+            def __init__(self, status_code, payload=None, chunks=()):
+                self.status_code = status_code
+                self.payload = payload or {"resources": []}
+                self.chunks = chunks
+
+            def json(self):
+                return self.payload
+
+            def iter_content(self, chunk_size):
+                return iter(self.chunks)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        class FakeSession:
+            def __init__(self):
+                self.listed_types = []
+                self.download_urls = []
+
+            def get(self, url, **kwargs):
+                if "/resources/" in url:
+                    delivery_type = url.rsplit("/", 1)[-1]
+                    self.listed_types.append(delivery_type)
+                    resources = []
+                    if url.endswith("/image/authenticated"):
+                        resources = [
+                            {
+                                "resource_type": "image",
+                                "type": "authenticated",
+                                "public_id": "school/private-photo",
+                                "format": "jpg",
+                            }
+                        ]
+                    return FakeResponse(200, {"resources": resources})
+                self.download_urls.append(url)
+                return FakeResponse(200, chunks=(b"photo",))
+
+        fake_session = FakeSession()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            media_root = Path(temp_dir) / "media"
+            media_root.mkdir()
+            with patch(
+                "daily_backup.cloudinary.utils.private_download_url",
+                return_value="https://api.cloudinary.com/signed-download",
+            ) as signed_url:
+                manifest = download_cloudinary_media(
+                    fake_session,
+                    "test-cloud",
+                    "test-key",
+                    "test-secret",
+                    media_root,
+                )
+
+        self.assertEqual(
+            fake_session.listed_types,
+            ["upload", "private", "authenticated"] * 3,
+        )
+        self.assertEqual(
+            fake_session.download_urls,
+            ["https://api.cloudinary.com/signed-download"],
+        )
+        self.assertEqual(len(manifest), 1)
+        self.assertEqual(manifest[0]["public_id"], "school/private-photo")
+        self.assertEqual(manifest[0]["bytes"], 5)
+        signed_url.assert_called_once()
+        self.assertEqual(signed_url.call_args.args, ("school/private-photo", "jpg"))
+        self.assertEqual(signed_url.call_args.kwargs["type"], "authenticated")
+        self.assertEqual(signed_url.call_args.kwargs["resource_type"], "image")
 
 
 class ArchiveTests(unittest.TestCase):

@@ -48,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes age postgresql-client
-          python -m pip install --disable-pip-version-check requests
+          python -m pip install --disable-pip-version-check requests cloudinary==1.37.0
 
       - name: Create, encrypt, store, and notify
         run: python backup-source/scripts/daily_backup.py

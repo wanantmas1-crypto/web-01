@@ -16,12 +16,14 @@ from email.message import EmailMessage
 from pathlib import Path, PurePosixPath
 from urllib.parse import parse_qs, quote, unquote, urlsplit
 
+import cloudinary.utils
 import requests
 
 
 BACKUP_PREFIX = "busiada-backup-"
 MAX_EMAIL_ATTACHMENT_BYTES = 15 * 1024 * 1024
 DOWNLOAD_URL_TTL_SECONDS = 7 * 24 * 60 * 60
+CLOUDINARY_DOWNLOAD_URL_TTL_SECONDS = 15 * 60
 REQUEST_TIMEOUT = (15, 300)
 
 
@@ -98,64 +100,78 @@ def download_cloudinary_media(
     api_root = f"https://api.cloudinary.com/v1_1/{quote(cloud_name, safe='')}"
 
     for resource_type in ("image", "video", "raw"):
-        cursor = None
-        while True:
-            params: dict[str, str | int] = {"max_results": 500}
-            if cursor:
-                params["next_cursor"] = cursor
-            response = session.get(
-                f"{api_root}/resources/{resource_type}/upload",
-                params=params,
-                auth=(api_key, api_secret),
-                timeout=REQUEST_TIMEOUT,
-            )
-            if response.status_code != 200:
-                raise RuntimeError(
-                    f"Cloudinary asset listing failed with HTTP {response.status_code}."
+        for delivery_type in ("upload", "private", "authenticated"):
+            cursor = None
+            while True:
+                params: dict[str, str | int] = {"max_results": 500}
+                if cursor:
+                    params["next_cursor"] = cursor
+                response = session.get(
+                    f"{api_root}/resources/{resource_type}/{delivery_type}",
+                    params=params,
+                    auth=(api_key, api_secret),
+                    timeout=REQUEST_TIMEOUT,
                 )
-            payload = response.json()
-            resources = payload.get("resources")
-            if not isinstance(resources, list):
-                raise RuntimeError("Cloudinary returned an invalid asset listing.")
+                if response.status_code != 200:
+                    raise RuntimeError(
+                        f"Cloudinary asset listing failed with HTTP {response.status_code}."
+                    )
+                payload = response.json()
+                resources = payload.get("resources")
+                if not isinstance(resources, list):
+                    raise RuntimeError("Cloudinary returned an invalid asset listing.")
 
-            for resource in resources:
-                url = resource.get("secure_url")
-                if not url:
-                    raise RuntimeError("A Cloudinary asset has no downloadable secure URL.")
-                destination = cloudinary_media_path(resource, media_root)
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                try:
-                    with session.get(url, stream=True, timeout=REQUEST_TIMEOUT) as download:
-                        if download.status_code != 200:
-                            raise RuntimeError(
-                                f"Cloudinary media download failed with HTTP {download.status_code}."
-                            )
-                        with destination.open("wb") as target:
-                            for chunk in download.iter_content(chunk_size=1024 * 1024):
-                                if chunk:
-                                    target.write(chunk)
-                except requests.RequestException:
-                    raise RuntimeError("Cloudinary media download failed.") from None
+                for resource in resources:
+                    if resource.get("type", delivery_type) != delivery_type:
+                        raise RuntimeError("Cloudinary returned an asset with an unexpected delivery type.")
+                    public_id = resource.get("public_id")
+                    if not public_id:
+                        raise RuntimeError("Cloudinary returned an asset without a public ID.")
+                    url = cloudinary.utils.private_download_url(
+                        public_id,
+                        resource.get("format"),
+                        resource_type=resource_type,
+                        type=delivery_type,
+                        cloud_name=cloud_name,
+                        api_key=api_key,
+                        api_secret=api_secret,
+                        expires_at=int(datetime.now(timezone.utc).timestamp())
+                        + CLOUDINARY_DOWNLOAD_URL_TTL_SECONDS,
+                    )
+                    destination = cloudinary_media_path(resource, media_root)
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    try:
+                        with session.get(url, stream=True, timeout=REQUEST_TIMEOUT) as download:
+                            if download.status_code != 200:
+                                raise RuntimeError(
+                                    f"Cloudinary media download failed with HTTP {download.status_code}."
+                                )
+                            with destination.open("wb") as target:
+                                for chunk in download.iter_content(chunk_size=1024 * 1024):
+                                    if chunk:
+                                        target.write(chunk)
+                    except requests.RequestException:
+                        raise RuntimeError("Cloudinary media download failed.") from None
 
-                size = destination.stat().st_size
-                if size == 0:
-                    raise RuntimeError("Cloudinary returned an empty media file.")
-                manifest.append(
-                    {
-                        "resource_type": resource_type,
-                        "public_id": resource["public_id"],
-                        "format": resource.get("format", ""),
-                        "bytes": size,
-                        "path": destination.relative_to(media_root.parent).as_posix(),
-                    }
-                )
+                    size = destination.stat().st_size
+                    if size == 0:
+                        raise RuntimeError("Cloudinary returned an empty media file.")
+                    manifest.append(
+                        {
+                            "resource_type": resource_type,
+                            "public_id": public_id,
+                            "format": resource.get("format", ""),
+                            "bytes": size,
+                            "path": destination.relative_to(media_root.parent).as_posix(),
+                        }
+                    )
 
-            next_cursor = payload.get("next_cursor")
-            if next_cursor and next_cursor == cursor:
-                raise RuntimeError("Cloudinary repeated a pagination cursor.")
-            cursor = next_cursor
-            if not cursor:
-                break
+                next_cursor = payload.get("next_cursor")
+                if next_cursor and next_cursor == cursor:
+                    raise RuntimeError("Cloudinary repeated a pagination cursor.")
+                cursor = next_cursor
+                if not cursor:
+                    break
 
     return manifest
 
