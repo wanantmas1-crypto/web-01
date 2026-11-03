@@ -1,0 +1,67 @@
+name: Protect public school images
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Select this only after confirming the latest database backup and rotated Cloudinary secrets are ready.
+        required: true
+        type: choice
+        options:
+          - DO_NOT_RUN
+          - MIGRATE_PUBLIC_IMAGES
+
+permissions:
+  contents: read
+
+concurrency:
+  group: protect-public-school-images
+  cancel-in-progress: false
+
+jobs:
+  protect-images:
+    if: inputs.confirmation == 'MIGRATE_PUBLIC_IMAGES'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+
+    steps:
+      - name: Check out deployed application
+        uses: actions/checkout@v4
+        with:
+          ref: busiada_boarding
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install application dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Validate required secrets
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          required = (
+              "DATABASE_URL",
+              "CLOUDINARY_CLOUD_NAME",
+              "CLOUDINARY_API_KEY",
+              "CLOUDINARY_API_SECRET",
+          )
+          missing = [name for name in required if not os.environ.get(name)]
+          if missing:
+              print("Missing required GitHub Actions secrets: " + ", ".join(missing))
+              sys.exit(1)
+          print("Database and Cloudinary credentials are configured.")
+          PY
+
+      - name: Migrate legacy photos to private watermarked assets
+        working-directory: Busiada_Boarding
+        run: python manage.py protect_existing_images --apply
