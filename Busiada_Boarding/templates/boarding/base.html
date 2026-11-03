@@ -1557,6 +1557,12 @@
 
    <script>
 document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('contextmenu', (event) => {
+        if (event.target instanceof Element && event.target.closest('img, video, audio')) {
+            event.preventDefault();
+        }
+    });
+
     const progressBar = document.getElementById('scroll-progress');
     const morphItems = document.querySelectorAll('.site-main article, .site-main .panel-card, .site-main .content-card, .site-main .admission-process-section');
     morphItems.forEach((item) => item.classList.add('scroll-morph'));

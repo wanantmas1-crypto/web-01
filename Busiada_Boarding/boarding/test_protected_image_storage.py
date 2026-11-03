@@ -81,3 +81,22 @@ class ProtectedImageStorageTests(SimpleTestCase):
     def test_legacy_image_urls_are_not_exposed_publicly(self):
         with override_settings(IN_TESTS=False):
             self.assertEqual(ProtectedImageStorage().url("site_pages/legacy.jpg"), "")
+
+    def test_public_url_is_a_signed_private_original_not_watermarked_copy(self):
+        storage = ProtectedImageStorage()
+        with override_settings(IN_TESTS=False), patch(
+            "boarding.protected_image_storage.cloudinary.api.resource",
+            return_value={"format": "png"},
+        ) as resource, patch(
+            "boarding.protected_image_storage.signed_private_url",
+            return_value="https://example.test/clean-original.png",
+        ) as signed_url:
+            url = storage.url("protected/watermarked/abc123.jpg")
+
+        self.assertEqual(url, "https://example.test/clean-original.png")
+        resource.assert_called_once_with(
+            "protected/originals/abc123",
+            resource_type="image",
+            type="authenticated",
+        )
+        signed_url.assert_called_once_with("protected/originals/abc123", "png")

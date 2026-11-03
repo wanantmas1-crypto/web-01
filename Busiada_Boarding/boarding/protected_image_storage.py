@@ -184,10 +184,7 @@ class ProtectedImageStorage(Storage):
             if not self._local_storage.exists(name):
                 return ""
             return self._local_storage.url(name)
-        public_id, image_format = _split_protected_name(name)
-        if not public_id:
-            return ""
-        return self._url_for_id(public_id, image_format)
+        return self.original_url(name)
 
     def original_url(self, name):
         public_id, _image_format = _split_protected_name(name)

@@ -88,10 +88,12 @@ Upload a test image through Django admin and verify it appears on Cloudinary das
 
 ## Protecting Public School Photos
 
-School photo fields store the original as a private authenticated Cloudinary asset and
-create a separate watermarked private asset for public pages. Public image URLs are
-signed and expire after 15 minutes. New uploads use the watermark text
-“Busiada Girls Senior School”; branding such as the school logo is not watermarked.
+School photo fields store the original and a watermarked copy as private authenticated
+Cloudinary assets. Public image URLs are signed links to the clean original and expire
+after 15 minutes; the watermark is not displayed on the site. Branding such as the
+school logo is not watermarked. The website suppresses the browser context menu on
+images, videos, and audio as a casual deterrent, but this cannot prevent saving,
+screenshots, or other capture methods.
 
 Before deploying, set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
 `CLOUDINARY_API_SECRET` in the hosting environment. Keep these values out of source
