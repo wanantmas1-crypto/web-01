@@ -30,12 +30,8 @@ def _split_protected_name(name):
     return public_id, extension.lstrip(".").lower()
 
 
-def watermark_image(image_bytes):
-    with Image.open(io.BytesIO(image_bytes)) as source:
-        if getattr(source, "n_frames", 1) > 1:
-            raise ValueError("Animated images must be converted to a still image before upload.")
-        image = ImageOps.exif_transpose(source).convert("RGBA")
-
+def _watermark_frame(source):
+    image = ImageOps.exif_transpose(source).convert("RGBA")
     width, height = image.size
     font_size = max(14, min(48, int(width * 0.035)))
     try:
@@ -68,6 +64,34 @@ def watermark_image(image_bytes):
         stroke_width=1,
         stroke_fill=(0, 0, 0, 150),
     )
+    return image
+
+
+def watermark_image(image_bytes):
+    with Image.open(io.BytesIO(image_bytes)) as source:
+        if getattr(source, "n_frames", 1) > 1:
+            image_info = source.info.copy()
+            frames = []
+            durations = []
+            for frame_number in range(source.n_frames):
+                source.seek(frame_number)
+                frames.append(_watermark_frame(source.copy()).convert("RGB"))
+                durations.append(source.info.get("duration", 100))
+
+            output = io.BytesIO()
+            frames[0].save(
+                output,
+                format="GIF",
+                save_all=True,
+                append_images=frames[1:],
+                duration=durations,
+                loop=image_info.get("loop", 0),
+                disposal=2,
+                optimize=False,
+            )
+            return output.getvalue()
+
+        image = _watermark_frame(source)
 
     output = io.BytesIO()
     image.convert("RGB").save(output, format="JPEG", quality=88, optimize=True)

@@ -15,6 +15,23 @@ def make_test_image():
     return output.getvalue()
 
 
+def make_animated_test_image():
+    frames = [
+        Image.new("RGB", (480, 320), color=color)
+        for color in ((60, 120, 180), (180, 120, 60))
+    ]
+    output = io.BytesIO()
+    frames[0].save(
+        output,
+        format="GIF",
+        save_all=True,
+        append_images=frames[1:],
+        duration=[100, 200],
+        loop=0,
+    )
+    return output.getvalue()
+
+
 class ProtectedImageStorageTests(SimpleTestCase):
     def test_watermark_adds_visible_content_and_outputs_jpeg(self):
         source = make_test_image()
@@ -26,6 +43,24 @@ class ProtectedImageStorageTests(SimpleTestCase):
             self.assertEqual(result.format, "JPEG")
             self.assertEqual(result.size, original_pixels.size)
             self.assertIsNotNone(ImageChops.difference(original_pixels, result).getbbox())
+
+    def test_animated_images_keep_all_watermarked_frames(self):
+        source = make_animated_test_image()
+        watermarked = watermark_image(source)
+
+        with Image.open(io.BytesIO(source)) as original, Image.open(
+            io.BytesIO(watermarked)
+        ) as result:
+            self.assertEqual(result.format, "GIF")
+            self.assertEqual(result.n_frames, original.n_frames)
+            for frame_number in range(result.n_frames):
+                original.seek(frame_number)
+                result.seek(frame_number)
+                original_crop = original.convert("RGB").crop((0, 250, 480, 320))
+                result_crop = result.convert("RGB").crop((0, 250, 480, 320))
+                self.assertIsNotNone(
+                    ImageChops.difference(original_crop, result_crop).getbbox()
+                )
 
     def test_upload_stores_original_and_watermarked_copy_as_authenticated_assets(self):
         with override_settings(IN_TESTS=False), patch(
