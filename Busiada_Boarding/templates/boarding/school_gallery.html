@@ -18,6 +18,7 @@
   {% endif %}
 
   <section class="school-gallery-container school-gallery-content" aria-label="School photo gallery">
+    <p class="school-gallery-photo-notice">Photographs are provided for school-related use. Please respect the privacy of our learners and do not redistribute images without permission.</p>
     <div class="school-gallery-filters" role="group" aria-label="Filter gallery photos">
       <button type="button" class="school-gallery-filter is-active" data-gallery-filter="all" aria-pressed="true">All Photos</button>
       {% for category in gallery_categories %}
@@ -61,6 +62,7 @@
   .school-gallery-hero p:last-child { max-width: 48rem; margin: 1.1rem 0 0; color: #E2E8F0; font-size: 1.1rem; line-height: 1.8; }
   .school-gallery-intro { margin-top: 2rem; padding: 1.5rem; border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; color: #475569; line-height: 1.8; }
   .school-gallery-content { padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .school-gallery-photo-notice { margin: 0 0 1.25rem; padding: .9rem 1rem; border-left: 4px solid #2B6CB0; border-radius: .5rem; background: #EFF6FF; color: #1E3A5F; font-size: .9rem; line-height: 1.6; }
   .school-gallery-filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1.5rem; }
   .school-gallery-filter { min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid rgba(30,58,95,.14); border-radius: 999px; background: #fff; color: #1E3A5F; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
   .school-gallery-filter:hover, .school-gallery-filter:focus-visible { border-color: #2B6CB0; outline: 3px solid rgba(43,108,176,.2); outline-offset: 2px; }

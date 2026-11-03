@@ -1,3 +1,5 @@
+import re
+
 from .models import SitePage, SiteSettings
 from .utils import safe_file_url
 
@@ -26,6 +28,12 @@ def site_settings(request):
         settings = SiteSettings.objects.first()
         if settings:
             settings.principal_image_url = safe_file_url(getattr(settings, 'principal_image', None))
+            settings.principal_message_public = re.sub(
+                r'<img\b[^>]*>',
+                '',
+                settings.principal_message or '',
+                flags=re.I,
+            )
             settings.logo_url = safe_file_url(getattr(settings, 'logo', None))
             settings.phone_number_href = ''.join(
                 character for character in settings.phone_number

@@ -1611,7 +1611,7 @@ class DynamicPageImageSourceTests(TestCase):
         response = self.client.get('/page/games-sports/')
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, page_image.image.url)
+        self.assertNotContains(response, '/media/site_pages/rugby.jpg')
 
     def test_dynamic_gallery_resolves_legacy_upload_folder_by_filename(self):
         default_storage.save(
@@ -1633,8 +1633,43 @@ class DynamicPageImageSourceTests(TestCase):
         response = self.client.get('/page/legacy-sports/')
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, '/media/boarding.utils.image_upload_to/legacy-sports.jpg')
+        self.assertNotContains(response, '/media/boarding.utils.image_upload_to/legacy-sports.jpg')
         self.assertNotContains(response, '/media/site_pages/legacy-sports.jpg')
+
+    def test_dynamic_gallery_does_not_publish_external_image_urls(self):
+        page = SitePage.objects.create(
+            slug='external-gallery',
+            title='External Gallery',
+            content='<p>Gallery content.</p>',
+            status='published',
+        )
+        PageImage.objects.create(
+            page=page,
+            title='External photo',
+            external_url='https://images.example.test/student.jpg',
+        )
+
+        response = self.client.get('/page/external-gallery/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'https://images.example.test/student.jpg')
+
+    def test_dynamic_page_sections_do_not_publish_embedded_unwatermarked_images(self):
+        SitePage.objects.create(
+            slug='text-section-images',
+            title='Text Section Images',
+            sections=[{
+                'type': 'text',
+                'content': '<p>School update<img src="https://images.example.test/student.jpg"></p>',
+            }],
+            status='published',
+        )
+
+        response = self.client.get('/page/text-section-images/')
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, '<img src="https://images.example.test/student.jpg">')
+        self.assertNotContains(response, 'https://images.example.test/student.jpg')
 
     def test_dynamic_page_renders_uploaded_videos(self):
         page = SitePage.objects.create(

@@ -1,4 +1,5 @@
 import os
+import re
 from html import unescape
 from django.core.paginator import Paginator
 from django.db.models import Q
@@ -33,6 +34,25 @@ ACADEMICS_844_RESOURCES = {
 
 def _safe_file_url(field_file):
     return safe_file_url(field_file)
+
+
+def _strip_unwatermarked_images(value):
+    content = value if isinstance(value, str) else ''
+    content = re.sub(r'<svg\b[^>]*>.*?</svg\s*>', '', content, flags=re.I | re.S)
+    content = re.sub(r'<(?:img|source)\b[^>]*>', '', content, flags=re.I)
+    content = re.sub(r'</?picture\b[^>]*>', '', content, flags=re.I)
+    content = re.sub(
+        r'\s(?:srcset|poster)\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)',
+        '',
+        content,
+        flags=re.I,
+    )
+    return re.sub(
+        r'\sstyle\s*=\s*(["\']).*?url\s*\(.*?\).*?\1',
+        '',
+        content,
+        flags=re.I | re.S,
+    )
 
 
 def _page_document_links(page):
@@ -119,12 +139,23 @@ def _render_dynamic_page(request, page, template_name='boarding/site_page.html',
     featured_image_url = _safe_file_url(getattr(page, 'featured_image', None))
     featured_image_srcset = ''
     gallery_items = _gallery_items_for_page(page)
+    sections = getattr(page, 'sections', None)
+    public_sections = [
+        {
+            **section,
+            'content': _strip_unwatermarked_images(section.get('content', '')),
+        }
+        if isinstance(section, dict) and section.get('type') == 'text'
+        else section
+        for section in sections or []
+    ]
     return render(request, template_name, {
         'page': page,
         'embed_map': embed_map,
         'featured_image_url': featured_image_url,
         'featured_image_srcset': featured_image_srcset,
         'gallery_items': gallery_items,
+        'public_sections': public_sections,
     })
 
 
@@ -935,6 +966,7 @@ def school_leadership(request):
 
     return render(request, 'boarding/school_leadership.html', {
         'page': page,
+        'featured_image_url': _safe_file_url(getattr(page, 'featured_image', None)),
         'leadership_sections': sections,
     })
 

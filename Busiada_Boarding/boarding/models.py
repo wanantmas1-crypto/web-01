@@ -1,12 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.core.files.storage import default_storage
 from urllib.parse import parse_qs, urlparse
-import os
-import hashlib
-import time
-from .utils import document_upload_to, image_upload_to, safe_file_url, video_upload_to
+from .utils import anthem_audio_upload_to, document_upload_to, image_upload_to, safe_file_url, video_upload_to
+from .protected_image_storage import ProtectedImageStorage
 from .validators import (
     validate_image_file_size, validate_video_file_size, 
     validate_document_file_size, validate_logo_file_size
@@ -70,6 +67,7 @@ class SiteSettings(models.Model):
         upload_to='principals/', 
         blank=True, 
         null=True, 
+        storage=ProtectedImageStorage(),
         validators=[validate_image_file_size],
         help_text='Upload a principal portrait image (max 5MB, recommended 600x800 px)'
     )
@@ -83,12 +81,11 @@ class SiteSettings(models.Model):
                 allowed_tags = [
                     'p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'a', 'span', 'div',
                     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'code', 'pre',
-                    's', 'u', 'sub', 'sup', 'img', 'figure', 'figcaption'
+                    's', 'u', 'sub', 'sup', 'figure', 'figcaption'
                 ]
                 allowed_attrs = {
                     '*': ['class', 'style'],
                     'a': ['href', 'title', 'rel', 'target'],
-                    'img': ['src', 'alt', 'width', 'height', 'style'],
                 }
                 try:
                     self.principal_message = bleach.clean(self.principal_message, tags=allowed_tags, attributes=allowed_attrs, strip=True)
@@ -96,7 +93,12 @@ class SiteSettings(models.Model):
                     pass
             else:
                 try:
-                    self.principal_message = _basic_sanitize(self.principal_message)
+                    self.principal_message = re.sub(
+                        r'<img\b[^>]*>',
+                        '',
+                        _basic_sanitize(self.principal_message),
+                        flags=re.I,
+                    )
                 except Exception:
                     pass
         super().save(*args, **kwargs)
@@ -139,12 +141,14 @@ class SitePage(models.Model):
         upload_to='site_pages/', 
         blank=True, 
         null=True,
+        storage=ProtectedImageStorage(),
         validators=[validate_image_file_size]
     )
     background_image = models.ImageField(
         upload_to='site_pages/backgrounds/', 
         blank=True, 
         null=True,
+        storage=ProtectedImageStorage(),
         validators=[validate_image_file_size],
         help_text='Upload a background image for the page (max 5MB).'
     )
@@ -190,7 +194,7 @@ class HistoryImage(models.Model):
     year = models.CharField(max_length=10)
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
-    image = models.ImageField(upload_to='history/')
+    image = models.ImageField(upload_to='history/', storage=ProtectedImageStorage())
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -219,9 +223,14 @@ class PageImage(models.Model):
     page = models.ForeignKey(SitePage, on_delete=models.CASCADE, related_name='images')
     image = models.ImageField(
         upload_to=image_upload_to,
+        storage=ProtectedImageStorage(),
         validators=[validate_image_file_size]
     )
-    external_url = models.URLField(blank=True, null=True, help_text='Optional external image URL (Cloudinary or other CDN)')
+    external_url = models.URLField(
+        blank=True,
+        null=True,
+        help_text='Legacy external URLs are not displayed publicly. Upload an image here to apply the school watermark.',
+    )
     title = models.CharField(max_length=200, blank=True)
     caption = models.CharField(max_length=250, blank=True)
     description = models.TextField(blank=True)
@@ -244,9 +253,7 @@ class PageImage(models.Model):
         return f"Image for {self.page.title}"
 
     def display_url(self):
-        """Return an external URL if provided, otherwise resolve stored file URL."""
-        if self.external_url:
-            return self.external_url
+        """Return only the protected, watermarked upload, never an external original."""
         try:
             return safe_file_url(self.image)
         except Exception:
@@ -258,17 +265,7 @@ class PageImage(models.Model):
         verbose_name_plural = 'Page images'
 
     def srcset(self):
-        """Return a srcset string for templates (if responsive versions exist)."""
-        base_name, _ = os.path.splitext(self.image.name)
-        sizes = [320, 640, 1200]
-        parts = []
-        for w in sizes:
-            candidate = f"{base_name}_{w}w.jpg"
-            if default_storage.exists(candidate):
-                parts.append(f"{default_storage.url(candidate)} {w}w")
-        if parts:
-            return ', '.join(parts)
-        return f"{default_storage.url(self.image.name)} {self.image.width}w" if self.image else ''
+        return ''
 
 
 class PageVideo(models.Model):
@@ -390,6 +387,7 @@ class Announcement(models.Model):
         upload_to='announcements/', 
         blank=True, 
         null=True,
+        storage=ProtectedImageStorage(),
         validators=[validate_image_file_size]
     )
     date = models.DateField(auto_now_add=True)
@@ -447,6 +445,7 @@ class Leadership(models.Model):
         upload_to='leadership/',
         blank=True,
         null=True,
+        storage=ProtectedImageStorage(),
         validators=[validate_image_file_size],
         help_text='Optional approved portrait. Active leadership entries are published on the School Leadership page.',
     )
@@ -468,12 +467,6 @@ class Leadership(models.Model):
             models.Index(fields=['role_category', 'order']),
             models.Index(fields=['is_active']),
         ]
-
-from django.db.models.signals import post_save
-from django.dispatch import receiver
-from .image_utils import generate_responsive_versions
-from .utils import document_upload_to, image_upload_to, video_upload_to, anthem_audio_upload_to
-
 
 class SchoolAnthem(models.Model):
     """School anthem with lyrics and audio file for admin upload."""
@@ -517,11 +510,3 @@ class SchoolAnthem(models.Model):
             except Exception:
                 pass
         super().save(*args, **kwargs)
-
-
-@receiver(post_save, sender=PageImage)
-def generate_image_sizes(sender, instance, **kwargs):
-    try:
-        generate_responsive_versions(instance.image)
-    except Exception:
-        pass

@@ -1,7 +1,7 @@
 <div class="dynamic-page-sections container-fluid px-0">
-    {% if page.sections %}
+    {% if public_sections %}
         <div class="row g-4">
-            {% for section in page.sections %}
+            {% for section in public_sections %}
                 <section class="col-12 reveal-on-scroll">
                     <div class="prose prose-slate max-w-none w-100 text-slate-700">
                         {% if section.type == 'text' %}

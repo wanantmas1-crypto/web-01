@@ -86,6 +86,37 @@ python manage.py migrate
 
 Upload a test image through Django admin and verify it appears on Cloudinary dashboard.
 
+## Protecting Public School Photos
+
+School photo fields store the original as a private authenticated Cloudinary asset and
+create a separate watermarked private asset for public pages. Public image URLs are
+signed and expire after 15 minutes. New uploads use the watermark text
+“Busiada Girls Senior School”; branding such as the school logo is not watermarked.
+
+Before deploying, set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
+`CLOUDINARY_API_SECRET` in the hosting environment. Keep these values out of source
+control, and rotate any credentials that were previously committed.
+
+After deploying the code and applying Django migrations, first inspect existing media:
+
+```bash
+python manage.py protect_existing_images
+```
+
+This command defaults to a dry run. It lists legacy image fields and reports external
+gallery URLs, which need to be replaced with uploaded files. Back up the database and
+confirm the Cloudinary credentials before migrating:
+
+```bash
+python manage.py protect_existing_images --apply
+```
+
+The migration uploads a private original and a watermarked copy, updates the database,
+then invalidates and deletes the old public Cloudinary image. If the migration stops on
+an error, resolve that asset's issue and rerun the command; already protected records
+are skipped. Do not consider old photos protected until the command completes
+successfully and external gallery URLs have been replaced.
+
 ## Free Tier Limits
 - 25GB storage/month
 - 25GB bandwidth/month

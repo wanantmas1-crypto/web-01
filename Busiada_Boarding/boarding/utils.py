@@ -44,9 +44,13 @@ def safe_file_url(field_file):
             if not name:
                 return ''
 
+            storage = getattr(field_file, 'storage', default_storage)
+            if getattr(storage, 'is_protected_image_storage', False):
+                return storage.url(name)
+
             try:
-                if default_storage.exists(name):
-                    return default_storage.url(name)
+                if storage.exists(name):
+                    return storage.url(name)
             except Exception:
                 return getattr(field_file, 'url', '') or ''
         else:
