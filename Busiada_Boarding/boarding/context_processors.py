@@ -39,6 +39,11 @@ def site_settings(request):
                 character for character in settings.phone_number
                 if character.isdigit() or character == '+'
             )
+            whatsapp_number = settings.whatsapp_number or settings.phone_number
+            settings.whatsapp_number_href = ''.join(
+                character for character in whatsapp_number
+                if character.isdigit()
+            )
     except Exception:
         settings = None
     return {'site_settings': settings}

@@ -53,6 +53,29 @@ class SiteSettings(models.Model):
         default='+254700000000',
         help_text='School phone number shown in the red contact ribbon. Include the country code for click-to-call.',
     )
+    whatsapp_number = models.CharField(
+        max_length=30,
+        blank=True,
+        default='',
+        help_text='WhatsApp number with country code. Leave blank to use the school phone number.',
+    )
+    contact_email = models.EmailField(
+        default='info@busiadagirls.ac.ke',
+        help_text='Email address shown in the contact bar and contact page.',
+    )
+    postal_address = models.CharField(
+        max_length=255,
+        default='P.O. Box 35-50404, Bumala, Busia County, Kenya',
+        help_text='Postal address shown in the contact bar and contact page.',
+    )
+    location_map_url = models.URLField(
+        default='https://www.google.com/maps/search/?api=1&query=Busiada+Girls+High+School+Bumala+Busia+Kenya',
+        help_text='Map link used by the contact page.',
+    )
+    tiktok_url = models.URLField(blank=True, default='https://www.tiktok.com/')
+    facebook_url = models.URLField(blank=True, default='https://www.facebook.com/')
+    instagram_url = models.URLField(blank=True, default='https://www.instagram.com/')
+    x_url = models.URLField(blank=True, default='https://x.com/')
     logo = models.ImageField(
         upload_to='branding/', 
         blank=True, 

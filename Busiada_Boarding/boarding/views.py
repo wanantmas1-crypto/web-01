@@ -9,7 +9,7 @@ from django.core.files.storage import default_storage
 from django.db.models.functions import Trim
 from django.utils import timezone
 from django.utils.html import strip_tags
-from .models import Inquiry, SitePage, PageVideo, Announcement, HistoryImage, SchoolAnthem, GalleryCategory, Leadership
+from .models import Inquiry, SitePage, SiteSettings, PageVideo, Announcement, HistoryImage, SchoolAnthem, GalleryCategory, Leadership
 from .utils import safe_file_url
 
 
@@ -748,62 +748,85 @@ def contact_page(request):
             },
         )
 
+    settings = SiteSettings.objects.first()
+    phone_number = settings.phone_number if settings else ''
+    whatsapp_number = (settings.whatsapp_number or phone_number) if settings else ''
+    phone_href = ''.join(
+        character for character in phone_number
+        if character.isdigit() or character == '+'
+    )
+    whatsapp_href = ''.join(
+        character for character in whatsapp_number
+        if character.isdigit()
+    )
+    contact_email = settings.contact_email if settings else 'info@busiadagirls.ac.ke'
+    postal_address = settings.postal_address if settings else 'P.O. Box 35-50404, Bumala, Busia County, Kenya'
+    location_map_url = (
+        settings.location_map_url if settings
+        else 'https://www.google.com/maps/search/?api=1&query=Busiada+Girls+High+School+Bumala+Busia+Kenya'
+    )
+
     contact_details = [
         {
             'key': 'whatsapp',
             'label': 'WhatsApp',
-            'value': 'WhatsApp contact details are not available yet.',
-            'description': 'For quick updates or urgent inquiries, email the school office for assistance.',
+            'value': whatsapp_number or 'WhatsApp contact details are not available yet.',
+            'description': 'For quick updates or urgent inquiries, message the school office on WhatsApp.',
             'icon': 'fa-brands fa-whatsapp',
             'accent': '#10b981',
             'accent_bg': 'rgba(16, 185, 129, 0.14)',
             'accent_border': 'rgba(16, 185, 129, 0.22)',
-            'action_label': 'Email the office',
-            'action_href': 'mailto:info@busiadagirls.ac.ke',
-            'value_href': '',
+            'action_label': 'Chat on WhatsApp' if whatsapp_href else 'Email the office',
+            'action_href': f'https://wa.me/{whatsapp_href}' if whatsapp_href else f'mailto:{contact_email}',
+            'value_href': f'https://wa.me/{whatsapp_href}' if whatsapp_href else '',
         },
         {
             'key': 'phone',
             'label': 'Phone',
-            'value': 'Phone contact details are not available yet.',
-            'description': 'For direct-call assistance, email the school office and we will direct your inquiry.',
+            'value': phone_number or 'Phone contact details are not available yet.',
+            'description': 'Call the school office for direct assistance.',
             'icon': 'fa-solid fa-phone',
             'accent': '#3b82f6',
             'accent_bg': 'rgba(59, 130, 246, 0.14)',
             'accent_border': 'rgba(59, 130, 246, 0.22)',
-            'action_label': 'Email the office',
-            'action_href': 'mailto:info@busiadagirls.ac.ke',
-            'value_href': '',
+            'action_label': 'Call the office' if phone_href else 'Email the office',
+            'action_href': f'tel:{phone_href}' if phone_href else f'mailto:{contact_email}',
+            'value_href': f'tel:{phone_href}' if phone_href else '',
         },
         {
             'key': 'email',
             'label': 'Email',
-            'value': 'info@busiadagirls.ac.ke',
+            'value': contact_email,
             'description': 'Send formal communication or admissions requests.',
             'icon': 'fa-solid fa-envelope',
             'accent': '#f97316',
             'accent_bg': 'rgba(249, 115, 22, 0.14)',
             'accent_border': 'rgba(249, 115, 22, 0.22)',
             'action_label': 'Write to us',
-            'action_href': 'mailto:info@busiadagirls.ac.ke',
-            'value_href': 'mailto:info@busiadagirls.ac.ke',
+            'action_href': f'mailto:{contact_email}',
+            'value_href': f'mailto:{contact_email}',
         },
         {
             'key': 'address',
             'label': 'Postal Address',
-            'value': 'P.O. Box 35-50404, Bumala, Busia County, Kenya',
+            'value': postal_address,
             'description': 'Mail letters or official documents to the school office.',
             'icon': 'fa-solid fa-map-marker-alt',
             'accent': '#ef4444',
             'accent_bg': 'rgba(239, 68, 68, 0.14)',
             'accent_border': 'rgba(239, 68, 68, 0.22)',
             'action_label': 'View location',
-            'action_href': 'https://www.google.com/maps/search/?api=1&query=Busiada+Girls+High+School+Bumala+Busia+Kenya',
+            'action_href': location_map_url,
             'value_href': '',
         },
     ]
 
-    return render(request, 'boarding/contact_page.html', {'page': page, 'contact_details': contact_details})
+    return render(request, 'boarding/contact_page.html', {
+        'page': page,
+        'contact_details': contact_details,
+        'site_name': settings.site_name if settings else 'Busiada Girls Senior School',
+        'postal_address': postal_address,
+    })
 
 
 def strategic_plan(request):

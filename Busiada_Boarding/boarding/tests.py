@@ -25,6 +25,7 @@ from .admin import (
     SchoolAnthemAdminForm,
     SitePageAdmin,
     SitePageAdminForm,
+    SiteSettingsAdmin,
     SiteSettingsAdminForm,
 )
 from .models import Announcement, Document, GalleryCategory, HistoryImage, Leadership, PageImage, PageVideo, SchoolAnthem, SitePage, SiteSettings
@@ -1097,10 +1098,58 @@ class PublicPagesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'tel:+254700000000')
+        self.assertContains(response, 'https://wa.me/254700000000')
         self.assertContains(response, '+254700000000')
+        self.assertContains(response, 'class="floating-whatsapp"')
         self.assertContains(response, 'position: fixed;')
         self.assertContains(response, 'top: var(--site-nav-height, 5rem);')
         self.assertContains(response, 'z-index: 40;')
+
+    def test_admin_configured_contacts_are_used_across_site_and_contact_page(self):
+        SiteSettings.objects.create(
+            phone_number='+254 711 222 333',
+            whatsapp_number='+254 799 888 777',
+            contact_email='office@example.org',
+            postal_address='P.O. Box 42, Busia',
+            location_map_url='https://maps.example.org/school',
+            tiktok_url='https://www.tiktok.com/@busiada',
+            facebook_url='https://www.facebook.com/busiada',
+            instagram_url='https://www.instagram.com/busiada',
+            x_url='https://x.com/busiada',
+        )
+
+        home_response = self.client.get('/')
+        contact_response = self.client.get('/contact/')
+
+        self.assertEqual(home_response.status_code, 200)
+        self.assertContains(home_response, 'tel:+254711222333')
+        self.assertContains(home_response, 'https://wa.me/254799888777')
+        self.assertContains(home_response, 'mailto:office@example.org')
+        self.assertContains(home_response, 'P.O. Box 42, Busia')
+        self.assertContains(home_response, 'https://www.facebook.com/busiada')
+        self.assertEqual(contact_response.status_code, 200)
+        self.assertContains(contact_response, 'https://wa.me/254799888777')
+        self.assertContains(contact_response, 'tel:+254711222333')
+        self.assertContains(contact_response, 'mailto:office@example.org')
+        self.assertContains(contact_response, 'P.O. Box 42, Busia')
+        self.assertContains(contact_response, 'https://maps.example.org/school')
+
+        admin_fields = {
+            field
+            for _title, options in SiteSettingsAdmin.fieldsets
+            for field in options['fields']
+        }
+        self.assertTrue({
+            'phone_number',
+            'whatsapp_number',
+            'contact_email',
+            'postal_address',
+            'location_map_url',
+            'tiktok_url',
+            'facebook_url',
+            'instagram_url',
+            'x_url',
+        }.issubset(admin_fields))
 
     def test_school_leadership_page_enables_reveal_script(self):
         response = self.client.get('/school-leadership/')
@@ -1178,7 +1227,7 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, 'https://www.google.com/maps/search/?api=1&amp;query=Busiada+Girls+High+School+Bumala+Busia+Kenya')
         self.assertNotContains(response, '[Enter')
         self.assertNotContains(response, '+254 700 000 000')
-        self.assertNotContains(response, 'href="tel:')
+        self.assertContains(response, 'href="tel:+254700000000"')
 
 
 class SchoolAnthemTests(TestCase):

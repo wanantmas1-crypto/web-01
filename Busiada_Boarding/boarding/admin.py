@@ -495,7 +495,15 @@ class SiteSettingsAdmin(admin.ModelAdmin):
     list_display = ['site_name', 'tagline']
     readonly_fields = ['logo_preview', 'principal_image_preview']
     fieldsets = (
-        ('Branding', {'fields': ('site_name', 'tagline', 'phone_number', 'logo')}),
+        ('Branding', {'fields': ('site_name', 'tagline', 'logo')}),
+        ('Contact Information', {'fields': (
+            'phone_number',
+            'whatsapp_number',
+            'contact_email',
+            'postal_address',
+            'location_map_url',
+        )}),
+        ('Social Media', {'fields': ('tiktok_url', 'facebook_url', 'instagram_url', 'x_url')}),
         ('Principal Message', {'fields': ('principal_name', 'principal_title', 'principal_image', 'principal_message')}),
     )
 
