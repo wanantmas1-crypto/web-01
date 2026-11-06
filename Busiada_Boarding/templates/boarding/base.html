@@ -449,6 +449,86 @@
         }
         .utility-social-link:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
         .utility-social-link svg { width: 1.1rem; height: 1.1rem; }
+        .accessibility-widget {
+            position: fixed;
+            left: max(1rem, env(safe-area-inset-left));
+            bottom: max(1rem, env(safe-area-inset-bottom));
+            z-index: 1100;
+            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        .accessibility-trigger {
+            display: inline-flex;
+            width: 3.25rem;
+            height: 3.25rem;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            border-radius: 9999px;
+            background: #164785;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, .3);
+            cursor: pointer;
+        }
+        .accessibility-trigger:hover { background: #1E5AA8; }
+        .accessibility-trigger:focus-visible,
+        .accessibility-panel input:focus-visible {
+            outline: 3px solid #FACC15;
+            outline-offset: 3px;
+        }
+        .accessibility-trigger svg { width: 1.75rem; height: 1.75rem; }
+        .accessibility-panel {
+            position: absolute;
+            bottom: calc(100% + .75rem);
+            left: 0;
+            width: min(21rem, calc(100vw - 2rem));
+            padding: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: .75rem;
+            background: #fff;
+            color: #1e293b;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, .24);
+        }
+        .accessibility-panel[hidden] { display: none; }
+        .accessibility-panel h2 {
+            margin: 0 0 .75rem;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+        .accessibility-option {
+            display: flex;
+            min-height: 2.75rem;
+            align-items: center;
+            gap: .65rem;
+            cursor: pointer;
+            font-size: .9rem;
+        }
+        .accessibility-option input { width: 1.1rem; height: 1.1rem; accent-color: #164785; }
+        body.accessibility-color-filter > :not(.accessibility-widget) {
+            filter: invert(1) grayscale(.3) contrast(1.35) brightness(.9) saturate(1.4);
+        }
+        body.accessibility-larger-text {
+            font-size: 110% !important;
+            line-height: 1.55 !important;
+            letter-spacing: .04em !important;
+        }
+        body.accessibility-larger-text > :not(.accessibility-widget) { zoom: 1.05; }
+        body.accessibility-highlight-links a {
+            outline: 2px solid #00f !important;
+            background: yellow !important;
+        }
+        body.accessibility-highlight-headings h1,
+        body.accessibility-highlight-headings h2,
+        body.accessibility-highlight-headings h3,
+        body.accessibility-highlight-headings h4,
+        body.accessibility-highlight-headings h5,
+        body.accessibility-highlight-headings h6 {
+            outline: 3px solid #f00 !important;
+            background: #ff0 !important;
+        }
+        @media (max-width: 360px) {
+            .accessibility-widget { left: max(.75rem, env(safe-area-inset-left)); bottom: max(.75rem, env(safe-area-inset-bottom)); }
+            .accessibility-trigger { width: 3rem; height: 3rem; }
+        }
         @media (min-width: 768px) and (max-width: 1099px) {
             .site-utility-bar .utility-bar-inner > div:first-child > span,
             .site-utility-bar .utility-bar-inner > div:first-child > a[href^="mailto:"] {
@@ -1571,6 +1651,35 @@
         </div>
     </footer>
 
+    <aside class="accessibility-widget" aria-label="Accessibility display controls">
+        <section class="accessibility-panel" id="accessibility-panel" aria-labelledby="accessibility-panel-title" hidden>
+            <h2 id="accessibility-panel-title">Display options</h2>
+            <label class="accessibility-option">
+                <input type="checkbox" data-accessibility-class="accessibility-color-filter">
+                <span>High contrast colors</span>
+            </label>
+            <label class="accessibility-option">
+                <input type="checkbox" data-accessibility-class="accessibility-larger-text">
+                <span>Larger text and spacing</span>
+            </label>
+            <label class="accessibility-option">
+                <input type="checkbox" data-accessibility-class="accessibility-highlight-links">
+                <span>Highlight links</span>
+            </label>
+            <label class="accessibility-option">
+                <input type="checkbox" data-accessibility-class="accessibility-highlight-headings">
+                <span>Highlight headings</span>
+            </label>
+        </section>
+        <button class="accessibility-trigger" id="accessibility-trigger" type="button" aria-label="Open accessibility display options" aria-controls="accessibility-panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="7" r="1.5"></circle>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 10.5h13M12 9v9m0 0-4-4m4 4 4-4M8 11l-2 5m10-5 2 5"></path>
+            </svg>
+        </button>
+    </aside>
+
     {% block extra_js %}{% endblock %}
 
    <script>
@@ -1590,7 +1699,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuBtn = document.getElementById('menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const accessibilityWidget = document.querySelector('.accessibility-widget');
+    const accessibilityButton = document.getElementById('accessibility-trigger');
+    const accessibilityPanel = document.getElementById('accessibility-panel');
     let mobileMenuCloseTimer;
+
+    if (accessibilityWidget && accessibilityButton && accessibilityPanel) {
+        const closeAccessibilityPanel = (restoreFocus = false) => {
+            accessibilityPanel.hidden = true;
+            accessibilityButton.setAttribute('aria-expanded', 'false');
+            accessibilityButton.setAttribute('aria-label', 'Open accessibility display options');
+            if (restoreFocus) accessibilityButton.focus();
+        };
+
+        accessibilityButton.addEventListener('click', () => {
+            const isOpen = !accessibilityPanel.hidden;
+            accessibilityPanel.hidden = isOpen;
+            accessibilityButton.setAttribute('aria-expanded', String(!isOpen));
+            accessibilityButton.setAttribute(
+                'aria-label',
+                isOpen ? 'Open accessibility display options' : 'Close accessibility display options',
+            );
+            if (!isOpen) accessibilityPanel.querySelector('input')?.focus();
+        });
+
+        accessibilityPanel.querySelectorAll('input[data-accessibility-class]').forEach((control) => {
+            control.addEventListener('change', () => {
+                document.body.classList.toggle(control.dataset.accessibilityClass, control.checked);
+            });
+        });
+
+        document.addEventListener('click', (event) => {
+            if (event.target instanceof Node && !accessibilityWidget.contains(event.target)) {
+                closeAccessibilityPanel();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !accessibilityPanel.hidden) {
+                closeAccessibilityPanel(true);
+            }
+        });
+    }
 
     if (menuBtn && mobileMenu) {
         const menuIcon = (open) => open
