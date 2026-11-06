@@ -805,6 +805,9 @@ class PublicPagesTests(TestCase):
         self.assertContains(response, 'class="utility-social-link" aria-label="Email the school at info@busiadagirls.ac.ke"')
         self.assertContains(response, '@media (max-width: 640px)')
         self.assertContains(response, '.site-utility-bar .utility-bar-inner {')
+        self.assertContains(response, '.site-utility-bar .utility-bar-inner > div:first-child {')
+        self.assertContains(response, '@media (min-width: 768px) and (max-width: 1099px)')
+        self.assertContains(response, '@media (max-width: 320px)')
         self.assertContains(response, 'flex-wrap: nowrap;')
 
     @patch(

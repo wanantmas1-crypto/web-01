@@ -389,6 +389,15 @@
             color: #ffffff;
             font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
         }
+        .site-utility-bar .utility-bar-inner {
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+        .site-utility-bar .utility-bar-inner > div:first-child {
+            flex-wrap: nowrap;
+            min-width: 0;
+            white-space: nowrap;
+        }
         .site-main {
             margin-top: 3.75rem;
             overflow-x: clip;
@@ -440,6 +449,12 @@
         }
         .utility-social-link:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
         .utility-social-link svg { width: 1.1rem; height: 1.1rem; }
+        @media (min-width: 768px) and (max-width: 1099px) {
+            .site-utility-bar .utility-bar-inner > div:first-child > span,
+            .site-utility-bar .utility-bar-inner > div:first-child > a[href^="mailto:"] {
+                display: none;
+            }
+        }
         @media (max-width: 767.98px) {
             .utility-desktop-whatsapp-link { display: none; }
         }
@@ -582,6 +597,9 @@
             .utility-actions .utility-social-link { width: 1.5rem; height: 1.5rem; }
             .utility-actions .utility-social-link svg { width: .82rem; height: .82rem; }
             .utility-actions > div[aria-label="Social media"] { gap: .12rem; }
+        }
+        @media (max-width: 320px) {
+            .utility-actions > div[aria-label="Social media"] { display: none; }
         }
         @media (max-width: 767.98px) {
             :root { --site-nav-height: 68px; }
