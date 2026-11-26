@@ -60,20 +60,24 @@
 <!-- TRUST / VALUE PROPS -->
 <section class="bg-brand-50 section-pad-sm">
     <div class="page-shell">
+        <div class="max-w-2xl mb-10 reveal-on-scroll">
+            <p class="eyebrow">Why Busiada</p>
+            <h2 class="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">A foundation built on care and excellence</h2>
+        </div>
         <div class="grid gap-5 md:grid-cols-3">
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll border-t-4 !border-t-brand-700">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1 border-t-4 !border-t-brand-700">
                 <div class="icon-badge mb-4 !bg-brand-100 !text-brand-800 !border-brand-200"><i data-lucide="shield-check"></i></div>
-                <h2 class="font-display text-xl font-bold text-brand-900">Safe &amp; Caring Home</h2>
+                <h3 class="font-display text-xl font-bold text-brand-900">Safe &amp; Caring Home</h3>
                 <p class="mt-2 text-slate-600 leading-7">A secure boarding environment where every learner feels supported, known, and at home.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll border-t-4 !border-t-maroon-800">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2 border-t-4 !border-t-maroon-800">
                 <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
-                <h2 class="font-display text-xl font-bold text-brand-900">Academic Excellence</h2>
+                <h3 class="font-display text-xl font-bold text-brand-900">Academic Excellence</h3>
                 <p class="mt-2 text-slate-600 leading-7">Strong teaching, structured pathways, and a culture that encourages curiosity and achievement.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll border-t-4 !border-t-tie-700">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3 border-t-4 !border-t-tie-700">
                 <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="sparkles"></i></div>
-                <h2 class="font-display text-xl font-bold text-brand-900">Character &amp; Confidence</h2>
+                <h3 class="font-display text-xl font-bold text-brand-900">Character &amp; Confidence</h3>
                 <p class="mt-2 text-slate-600 leading-7">We nurture well-rounded young women ready to lead with compassion, purpose, and resilience.</p>
             </div>
         </div>
@@ -84,7 +88,7 @@
 <section class="section-fade section-pad">
     <div class="page-shell">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-center">
-            <div class="surface-card p-5 sm:p-6 reveal-on-scroll">
+            <div class="surface-card p-5 sm:p-6" data-reveal="left">
                 <div class="overflow-hidden rounded-[1.25rem] bg-brand-100 aspect-[4/5]">
                     {% if site_settings.principal_image %}
                         <img src="{{ site_settings.principal_image.url }}" alt="Portrait of {{ site_settings.principal_name|default:'the Principal' }}" class="w-full h-full object-cover" loading="lazy">
@@ -105,7 +109,7 @@
                 </div>
             </div>
 
-            <div class="reveal-on-scroll">
+            <div data-reveal="right">
                 <p class="eyebrow">Welcome</p>
                 <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">A word from the Principal</h2>
                 <div class="mt-6 surface-card p-6 sm:p-8">
@@ -137,7 +141,7 @@
         </div>
 
         <div class="mt-12 grid gap-6 lg:grid-cols-2">
-            <article class="surface-card surface-card-hover p-7 reveal-on-scroll">
+            <article class="surface-card surface-card-hover p-7 reveal-on-scroll stagger-1 border-l-4 !border-l-brand-700">
                 <div class="flex items-center justify-between gap-4 mb-6">
                     <div class="icon-badge"><i data-lucide="library-big"></i></div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-full">Established pathway</span>
@@ -151,9 +155,9 @@
                 <a href="{% url 'academics_844' %}" class="btn btn-outline mt-7">Explore 8-4-4</a>
             </article>
 
-            <article class="surface-card surface-card-hover p-7 reveal-on-scroll relative overflow-hidden">
+            <article class="surface-card surface-card-hover p-7 reveal-on-scroll stagger-2 border-l-4 !border-l-maroon-800">
 
-                <div class="flex items-center justify-between gap-4 mb-6 relative">
+                <div class="flex items-center justify-between gap-4 mb-6">
                     <div class="icon-badge !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-maroon-800 bg-maroon-100 px-3 py-1.5 rounded-full">CBE pathway</span>
                 </div>
@@ -188,22 +192,22 @@
             <p class="mt-4 text-lg text-slate-600 leading-8">Beyond academics, we support wellbeing, talent, leadership, and community.</p>
         </div>
         <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <a href="{% url 'boarding' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+            <a href="{% url 'boarding' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1 block">
                 <div class="icon-badge mb-4"><i data-lucide="home"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Boarding</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">A safe, structured, and caring home away from home.</p>
             </a>
-            <a href="{% url 'site_page' slug='games-sports' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+            <a href="{% url 'site_page' slug='games-sports' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2 block">
                 <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="trophy"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Games &amp; Sports</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Teamwork, discipline, and healthy competition.</p>
             </a>
-            <a href="{% url 'site_page' slug='clubs-societies' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+            <a href="{% url 'site_page' slug='clubs-societies' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3 block">
                 <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="users-round"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Clubs &amp; Societies</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Spaces to explore interests and build leadership.</p>
             </a>
-            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-4 block">
                 <div class="icon-badge mb-4"><i data-lucide="heart-handshake"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Guidance &amp; Care</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Pastoral support for every learner's wellbeing.</p>
@@ -215,7 +219,7 @@
 <!-- CTA BANNER -->
 <section class="py-8 sm:py-12">
     <div class="page-shell">
-        <div class="section-deep rounded-xl p-8 sm:p-10 lg:p-12 reveal-on-scroll">
+        <div class="section-deep rounded-xl p-8 sm:p-10 lg:p-12" data-reveal="fade">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
                 <div class="max-w-2xl">
                     <p class="eyebrow">Admissions</p>
@@ -235,7 +239,7 @@
 <section class="bg-brand-50 section-pad">
     <div class="page-shell">
         <div class="grid gap-8 lg:grid-cols-2 items-stretch">
-            <div class="reveal-on-scroll">
+            <div data-reveal="left">
                 <p class="eyebrow">Visit Us</p>
                 <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Find us in Busia County</h2>
                 <p class="mt-4 text-slate-600 leading-8">We welcome parents and guardians to visit, ask questions, and learn more about life at Busiada Girls Senior School.</p>
@@ -264,7 +268,7 @@
                     </div>
                 </div>
             </div>
-            <div class="surface-card overflow-hidden min-h-[360px] reveal-on-scroll">
+            <div class="surface-card overflow-hidden min-h-[360px]" data-reveal="right">
                 <iframe
                     class="w-full h-full min-h-[360px] border-0"
                     src="https://maps.google.com/maps?q=Busiada%20Girls%20Secondary%20School%20Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed"
