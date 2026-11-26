@@ -6,81 +6,73 @@
 {% block content %}
 {% with hero_images=hero_images|default:None %}
 
-<!-- HERO: clean, light, no gradients -->
-<section class="bg-white">
-    <div class="page-shell py-12 lg:py-20">
-        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div class="max-w-2xl">
-                <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-brand-900">
-                    Busiada Girls Senior School
-                </p>
-                <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-slate-900">
-                    Unleash Your <span class="text-brand-800">Potential</span>
-                </h1>
-                <p class="mt-6 max-w-xl text-base sm:text-lg leading-8 text-slate-600">
-                    A nurturing boarding school where every girl is empowered to grow in confidence, character, and academic excellence.
-                </p>
-                <div class="mt-8 flex flex-col sm:flex-row gap-3">
-                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !px-6 !py-3.5 text-base">
-                        <i data-lucide="file-text" class="w-5 h-5"></i> Admission Process
-                    </a>
-                    <a href="{% url 'contact_page' %}" class="btn btn-secondary !px-6 !py-3.5 text-base">
-                        <i data-lucide="phone" class="w-5 h-5"></i> Contact Us
-                    </a>
-                </div>
-                <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg">
-                    <div class="border border-brand-200 rounded-lg p-4 bg-white">
-                        <p class="font-display text-lg font-bold text-brand-900">Values</p>
-                        <p class="text-sm text-slate-500 mt-1">Character-led</p>
-                    </div>
-                    <div class="border border-brand-200 rounded-lg p-4 bg-white">
-                        <p class="font-display text-lg font-bold text-brand-900">Safe</p>
-                        <p class="text-sm text-slate-500 mt-1">Boarding care</p>
-                    </div>
-                    <div class="border border-brand-200 rounded-lg p-4 bg-white">
-                        <p class="font-display text-lg font-bold text-brand-900">Ready</p>
-                        <p class="text-sm text-slate-500 mt-1">For the future</p>
-                    </div>
-                </div>
-            </div>
+<!-- HERO: full-bleed image, readable left overlay, clear right side -->
+<section class="relative min-h-[78vh] lg:min-h-[88vh] flex items-center overflow-hidden bg-brand-100">
+    <div class="absolute inset-0" aria-hidden="true">
+        {% if hero_images %}
+            {% for img in hero_images %}
+            <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0" data-bg-url="{{ img.url }}" role="img" aria-label="{{ img.alt|default:'Busiada Girls Senior School campus' }}"></div>
+            {% endfor %}
+        {% else %}
+            <div class="absolute inset-0 bg-brand-100"></div>
+        {% endif %}
+        <!-- Higher overlay on left for text readability, fades to reveal image on right -->
+        <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/82 sm:via-white/75 lg:via-white/65 xl:from-white/95 xl:via-white/70 xl:to-white/5 to-white/20"></div>
+    </div>
 
-            <div class="relative">
-                <div class="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/4.5] overflow-hidden rounded-xl border border-brand-200 bg-brand-100" aria-label="School highlights slideshow">
-                    {% if hero_images %}
-                        {% for img in hero_images %}
-                        <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0" data-bg-url="{{ img.url }}" role="img" aria-label="{{ img.alt|default:'Busiada Girls Senior School campus' }}"></div>
-                        {% endfor %}
-                    {% else %}
-                        <div class="absolute inset-0 flex items-center justify-center bg-brand-50 text-brand-800">
-                            <div class="text-center px-6">
-                                <i data-lucide="image" class="w-12 h-12 mx-auto mb-3"></i>
-                                <p class="font-display font-semibold">School photos will appear here</p>
-                                <p class="text-sm text-slate-500 mt-1">Add homepage images from the admin.</p>
-                            </div>
-                        </div>
-                    {% endif %}
+    <div class="relative page-shell py-16 lg:py-24">
+        <div class="max-w-2xl">
+            <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/90 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-brand-900">
+                Busiada Girls Senior School
+            </p>
+            <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-slate-900">
+                Unleash Your <span class="text-brand-800">Potential</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-base sm:text-lg leading-8 text-slate-700">
+                A nurturing boarding school where every girl is empowered to grow in confidence, character, and academic excellence.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !px-6 !py-3.5 text-base">
+                    <i data-lucide="file-text" class="w-5 h-5"></i> Admission Process
+                </a>
+                <a href="{% url 'contact_page' %}" class="btn btn-secondary !px-6 !py-3.5 text-base">
+                    <i data-lucide="phone" class="w-5 h-5"></i> Contact Us
+                </a>
+            </div>
+            <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg">
+                <div class="border border-brand-200 rounded-lg p-4 bg-white/85 backdrop-blur-sm">
+                    <p class="font-display text-lg font-bold text-brand-900">Values</p>
+                    <p class="text-sm text-slate-600 mt-1">Character-led</p>
+                </div>
+                <div class="border border-brand-200 rounded-lg p-4 bg-white/85 backdrop-blur-sm">
+                    <p class="font-display text-lg font-bold text-brand-900">Safe</p>
+                    <p class="text-sm text-slate-600 mt-1">Boarding care</p>
+                </div>
+                <div class="border border-brand-200 rounded-lg p-4 bg-white/85 backdrop-blur-sm">
+                    <p class="font-display text-lg font-bold text-brand-900">Ready</p>
+                    <p class="text-sm text-slate-600 mt-1">For the future</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- TRUST / VALUE PROPS: recognition rather than recall, consistency -->
-<section class="section-white section-pad-sm">
+<!-- TRUST / VALUE PROPS -->
+<section class="bg-brand-50 section-pad-sm">
     <div class="page-shell">
         <div class="grid gap-5 md:grid-cols-3">
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll">
-                <div class="icon-badge mb-4"><i data-lucide="shield-check"></i></div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll border-t-4 !border-t-brand-700">
+                <div class="icon-badge mb-4 !bg-brand-100 !text-brand-800 !border-brand-200"><i data-lucide="shield-check"></i></div>
                 <h2 class="font-display text-xl font-bold text-brand-900">Safe &amp; Caring Home</h2>
                 <p class="mt-2 text-slate-600 leading-7">A secure boarding environment where every learner feels supported, known, and at home.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll">
-                <div class="icon-badge mb-4"><i data-lucide="graduation-cap"></i></div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll border-t-4 !border-t-maroon-800">
+                <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
                 <h2 class="font-display text-xl font-bold text-brand-900">Academic Excellence</h2>
                 <p class="mt-2 text-slate-600 leading-7">Strong teaching, structured pathways, and a culture that encourages curiosity and achievement.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll">
-                <div class="icon-badge mb-4"><i data-lucide="sparkles"></i></div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll border-t-4 !border-t-tie-700">
+                <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="sparkles"></i></div>
                 <h2 class="font-display text-xl font-bold text-brand-900">Character &amp; Confidence</h2>
                 <p class="mt-2 text-slate-600 leading-7">We nurture well-rounded young women ready to lead with compassion, purpose, and resilience.</p>
             </div>
@@ -162,8 +154,8 @@
             <article class="surface-card surface-card-hover p-7 reveal-on-scroll relative overflow-hidden">
 
                 <div class="flex items-center justify-between gap-4 mb-6 relative">
-                    <div class="icon-badge"><i data-lucide="graduation-cap"></i></div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-full">CBE pathway</span>
+                    <div class="icon-badge !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-maroon-800 bg-maroon-100 px-3 py-1.5 rounded-full">CBE pathway</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold text-brand-900">Senior School (2-6-3-3-3)</h3>
                 <p class="mt-3 text-slate-600 leading-7">Competency-based education that develops skills, creativity, and readiness through practical learning experiences.</p>
@@ -181,7 +173,7 @@
                         <p class="text-xs text-slate-500 mt-1">Grade</p>
                     </div>
                 </div>
-                <a href="{% url 'academics_26333' %}" class="btn btn-primary mt-7">Explore CBE</a>
+                <a href="{% url 'academics_26333' %}" class="btn mt-7 !bg-maroon-800 !text-white hover:!bg-maroon-900">Explore CBE</a>
             </article>
         </div>
     </div>
@@ -202,12 +194,12 @@
                 <p class="mt-2 text-sm text-slate-600 leading-7">A safe, structured, and caring home away from home.</p>
             </a>
             <a href="{% url 'site_page' slug='games-sports' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
-                <div class="icon-badge mb-4"><i data-lucide="trophy"></i></div>
+                <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="trophy"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Games &amp; Sports</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Teamwork, discipline, and healthy competition.</p>
             </a>
             <a href="{% url 'site_page' slug='clubs-societies' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
-                <div class="icon-badge mb-4"><i data-lucide="users-round"></i></div>
+                <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="users-round"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Clubs &amp; Societies</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Spaces to explore interests and build leadership.</p>
             </a>
@@ -240,7 +232,7 @@
 </section>
 
 <!-- LOCATION -->
-<section class="section-white section-pad">
+<section class="bg-brand-50 section-pad">
     <div class="page-shell">
         <div class="grid gap-8 lg:grid-cols-2 items-stretch">
             <div class="reveal-on-scroll">
