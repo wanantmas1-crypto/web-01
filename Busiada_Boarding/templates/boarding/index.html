@@ -4,243 +4,277 @@
 {% block content_wrapper_end %}{% endblock %}
 
 {% block content %}
-<!-- RENDER_DEPLOY_MARKER: 280f806 -->
 {% with slides=slides|default:None %}
-<section class="relative min-h-screen overflow-hidden text-white">
-    <style>
-        .landing-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transform-origin:center; animation-name:slideShow; animation-timing-function:ease-in-out; animation-iteration-count:infinite; }
-        @keyframes slideShow {
-            0% { opacity:0; transform:scale(1); }
-            12% { opacity:1; transform:scale(1.03); }
-            78% { opacity:1; transform:scale(1.06); }
-            90% { opacity:0; transform:scale(1.12); }
-            100% { opacity:0; transform:scale(1.12); }
-        }
-    </style>
-    <div class="absolute inset-0">
+
+<!-- HERO: clear value prop, strong CTA, blue fade overlay (Nelson: visibility, recognition, aesthetic/minimalist) -->
+<section class="relative min-h-[88vh] flex items-center overflow-hidden bg-brand-950 text-white">
+    <div class="absolute inset-0" aria-hidden="true">
         {% if slides %}
             {% for s in slides %}
-            <div class="landing-slide js-landing-slide" data-bg-url="{{ s.url }}" data-duration="{{ hero_total_duration }}" data-delay="{{ s.delay }}"></div>
+            <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-1000" data-bg-url="{{ s.url }}" data-delay="{{ s.delay }}"></div>
             {% endfor %}
         {% else %}
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.25),_transparent_35%),linear-gradient(180deg,#020617_0%,#0f172a_100%)]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(77,163,224,0.35),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(156,203,241,0.2),transparent_25%),linear-gradient(135deg,#071B2F_0%,#0A2540_45%,#123B63_100%)]"></div>
         {% endif %}
-        <div class="absolute inset-0 bg-slate-950/65"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-950/88 via-brand-900/72 to-brand-800/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/55 via-transparent to-brand-950/20"></div>
     </div>
 
-    <div class="relative z-10 flex min-h-screen items-center">
-        <div class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-            <div class="space-y-8 text-center">
-                <p class="text-sm uppercase tracking-[0.35em] text-cyan-200/80">Busiada Girls Senior School</p>
-                <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">Welcome to Busiada Girls Senior School</h1>
-                <p class="mx-auto max-w-2xl text-lg leading-8 text-slate-300">A bright, welcoming boarding school landing page using the background image uploaded for the Home page in admin.</p>
-                <p class="mx-auto max-w-2xl text-lg leading-8 text-slate-300 font-semibold">Welcome to the homepage.</p>
-
-                <div class="grid gap-4 sm:grid-cols-3">
-                    <a href="{% url 'site_page' slug='admission-process' %}" class="inline-flex items-center justify-center rounded-full bg-cyan-400 px-6 py-4 text-sm font-semibold text-[#0A2540] shadow-lg shadow-cyan-500/20 transition hover:bg-cyan-300">Admission Process</a>
-                    <a href="{% url 'school_history' %}" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-6 py-4 text-sm font-semibold text-white transition hover:bg-white/20">History</a>
-                    <a href="{% url 'contact_page' %}" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-slate-800/70 px-6 py-4 text-sm font-semibold text-slate-100 transition hover:bg-slate-700/80">Contact Us</a>
+    <div class="relative page-shell py-20 lg:py-28">
+        <div class="max-w-3xl">
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-brand-100 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-brand-300"></span> Busiada Girls Senior School
+            </p>
+            <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight text-white">
+                Unleash Your
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-100">Potential.</span>
+            </h1>
+            <p class="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-8 text-white/85">
+                A nurturing boarding school where every girl is empowered to grow in confidence, character, and academic excellence.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !px-7 !py-4 text-base">
+                    <i data-lucide="file-text" class="w-5 h-5"></i> Admission Process
+                </a>
+                <a href="{% url 'contact_page' %}" class="btn btn-ghost !px-7 !py-4 text-base">
+                    <i data-lucide="phone" class="w-5 h-5"></i> Contact Us
+                </a>
+            </div>
+            <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl">
+                <div class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm px-4 py-4">
+                    <p class="font-display text-2xl font-bold text-white">Blue</p>
+                    <p class="text-sm text-white/70 mt-1">Values-driven culture</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm px-4 py-4">
+                    <p class="font-display text-2xl font-bold text-white">Safe</p>
+                    <p class="text-sm text-white/70 mt-1">Boarding environment</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm px-4 py-4 col-span-2 sm:col-span-1">
+                    <p class="font-display text-2xl font-bold text-white">Ready</p>
+                    <p class="text-sm text-white/70 mt-1">For future success</p>
                 </div>
             </div>
         </div>
     </div>
+    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-brand-50 to-transparent"></div>
 </section>
-<!-- Principal Message Section -->
-<section class="relative overflow-hidden bg-slate-50/90 py-16">
-    <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-cyan-200/30 to-transparent pointer-events-none"></div>
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-        <div class="grid gap-10 lg:grid-cols-[380px_minmax(0,1fr)] items-center">
-            <div class="rounded-[2rem] border border-slate-200 bg-white shadow-[0_24px_80px_-40px_rgba(15,23,42,0.2)] p-6">
-                <div class="overflow-hidden rounded-[1.75rem] bg-slate-100">
+
+<!-- TRUST / VALUE PROPS: recognition rather than recall, consistency -->
+<section class="section-white section-pad-sm">
+    <div class="page-shell">
+        <div class="grid gap-5 md:grid-cols-3">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll">
+                <div class="icon-badge mb-4"><i data-lucide="shield-check"></i></div>
+                <h2 class="font-display text-xl font-bold text-brand-900">Safe &amp; Caring Home</h2>
+                <p class="mt-2 text-slate-600 leading-7">A secure boarding environment where every learner feels supported, known, and at home.</p>
+            </div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll">
+                <div class="icon-badge mb-4"><i data-lucide="graduation-cap"></i></div>
+                <h2 class="font-display text-xl font-bold text-brand-900">Academic Excellence</h2>
+                <p class="mt-2 text-slate-600 leading-7">Strong teaching, structured pathways, and a culture that encourages curiosity and achievement.</p>
+            </div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll">
+                <div class="icon-badge mb-4"><i data-lucide="sparkles"></i></div>
+                <h2 class="font-display text-xl font-bold text-brand-900">Character &amp; Confidence</h2>
+                <p class="mt-2 text-slate-600 leading-7">We nurture well-rounded young women ready to lead with compassion, purpose, and resilience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRINCIPAL MESSAGE -->
+<section class="section-fade section-pad">
+    <div class="page-shell">
+        <div class="grid gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-center">
+            <div class="surface-card p-5 sm:p-6 reveal-on-scroll">
+                <div class="overflow-hidden rounded-[1.25rem] bg-brand-100 aspect-[4/5]">
                     {% if site_settings.principal_image %}
-                        <img src="{{ site_settings.principal_image.url }}" alt="Principal" class="aspect-[4/5] w-full object-cover" loading="lazy">
+                        <img src="{{ site_settings.principal_image.url }}" alt="Portrait of {{ site_settings.principal_name|default:'the Principal' }}" class="w-full h-full object-cover" loading="lazy">
                     {% else %}
-                        <div class="flex h-[440px] items-center justify-center rounded-[1.75rem] border border-dashed border-slate-300 bg-slate-100 text-slate-500">
-                            <div class="space-y-4 text-center">
-                                <div class="text-5xl">👩🏾‍🏫</div>
-                                <p class="text-sm uppercase tracking-[0.35em] text-slate-400">Principal Portrait</p>
+                        <div class="w-full h-full min-h-[360px] flex items-center justify-center bg-gradient-to-br from-brand-100 to-brand-200 text-brand-700">
+                            <div class="text-center px-6">
+                                <i data-lucide="user-round" class="w-16 h-16 mx-auto mb-4"></i>
+                                <p class="font-display font-semibold">Principal Portrait</p>
+                                <p class="text-sm text-brand-800/70 mt-1">Add an image in admin settings</p>
                             </div>
                         </div>
                     {% endif %}
                 </div>
-                <div class="mt-6 text-center">
-                    <p class="text-sm uppercase tracking-[0.35em] text-cyan-600 font-semibold">Principal’s message</p>
-                    <h3 class="mt-3 text-2xl font-semibold text-slate-900">{{ site_settings.principal_name|default:'Principal Name' }}</h3>
-                    <p class="text-sm text-slate-500">{{ site_settings.principal_title|default:'Principal' }}</p>
+                <div class="pt-5 text-center">
+                    <p class="eyebrow justify-center before:hidden">Principal's Message</p>
+                    <h2 class="font-display mt-2 text-2xl font-bold text-brand-900">{{ site_settings.principal_name|default:'School Principal' }}</h2>
+                    <p class="text-slate-500 mt-1">{{ site_settings.principal_title|default:'Principal, Busiada Girls Senior School' }}</p>
                 </div>
             </div>
-            <div class="space-y-6 rounded-[2rem] border border-slate-200 bg-white/90 p-8 shadow-[0_24px_80px_-40px_rgba(15,23,42,0.15)]">
-                {% if site_settings.principal_message %}
-                    <div class="space-y-6 text-slate-700">
-                        {{ site_settings.principal_message|safe }}
+
+            <div class="reveal-on-scroll">
+                <p class="eyebrow">Welcome</p>
+                <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">A word from the Principal</h2>
+                <div class="mt-6 surface-card p-6 sm:p-8">
+                    {% if site_settings.principal_message %}
+                        <div class="prose prose-slate max-w-none text-slate-700 leading-8">
+                            {{ site_settings.principal_message|safe }}
+                        </div>
+                    {% else %}
+                        <p class="text-slate-700 leading-8 text-lg">Welcome to Busiada Girls Senior School. We are committed to providing a supportive learning environment where every student can discover her strengths, grow in character, and achieve her full potential.</p>
+                        <p class="text-slate-500 mt-4 text-sm">The full principal's message can be updated from the admin dashboard.</p>
+                    {% endif %}
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="{% url 'school_history' %}" class="btn btn-outline">Our History</a>
+                        <a href="{% url 'school_leadership' %}" class="btn btn-primary">School Leadership</a>
                     </div>
-                {% else %}
-                    <div class="rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-8 text-slate-500">
-                        <p class="text-lg font-semibold">Principal’s message will appear here.</p>
-                        <p class="mt-4">Use the admin editor to add formatted text, headings, lists, and links.</p>
-                    </div>
-                {% endif %}
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CBE Section -->
-<section class="relative py-16 overflow-hidden bg-slate-50">
-    <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-fuchsia-200/70 to-transparent pointer-events-none"></div>
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-        <div class="text-center mb-10 scroll-fade" data-reveal>
-            <p class="text-sm uppercase tracking-[0.35em] text-fuchsia-600 font-semibold">CBE</p>
-            <h2 class="text-3xl font-extrabold text-slate-900">2-6-3-3-3 Competency-Based Education</h2>
-            <p class="mt-3 text-slate-600 max-w-2xl mx-auto">A next-level learning path with stronger competency development through Grades 10, 11 and 12.</p>
+<!-- ACADEMIC PATHWAYS: consistency, clear choices -->
+<section class="section-white section-pad">
+    <div class="page-shell">
+        <div class="max-w-3xl reveal-on-scroll">
+            <p class="eyebrow">Academics</p>
+            <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Clear pathways for every learner</h2>
+            <p class="mt-4 text-lg text-slate-600 leading-8">We offer structured academic programmes designed to build knowledge, competence, and confidence for the future.</p>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-3">
-            <article class="group overflow-hidden rounded-[1.5rem] border border-fuchsia-200/70 bg-gradient-to-br from-fuchsia-50 via-white to-rose-50 p-6 shadow-[0_18px_55px_-28px_rgba(192,38,211,0.55)] transition hover:-translate-y-1 hover:shadow-[0_26px_70px_-24px_rgba(192,38,211,0.45)] scroll-fade" data-reveal>
-                <div class="mb-4 flex items-baseline gap-3">
-                    <span class="text-6xl font-black text-fuchsia-700">10</span>
-                    <span class="text-sm uppercase tracking-[0.35em] text-fuchsia-500 font-semibold">Grade</span>
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+            <article class="surface-card surface-card-hover p-7 reveal-on-scroll">
+                <div class="flex items-center justify-between gap-4 mb-6">
+                    <div class="icon-badge"><i data-lucide="library-big"></i></div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-full">Established pathway</span>
                 </div>
-                <h3 class="text-2xl font-semibold text-slate-900">Grade 10</h3>
-                <p class="mt-3 text-slate-600">Start CBE with strong foundational projects, digital fluency and interdisciplinary competencies.</p>
-                <a href="{% url 'academics_26333' %}" class="mt-6 inline-flex items-center rounded-full bg-fuchsia-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-fuchsia-700">Explore Grade 10</a>
+                <h3 class="font-display text-2xl font-bold text-brand-900">8-4-4 Curriculum</h3>
+                <p class="mt-3 text-slate-600 leading-7">A strong academic foundation with subject depth, structured preparation, and guidance through key secondary school milestones.</p>
+                <ul class="mt-6 space-y-3 text-slate-700">
+                    <li class="flex gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 mt-0.5 flex-shrink-0"></i><span>Form 3 &amp; Form 4 academic focus</span></li>
+                    <li class="flex gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 mt-0.5 flex-shrink-0"></i><span>Exam preparation and career guidance</span></li>
+                </ul>
+                <a href="{% url 'academics_844' %}" class="btn btn-outline mt-7">Explore 8-4-4</a>
             </article>
 
-            <article class="group overflow-hidden rounded-[1.5rem] border border-sky-200/75 bg-gradient-to-br from-sky-50 via-white to-cyan-50 p-6 shadow-[0_18px_55px_-28px_rgba(14,165,233,0.35)] transition hover:-translate-y-1 hover:shadow-[0_26px_70px_-24px_rgba(14,165,233,0.45)] scroll-fade" data-reveal>
-                <div class="mb-4 flex items-baseline gap-3">
-                    <span class="text-6xl font-black text-sky-700">11</span>
-                    <span class="text-sm uppercase tracking-[0.35em] text-sky-500 font-semibold">Grade</span>
+            <article class="surface-card surface-card-hover p-7 reveal-on-scroll relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-brand-100 to-transparent rounded-bl-full pointer-events-none" aria-hidden="true"></div>
+                <div class="flex items-center justify-between gap-4 mb-6 relative">
+                    <div class="icon-badge"><i data-lucide="graduation-cap"></i></div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-full">CBE pathway</span>
                 </div>
-                <h3 class="text-2xl font-semibold text-slate-900">Grade 11</h3>
-                <p class="mt-3 text-slate-600">Build advanced competencies through collaborative inquiry, assessments and practical applications.</p>
-                <a href="{% url 'academics_26333' %}" class="mt-6 inline-flex items-center rounded-full bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">Explore Grade 11</a>
-            </article>
-
-            <article class="group overflow-hidden rounded-[1.5rem] border border-amber-200/75 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-6 shadow-[0_18px_55px_-28px_rgba(234,88,12,0.35)] transition hover:-translate-y-1 hover:shadow-[0_26px_70px_-24px_rgba(234,88,12,0.45)] scroll-fade" data-reveal>
-                <div class="mb-4 flex items-baseline gap-3">
-                    <span class="text-6xl font-black text-amber-700">12</span>
-                    <span class="text-sm uppercase tracking-[0.35em] text-amber-500 font-semibold">Grade</span>
+                <h3 class="font-display text-2xl font-bold text-brand-900">Senior School (2-6-3-3-3)</h3>
+                <p class="mt-3 text-slate-600 leading-7">Competency-based education that develops skills, creativity, and readiness through practical learning experiences.</p>
+                <div class="mt-6 grid grid-cols-3 gap-3">
+                    <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-center">
+                        <p class="font-display text-2xl font-bold text-brand-800">10</p>
+                        <p class="text-xs text-slate-500 mt-1">Grade</p>
+                    </div>
+                    <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-center">
+                        <p class="font-display text-2xl font-bold text-brand-800">11</p>
+                        <p class="text-xs text-slate-500 mt-1">Grade</p>
+                    </div>
+                    <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-center">
+                        <p class="font-display text-2xl font-bold text-brand-800">12</p>
+                        <p class="text-xs text-slate-500 mt-1">Grade</p>
+                    </div>
                 </div>
-                <h3 class="text-2xl font-semibold text-slate-900">Grade 12</h3>
-                <p class="mt-3 text-slate-600">Finish with real-world demonstrations, personal growth pathways and readiness for the next stage.</p>
-                <a href="{% url 'academics_26333' %}" class="mt-6 inline-flex items-center rounded-full bg-amber-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-amber-700">Explore Grade 12</a>
+                <a href="{% url 'academics_26333' %}" class="btn btn-primary mt-7">Explore CBE</a>
             </article>
         </div>
     </div>
 </section>
 
-<!-- 8-4-4 Curriculum Section -->
-<section class="relative overflow-hidden py-16 bg-slate-950/5 text-slate-900">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(56,189,248,0.06),_transparent_48%),radial-gradient(circle_at_bottom_right,_rgba(251,191,36,0.05),_transparent_44%),linear-gradient(180deg,rgba(15,23,42,0.08)_0%,rgba(15,23,42,0.03)_100%)]"></div>
-    <div class="absolute -top-10 left-1/2 w-[76rem] h-[34rem] -translate-x-1/2 bg-gradient-to-r from-cyan-500/6 via-slate-800/2 to-amber-400/6 rounded-full opacity-50 blur-3xl transform rotate-12 pointer-events-none"></div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10 scroll-fade" data-reveal>
-            <h2 class="text-3xl font-extrabold text-slate-900">8-4-4</h2>
-            <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Explore curriculum pathways below. Choose the form to learn more about structure and subjects.</p>
+<!-- STUDENT LIFE / SERVICES -->
+<section class="section-fade section-pad">
+    <div class="page-shell">
+        <div class="text-center max-w-3xl mx-auto reveal-on-scroll">
+            <p class="eyebrow justify-center before:hidden">Student Life</p>
+            <h2 class="font-display mt-3 text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">A complete school experience</h2>
+            <p class="mt-4 text-lg text-slate-600 leading-8">Beyond academics, we support wellbeing, talent, leadership, and community.</p>
         </div>
-
-        <div class="grid gap-6 sm:grid-cols-2">
-            <article class="content-card p-6 scroll-fade card-form4" data-reveal>
-                <h3 class="text-xl font-bold text-zinc-900">Form 4</h3>
-                <p class="mt-3 text-zinc-700">Final year overview: examinations, career guidance and consolidation of secondary education.</p>
-                <div class="mt-6">
-                      <a href="{% url 'academics_844' %}" class="btn-form-4 inline-flex items-center gap-3 rounded-lg px-5 py-3 text-sm font-semibold text-[#042033] bg-cyan-400 shadow-md shadow-cyan-300/30 hover:scale-[1.02] hover:shadow-lg transition transform focus:outline-none">Learn about Form 4</a>
-                </div>
-            </article>
-
-            <article class="content-card p-6 scroll-fade card-form3" data-reveal>
-                <h3 class="text-xl font-bold text-zinc-900">Form 3</h3>
-                <p class="mt-3 text-zinc-700">Penultimate year: subject choices, examinations prep and academic consolidation.</p>
-                <div class="mt-6">
-                      <a href="{% url 'academics_844' %}" class="btn-form-3 inline-flex items-center gap-3 rounded-lg px-5 py-3 text-sm font-semibold text-white bg-amber-500 shadow-md shadow-amber-300/30 hover:scale-[1.02] hover:shadow-lg transition transform focus:outline-none">Learn about Form 3</a>
-                </div>
-            </article>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <a href="{% url 'boarding' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+                <div class="icon-badge mb-4"><i data-lucide="home"></i></div>
+                <h3 class="font-display text-lg font-bold text-brand-900">Boarding</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-7">A safe, structured, and caring home away from home.</p>
+            </a>
+            <a href="{% url 'site_page' slug='games-sports' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+                <div class="icon-badge mb-4"><i data-lucide="trophy"></i></div>
+                <h3 class="font-display text-lg font-bold text-brand-900">Games &amp; Sports</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-7">Teamwork, discipline, and healthy competition.</p>
+            </a>
+            <a href="{% url 'site_page' slug='clubs-societies' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+                <div class="icon-badge mb-4"><i data-lucide="users-round"></i></div>
+                <h3 class="font-display text-lg font-bold text-brand-900">Clubs &amp; Societies</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-7">Spaces to explore interests and build leadership.</p>
+            </a>
+            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll block">
+                <div class="icon-badge mb-4"><i data-lucide="heart-handshake"></i></div>
+                <h3 class="font-display text-lg font-bold text-brand-900">Guidance &amp; Care</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-7">Pastoral support for every learner's wellbeing.</p>
+            </a>
         </div>
     </div>
-
-    <style>
-        /* Form 4: cool cyan panel with hover fill color */
-        .card-form4 {
-            background: linear-gradient(180deg, rgba(14,165,233,0.18), rgba(56,189,248,0.08));
-            border-radius: .75rem;
-            border-left: 6px solid rgba(6,182,212,0.28);
-            backdrop-filter: blur(6px);
-            box-shadow: 0 10px 35px rgba(6,95,70,0.08);
-            transition: transform .32s cubic-bezier(.2,.9,.2,1), box-shadow .32s ease, background .32s ease;
-        }
-
-        .card-form4:hover {
-            background: linear-gradient(180deg, rgba(14,165,233,0.28), rgba(56,189,248,0.22));
-            box-shadow: 0 16px 45px rgba(6,95,70,0.14);
-        }
-
-        /* Form 3: warm amber panel with hover fill color */
-        .card-form3 {
-            background: linear-gradient(180deg, rgba(250,204,21,0.18), rgba(253,230,138,0.12));
-            border-radius: .75rem;
-            border-left: 6px solid rgba(245,158,11,0.22);
-            backdrop-filter: blur(4px);
-            box-shadow: 0 10px 35px rgba(133,77,14,0.07);
-            transition: transform .32s cubic-bezier(.2,.9,.2,1), box-shadow .32s ease, background .32s ease;
-        }
-
-        .card-form3:hover {
-            background: linear-gradient(180deg, rgba(250,204,21,0.28), rgba(253,230,138,0.24));
-            box-shadow: 0 16px 45px rgba(133,77,14,0.12);
-        }
-
-        /* Hover lifts */
-        .card-form4:hover, .card-form3:hover { transform: translateY(-8px); }
-
-        /* Button press motion */
-        .btn-form-4:active, .btn-form-3:active { transform: translateY(1px) scale(.995); }
-    </style>
-
-    <script>
-        // IntersectionObserver to reveal elements with .scroll-fade
-        (function(){
-            const els = document.querySelectorAll('[data-reveal]');
-            if (!('IntersectionObserver' in window)) {
-                els.forEach(el => el.classList.add('visible'));
-                return;
-            }
-            const obs = new IntersectionObserver((entries)=>{
-                entries.forEach(e=>{
-                    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-                });
-            }, { threshold: 0.15 });
-            els.forEach(el => obs.observe(el));
-
-            // no visited color changes — keep click behavior default
-        })();
-    </script>
 </section>
 
-<section class="relative overflow-hidden bg-gradient-to-br from-slate-950/5 via-cyan-100/45 to-slate-50 py-12">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.22),_transparent_40%),radial-gradient(circle_at_bottom_right,_rgba(56,189,248,0.18),_transparent_35%)]"></div>
-    <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-6 lg:grid-cols-2 items-stretch">
-            <div class="rounded-[2rem] overflow-hidden border border-slate-200/90 bg-white/95 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.16)] backdrop-blur-sm h-full">
-                <iframe class="w-full h-full min-h-[360px] border-0" src="https://maps.google.com/maps?q=Busiada%20Girls%20Secondary%20School%20Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" title="Busiada Girls Secondary School Map"></iframe>
+<!-- CTA BANNER -->
+<section class="py-8 sm:py-12">
+    <div class="page-shell">
+        <div class="section-deep rounded-[2rem] p-8 sm:p-10 lg:p-12 relative overflow-hidden reveal-on-scroll">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(77,163,224,.3),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(156,203,241,.15),transparent_30%)]" aria-hidden="true"></div>
+            <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                <div class="max-w-2xl">
+                    <p class="eyebrow">Admissions</p>
+                    <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold tracking-tight">Ready to join the Busiada community?</h2>
+                    <p class="mt-4 text-white/80 leading-8 text-lg">Learn about our admission process, requirements, and how to give your daughter a strong foundation for the future.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 lg:flex-shrink-0">
+                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !bg-white !text-brand-900 hover:!bg-brand-50 !shadow-none">Start Admission</a>
+                    <a href="{% url 'contact_page' %}" class="btn btn-ghost">Talk to Us</a>
+                </div>
             </div>
-            <div class="relative rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.16)] h-full backdrop-blur-sm overflow-hidden">
-                <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(56,189,248,0.18),_transparent_30%)]"></div>
-                <div class="relative h-full flex flex-col">
-                    <div>
-                        <p class="text-sm uppercase tracking-[0.35em] text-fuchsia-500 font-semibold mb-4">Location</p>
-                        <h2 class="text-2xl font-bold text-slate-900 mb-3">Busiada Girls Secondary School</h2>
-                        <p class="text-slate-600 mb-6">An interactive map showing our campus location in Kenya. Use the map controls to zoom and pan.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATION -->
+<section class="section-white section-pad">
+    <div class="page-shell">
+        <div class="grid gap-8 lg:grid-cols-2 items-stretch">
+            <div class="reveal-on-scroll">
+                <p class="eyebrow">Visit Us</p>
+                <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold text-brand-900 tracking-tight">Find us in Busia County</h2>
+                <p class="mt-4 text-slate-600 leading-8">We welcome parents and guardians to visit, ask questions, and learn more about life at Busiada Girls Senior School.</p>
+
+                <div class="mt-8 surface-card p-6 space-y-4">
+                    <div class="flex gap-4">
+                        <div class="icon-badge flex-shrink-0"><i data-lucide="map-pin"></i></div>
+                        <div>
+                            <p class="font-semibold text-brand-900">Address</p>
+                            <p class="text-slate-600 mt-1">P.O. Box 35-50404, Bumala, Busia County, Kenya</p>
+                        </div>
                     </div>
-                    <div class="mt-auto grid gap-4 text-sm text-slate-700 sm:grid-cols-2">
-                        <div class="rounded-3xl bg-slate-50 p-4">Country: Kenya</div>
-                        <div class="rounded-3xl bg-slate-50 p-4">County: Busia County</div>
-                        <div class="rounded-3xl bg-slate-50 p-4">Subcounty: Butula</div>
-                        <div class="rounded-3xl bg-slate-50 p-4">Location: Busiada</div>
-                        <div class="rounded-3xl bg-slate-50 p-4">Sublocation: Busiada</div>
-                        <div class="rounded-3xl bg-slate-50 p-4">Ward: Busiada Ward</div>
-                        <div class="rounded-3xl bg-slate-50 p-4">Village: Busiada Village</div>
+                    <div class="flex gap-4">
+                        <div class="icon-badge flex-shrink-0"><i data-lucide="phone"></i></div>
+                        <div>
+                            <p class="font-semibold text-brand-900">Phone</p>
+                            <a href="tel:+2547000006758" class="text-brand-700 hover:text-brand-800 mt-1 inline-block">+254 700 000 6758</a>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="icon-badge flex-shrink-0"><i data-lucide="mail"></i></div>
+                        <div>
+                            <p class="font-semibold text-brand-900">Email</p>
+                            <a href="mailto:info@busiadagirls.ac.ke" class="text-brand-700 hover:text-brand-800 mt-1 inline-block">info@busiadagirls.ac.ke</a>
+                        </div>
                     </div>
                 </div>
+            </div>
+            <div class="surface-card overflow-hidden min-h-[360px] reveal-on-scroll">
+                <iframe
+                    class="w-full h-full min-h-[360px] border-0"
+                    src="https://maps.google.com/maps?q=Busiada%20Girls%20Secondary%20School%20Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Map showing Busiada Girls Senior School location"></iframe>
             </div>
         </div>
     </div>
@@ -249,3 +283,28 @@
 {% endwith %}
 {% endblock %}
 
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = Array.from(document.querySelectorAll('.hero-slide'));
+        if (slides.length) {
+            slides.forEach((slide) => {
+                const bg = slide.dataset.bgUrl;
+                if (bg) slide.style.backgroundImage = `url('${bg}')`;
+            });
+            let current = 0;
+            slides[0].classList.remove('opacity-0');
+            slides[0].classList.add('opacity-100');
+            if (slides.length > 1) {
+                setInterval(() => {
+                    slides[current].classList.remove('opacity-100');
+                    slides[current].classList.add('opacity-0');
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.remove('opacity-0');
+                    slides[current].classList.add('opacity-100');
+                }, 5500);
+            }
+        }
+    });
+</script>
+{% endblock %}

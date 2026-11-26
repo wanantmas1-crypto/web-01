@@ -1,959 +1,592 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Busiada Girls Senior School</title>
+    <title>{% block title %}Busiada Girls Senior School{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Busiada Girls Senior School - nurturing confident, compassionate leaders through academic excellence and strong character formation.{% endblock %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
-   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
-    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            950: '#071B2F',
+                            900: '#0A2540',
+                            800: '#123B63',
+                            700: '#1D5D96',
+                            600: '#2B7EC8',
+                            500: '#4DA3E0',
+                            300: '#9CCBF1',
+                            200: '#CFE5F8',
+                            100: '#EAF4FD',
+                            50:  '#F5FAFF',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 18px 50px -24px rgba(10, 37, 64, 0.25)',
+                        card: '0 12px 40px -20px rgba(10, 37, 64, 0.18)',
+                        glow: '0 20px 45px -20px rgba(43, 126, 200, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
     <style>
+        :root {
+            --blue-950: #071B2F;
+            --blue-900: #0A2540;
+            --blue-800: #123B63;
+            --blue-700: #1D5D96;
+            --blue-600: #2B7EC8;
+            --blue-500: #4DA3E0;
+            --blue-300: #9CCBF1;
+            --blue-200: #CFE5F8;
+            --blue-100: #EAF4FD;
+            --blue-50:  #F5FAFF;
+            --ink: #0F172A;
+            --muted: #475569;
+            --surface: #FFFFFF;
+            --ring: rgba(77, 163, 224, 0.45);
+            --radius: 1.25rem;
+            --nav-height: 5rem;
+        }
+
         *, *::before, *::after { box-sizing: border-box; }
-        html {
-            scroll-behavior: smooth;
-            background: rgba(10, 37, 64, 0.04);
-            overflow-x: hidden;
-            overflow-y: overlay;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        html::-webkit-scrollbar {
-            width: 0;
-            background: transparent;
-        }
+        html { background: var(--blue-50); }
         body {
-            /* slightly increase background opacity for stronger surfaces */
-            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.28), transparent 30%), radial-gradient(circle at top right, rgba(96, 165, 250, 0.22), transparent 22%), linear-gradient(180deg, rgba(235, 248, 255, 0.98), rgba(210, 235, 255, 1));
-            color: #0f172a;
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(77, 163, 224, 0.16), transparent 28%),
+                radial-gradient(circle at top right, rgba(156, 203, 241, 0.18), transparent 24%),
+                linear-gradient(180deg, #F8FCFF 0%, var(--blue-50) 100%);
             min-height: 100vh;
             overflow-x: hidden;
-            overflow-y: overlay;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-            padding-top: 5rem;
-            color-scheme: light;
+            padding-top: var(--nav-height);
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
         }
-        body::-webkit-scrollbar {
-            width: 0;
-            background: transparent;
-        }
-        body::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        body::-webkit-scrollbar-thumb {
-            background: transparent;
-        }
+        img { max-width: 100%; height: auto; }
+        a { color: inherit; }
+        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
 
-        :root {
-            --spacing: 1rem;
-            --container-3xs: 16rem;
-            --container-2xs: 18rem;
-            --container-xs: 20rem;
-            --container-sm: 24rem;
-            --container-md: 28rem;
-            --container-lg: 32rem;
-            --container-xl: 36rem;
-            --container-2xl: 42rem;
-            --container-3xl: 48rem;
-            --container-4xl: 56rem;
-            --container-5xl: 64rem;
-            --container-6xl: 72rem;
-            --container-7xl: 80rem;
-            --color-blue-50: oklch(97% 0.014 254.604);
-            --color-blue-100: oklch(93.2% 0.032 255.585);
-            --color-blue-200: oklch(88.2% 0.059 254.128);
-            --color-blue-300: oklch(80.9% 0.105 251.813);
-            --color-blue-400: oklch(70.7% 0.165 254.624);
-            --color-blue-500: oklch(62.3% 0.214 259.815);
-            --color-blue-600: oklch(54.6% 0.245 262.881);
-            --color-blue-700: oklch(48.8% 0.243 264.376);
-            --color-blue-800: oklch(42.4% 0.199 265.638);
-            --color-blue-900: oklch(37.9% 0.146 265.522);
-            --color-blue-950: oklch(28.2% 0.091 267.935);
-            --color-bg: var(--color-blue-50);
-            --color-surface: #ffffff;
-            --color-text: #0f172a;
-            --color-muted: rgba(15, 23, 42, 0.72);
+        /* Accessibility / Nelson: visibility, error prevention, control */
+        .skip-link {
+            position: absolute; left: 1rem; top: -100px; z-index: 2000;
+            padding: .75rem 1rem; background: #fff; color: var(--blue-900);
+            border-radius: .75rem; box-shadow: 0 10px 30px rgba(10,37,64,.15);
+            font-weight: 600; transition: top .2s ease;
+        }
+        .skip-link:focus { top: 1rem; outline: 3px solid var(--ring); outline-offset: 2px; }
+        :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
         }
 
-        .w-1 { width: calc(var(--spacing) * 1); }
-        .w-2 { width: calc(var(--spacing) * 2); }
-        .w-3 { width: calc(var(--spacing) * 3); }
-        .w-4 { width: calc(var(--spacing) * 4); }
-        .w-5 { width: calc(var(--spacing) * 5); }
-        .w-6 { width: calc(var(--spacing) * 6); }
-        .w-8 { width: calc(var(--spacing) * 8); }
-        .w-10 { width: calc(var(--spacing) * 10); }
-        .w-12 { width: calc(var(--spacing) * 12); }
-        .w-1\/2 { width: calc(50%); }
-        .w-1\/3 { width: calc(33.3333%); }
-        .w-2\/3 { width: calc(66.6667%); }
-        .w-1\/4 { width: calc(25%); }
-        .w-3\/4 { width: calc(75%); }
-        .w-1\/5 { width: calc(20%); }
-        .w-2\/5 { width: calc(40%); }
-        .w-3\/5 { width: calc(60%); }
-        .w-4\/5 { width: calc(80%); }
-        .w-1\/6 { width: calc(16.6667%); }
-        .w-5\/6 { width: calc(83.3333%); }
-        .w-3xs { width: var(--container-3xs); }
-        .w-2xs { width: var(--container-2xs); }
-        .w-xs { width: var(--container-xs); }
-        .w-sm { width: var(--container-sm); }
-        .w-md { width: var(--container-md); }
-        .w-lg { width: var(--container-lg); }
-        .w-xl { width: var(--container-xl); }
-        .w-2xl { width: var(--container-2xl); }
-        .w-3xl { width: var(--container-3xl); }
-        .w-4xl { width: var(--container-4xl); }
-        .w-5xl { width: var(--container-5xl); }
-        .w-6xl { width: var(--container-6xl); }
-        .w-7xl { width: var(--container-7xl); }
-        .w-auto { width: auto; }
-        .w-px { width: 1px; }
-        .w-full { width: 100%; }
-        .w-screen { width: 100vw; }
-        .w-min { width: min-content; }
-        .w-max { width: max-content; }
-        .w-fit { width: fit-content; }
-        .size-1 { width: calc(var(--spacing) * 1); height: calc(var(--spacing) * 1); }
-        .size-2 { width: calc(var(--spacing) * 2); height: calc(var(--spacing) * 2); }
-        .size-3 { width: calc(var(--spacing) * 3); height: calc(var(--spacing) * 3); }
-        .size-4 { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
-        .size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }
-        .size-full { width: 100%; height: 100%; }
-        .size-auto { width: auto; height: auto; }
-        .size-px { width: 1px; height: 1px; }
-        .size-min { width: min-content; height: min-content; }
-        .size-max { width: max-content; height: max-content; }
-        .size-fit { width: fit-content; height: fit-content; }
+        .page-shell { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; }
+        .section-pad { padding: 5rem 0; }
+        .section-pad-sm { padding: 3.5rem 0; }
+        @media (max-width: 768px) { .section-pad { padding: 3.5rem 0; } }
 
-        .bg-blue-50 { background: var(--color-blue-50); }
-        .bg-blue-100 { background: var(--color-blue-100); }
-        .bg-blue-200 { background: var(--color-blue-200); }
-        .bg-blue-300 { background: var(--color-blue-300); }
-        .bg-blue-400 { background: var(--color-blue-400); }
-        .bg-blue-500 { background: var(--color-blue-500); }
-        .bg-blue-600 { background: var(--color-blue-600); }
-        .bg-blue-700 { background: var(--color-blue-700); }
-        .bg-blue-800 { background: var(--color-blue-800); }
-        .bg-blue-900 { background: var(--color-blue-900); }
-        .bg-blue-950 { background: var(--color-blue-950); }
-        .text-blue-700 { color: var(--color-blue-700); }
-        .text-blue-900 { color: var(--color-blue-900); }
-        .border-blue-500 { border-color: var(--color-blue-500); }
-        .shadow-soft { box-shadow: 0 18px 60px rgba(10, 37, 64, 0.12); }
-
-        .bg-white,
-        .bg-white\/95,
-        .bg-white\/90,
-        .bg-white\/85,
-        .bg-white\/80,
-        .bg-white\/70,
-        .bg-white\/60,
-        .bg-white\/50,
-        .bg-slate-50,
-        .bg-slate-50\/90,
-        .bg-slate-50\/95,
-        .bg-slate-50\/80,
-        .bg-slate-50\/70 {
-            /* Increase perceived opacity for surface cards */
-            background-color: rgba(235, 245, 255, 0.985) !important;
-            color: inherit;
-        }
-
-        .bg-white\/10,
-        .bg-white\/5,
-        .bg-white\/20,
-        .bg-slate-100,
-        .bg-slate-100\/80 {
-            background-color: rgba(221, 237, 255, 0.78) !important;
-        }
-
-        .border-slate-200 {
-            border-color: rgba(147, 197, 253, 0.45) !important;
-        }
-
-        .section-strong,
-        .footer-surface {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(30, 64, 175, 0.95));
-            color: white;
-        }
-
-        .page-shell { max-width: min(1180px, 100%); margin: 0 auto; padding: 0 1.25rem; }
-        .footer-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-        .footer-column { display: grid; gap: 0.85rem; }
-        .footer-small { font-size: 0.88rem; line-height: 1.5; }
-        .footer-heading { font-size: 1rem; }
-        .footer-icon { width: 2rem; height: 2rem; }
-        .site-nav { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; }
-        .site-nav-inner { width: min(1180px, 100%); margin: 0 auto; padding: 0 1.25rem; }
-        .responsive-img { width: 100%; max-width: 100%; height: auto; display: block; }
-        .responsive-card { width: 100%; overflow: hidden; border-radius: 1.5rem; }
-        .text-hero { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.05; }
-        .text-lead { font-size: clamp(1rem, 2.2vw, 1.15rem); }
-
-        @media (min-width: 640px) {
-            .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        @media (min-width: 1024px) {
-            .footer-grid { gap: 1.25rem; }
-        }
-        @media (max-width: 1024px) {
-            .nav-shell, .page-shell { padding-left: 1rem; padding-right: 1rem; }
-        }
-        @media (max-width: 768px) {
-            .site-nav .md\:hidden, .site-nav .hidden { display: none !important; }
-            .mobile-only { display: block !important; }
-            .desktop-only { display: none !important; }
-        }
-        @media (max-width: 640px) {
-            .page-shell { padding: 0 0.75rem; }
-            .footer-grid { gap: 1rem; }
-            .brand-title { font-size: 1rem; }
-        }
-
-        .static-nav { position: sticky; top: 0; background: rgba(10, 37, 64, 0.92); backdrop-filter: blur(10px); }
-        .footer-surface { background: var(--color-blue-900); color: white; }
-        .footer-surface a { color: rgba(255,255,255,0.85); }
-        .footer-surface a:hover { color: #ffffff; }
-
-        .layout-grid {
-            display: grid;
-            gap: 1.5rem;
-            grid-template-columns: 1fr;
-        }
-        @media (min-width: 768px) {
-            .layout-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); }
-        }
-        @media (min-width: 1280px) {
-            .layout-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-        }
-
-        .break-100 { width: 100%; }
-        .break-90 { width: 90%; }
-        .break-80 { width: 80%; }
-        .break-70 { width: 70%; }
-        .break-60 { width: 60%; }
-        .break-50 { width: 50%; }
-
-        .screen-xs { max-width: 320px; }
-        .screen-sm { max-width: 480px; }
-        .screen-md { max-width: 768px; }
-        .screen-lg { max-width: 1024px; }
-        .screen-xl { max-width: 1280px; }
-        .screen-2xl { max-width: 1536px; }
-        .screen-3xl { max-width: 1792px; }
-
-        .section-surface { background: var(--color-blue-50); }
-        .section-strong { background: var(--color-blue-900); color: white; }
-
-        .btn-primary { background: var(--color-blue-600); color: #fff; border: 1px solid transparent; }
-        .btn-primary:hover { background: var(--color-blue-700); }
-        .btn-secondary { background: #ffffff; color: var(--color-blue-900); border: 1px solid var(--color-blue-200); }
-
-        .text-slate-700 { color: rgba(15, 23, 42, 0.75); }
-        .text-slate-500 { color: rgba(100, 116, 139, 0.72); }
-        .border-soft { border-color: rgba(148, 163, 184, 0.18); }
-
-        .max-w-screen-sm { max-width: 36rem; }
-        .max-w-screen-md { max-width: 48rem; }
-        .max-w-screen-lg { max-width: 64rem; }
-        .max-w-screen-xl { max-width: 80rem; }
-        .max-w-screen-2xl { max-width: 96rem; }
-
-        .p-safe { padding: env(safe-area-inset-top, 1rem) env(safe-area-inset-right, 1rem) env(safe-area-inset-bottom, 1rem) env(safe-area-inset-left, 1rem); }
-
-        .fill-container { width: 100%; min-height: 100vh; }
-
-        .image-block { width: 100%; height: auto; max-height: 80vh; object-fit: cover; }
-        .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
-        .card-grid-lg { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
-        .card-grid-sm { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-
-        .responsive-cta { width: min(100%, 18rem); }
-
-        .nav-gap { gap: 1rem; }
-        .nav-link { display: inline-flex; align-items: center; gap: 0.5rem; }
-        .nav-link:hover { text-decoration: none; }
-
-        .img-cover { object-fit: cover; width: 100%; height: 100%; }
-        .img-contain { object-fit: contain; width: 100%; height: 100%; }
-
-        .stack { display: flex; flex-direction: column; gap: 1rem; }
-        .stack-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
-
-        .text-xxs { font-size: 0.72rem; }
-        .text-xs { font-size: 0.78rem; }
-        .text-sm { font-size: 0.9rem; }
-        .text-base { font-size: 1rem; }
-        .text-lg { font-size: 1.125rem; }
-        .text-xl { font-size: 1.25rem; }
-        .text-2xl { font-size: 1.5rem; }
-        .text-3xl { font-size: 1.875rem; }
-        .text-4xl { font-size: 2.25rem; }
-
-        .button-responsive { min-width: 8rem; width: fit-content; padding: 0.75rem 1.25rem; }
-
-        .footer-column { display: grid; gap: 1rem; }
-
-        .nav-sticky { position: sticky; top: 0; left: 0; right: 0; z-index: 1000; }
-        .nav-overlay { background: rgba(10, 37, 64, 0.92); border-bottom: 1px solid rgba(255,255,255,0.08); }
-
-        .headline-wide { max-width: 70ch; }
-        .text-soft { color: rgba(15, 23, 42, 0.68); }
-        .text-strong { color: var(--color-blue-900); }
-        .text-accent { color: var(--color-blue-600); }
-
-        .border-radius-xl { border-radius: 1.5rem; }
-        .border-radius-lg { border-radius: 1.25rem; }
-        .border-radius-md { border-radius: 1rem; }
-        .border-radius-sm { border-radius: 0.75rem; }
-
-        .gap-wide { gap: 1.5rem; }
-        .gap-tight { gap: 0.75rem; }
-
-        .section-pad { padding: 3rem 0; }
-        .section-pad-sm { padding: 2rem 0; }
-        .section-pad-lg { padding: 4rem 0; }
-
-        .hero-shell { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-        @media (min-width: 960px) { .hero-shell { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
-
-        .footer-links { display: grid; gap: 0.75rem; }
-        .footer-links a { color: rgba(255,255,255,0.82); }
-
-        .nav-shell {
-            width: 100%;
-            max-width: 100%;
-        }
+        /* Navigation - consistency & recognition */
         .site-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            backdrop-filter: blur(8px);
-            width: 100%;
-            display: block;
-            will-change: transform;
+            position: fixed; inset: 0 0 auto 0; z-index: 1000;
+            background: linear-gradient(135deg, rgba(7,27,47,.92), rgba(10,37,64,.88));
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(156, 203, 241, 0.12);
         }
-
-        body > .site-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+        .nav-shell { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
+        .nav-link, .nav-dropdown-trigger, .mobile-nav-toggle {
+            display: inline-flex; align-items: center; gap: .45rem;
+            padding: .65rem .9rem; border-radius: .85rem;
+            font-size: .925rem; font-weight: 500; color: rgba(255,255,255,.9);
+            transition: background-color .2s ease, color .2s ease, transform .2s ease;
+            white-space: nowrap;
         }
-        .brand-wrap {
-            min-width: 0;
-            flex: 1 1 auto;
+        .nav-link:hover, .nav-dropdown-trigger:hover, .mobile-nav-toggle:hover,
+        .nav-link:focus-visible, .nav-dropdown-trigger:focus-visible {
+            background: rgba(156, 203, 241, 0.14); color: #fff;
         }
-        .brand-title {
-            display: block;
-            line-height: 1.15;
-            word-break: break-word;
-        }
-        .brand-subtitle {
-            display: block;
-        }
-        @media (max-width: 640px) {
-            .brand-title { font-size: 0.98rem; }
-            .brand-subtitle { display: none; }
-        }
-        .mobile-menu-scroll {
-            width: 100%;
-        }
-        .site-nav .desktop-nav-item {
-            position: relative;
-        }
-        .site-nav .desktop-nav-item:not(:last-child)::after {
-            content: '-';
-            color: rgba(255, 255, 255, 0.72);
-            margin: 0 0.6rem;
-            font-weight: 600;
-        }
-        .page-shell {
-            max-width: 1180px;
-            margin: 0 auto;
-            min-height: calc(100vh - 5rem);
-            padding-top: 1.5rem;
-            padding-bottom: 3rem;
-        }
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1100;
-            height: 3px;
-            width: 0;
-            background: linear-gradient(90deg, #38bdf8, #0ea5e9, #2563eb);
-            box-shadow: 0 0 16px rgba(14, 165, 233, 0.35);
-            transition: width 0.15s ease-out;
-        }
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .reveal-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .panel-card,
-        .content-card,
-        .nav-dropdown-trigger,
-        .mobile-nav-toggle,
-        .dropdown-link,
-        .footer-icon {
-            transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
-        }
-        .panel-card:hover,
-        .content-card:hover,
-        .nav-dropdown-trigger:hover,
-        .mobile-nav-toggle:hover,
-        .dropdown-link:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
-        }
-        .panel-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(240, 249, 255, 0.98));
-        }
-        .panel-card:hover {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.995), rgba(224, 242, 254, 0.98));
-        }
-        .content-card {
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98));
-            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.05);
-        }
-        .surface-sky {
-            background: linear-gradient(135deg, rgba(224, 242, 254, 0.96), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(14, 165, 233, 0.22);
-        }
-        .surface-amber {
-            background: linear-gradient(135deg, rgba(254, 249, 195, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(245, 158, 11, 0.24);
-        }
-        .surface-rose {
-            background: linear-gradient(135deg, rgba(255, 237, 242, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(244, 114, 182, 0.24);
-        }
-        .surface-violet {
-            background: linear-gradient(135deg, rgba(237, 233, 254, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(139, 92, 246, 0.24);
-        }
-        .surface-emerald {
-            background: linear-gradient(135deg, rgba(220, 252, 231, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(16, 185, 129, 0.24);
-        }
-        .surface-slate {
-            background: linear-gradient(135deg, rgba(241, 245, 249, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(100, 116, 139, 0.2);
-        }
-        .footer-icon:hover {
-            transform: rotate(-4deg) scale(1.08);
-        }
-        .site-footer-mobile {
-            transition: opacity .3s ease, transform .3s ease;
-        }
-        @media (max-width: 768px) {
-            .site-footer-mobile {
-                opacity: 0;
-                transform: translateY(16px);
-                pointer-events: none;
-            }
-            .site-footer-mobile.is-visible {
-                opacity: 1;
-                transform: translateY(0);
-                pointer-events: auto;
-            }
-        }
-        .scroll-fade {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .7s ease, transform .7s ease;
-        }
-        .scroll-fade.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .nav-link.is-active { background: rgba(77, 163, 224, 0.2); color: #fff; }
         .dropdown-menu {
-            min-width: 15rem;
-            animation: dropdownFade .18s ease;
+            position: absolute; top: calc(100% + .5rem); left: 0; min-width: 16rem;
+            padding: .6rem; background: rgba(255,255,255,.98); color: var(--ink);
+            border: 1px solid rgba(156, 203, 241, 0.35); border-radius: 1rem;
+            box-shadow: 0 24px 60px -24px rgba(10,37,64,.35);
         }
         .dropdown-link {
-            border-radius: 0.9rem;
-            transition: transform .18s ease, background-color .18s ease, color .18s ease;
+            display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem;
+            border-radius: .75rem; font-size: .92rem; color: #1e293b;
+            transition: background-color .2s ease, color .2s ease, transform .2s ease;
         }
-        .dropdown-link:hover {
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            color: #0A2540;
-            transform: translateX(3px);
+        .dropdown-link:hover, .dropdown-link:focus-visible {
+            background: linear-gradient(135deg, var(--blue-100), #fff); color: var(--blue-900);
+            transform: translateX(2px);
         }
-        .dropdown-link:hover i {
-            color: #1d4ed8;
+        .dropdown-link svg, .dropdown-link i { color: var(--blue-700); width: 1rem; height: 1rem; flex-shrink: 0; }
+        .mobile-panel {
+            border-top: 1px solid rgba(156,203,241,.12);
+            background: linear-gradient(180deg, rgba(10,37,64,.98), rgba(7,27,47,.98));
         }
-        @keyframes dropdownFade {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+        .mobile-nav-toggle { width: 100%; justify-content: space-between; padding: .85rem 1rem; }
+        .mobile-submenu a {
+            display: block; padding: .65rem .9rem; border-radius: .7rem;
+            color: rgba(255,255,255,.86); font-size: .92rem;
         }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-14px); }
+        .mobile-submenu a:hover { background: rgba(156,203,241,.12); color: #fff; }
+
+        /* Buttons - clear affordance */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+            padding: .85rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
+            line-height: 1; text-decoration: none; border: 1px solid transparent;
+            transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+            cursor: pointer; white-space: nowrap;
         }
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
-
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue-700), var(--blue-600)); color: #fff;
+            box-shadow: 0 16px 34px -18px rgba(43,126,200,.65);
         }
-        /* Hero slideshow effects */
-.landing-slide {
-    opacity: 0;
-    transition: opacity 1.8s ease-in-out;
-    animation: kenburns 12s ease-in-out infinite;
-}
+        .btn-primary:hover { background: linear-gradient(135deg, var(--blue-800), var(--blue-700)); box-shadow: 0 20px 40px -18px rgba(43,126,200,.55); color: #fff; }
+        .btn-secondary {
+            background: #fff; color: var(--blue-800); border-color: rgba(156,203,241,.45);
+        }
+        .btn-secondary:hover { background: var(--blue-50); color: var(--blue-900); border-color: rgba(77,163,224,.45); }
+        .btn-ghost {
+            background: rgba(255,255,255,.1); color: #fff; border-color: rgba(156,203,241,.28);
+            backdrop-filter: blur(8px);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,.18); color: #fff; }
+        .btn-outline {
+            background: #fff; color: var(--blue-800); border-color: var(--blue-200);
+        }
+        .btn-outline:hover { background: var(--blue-50); border-color: var(--blue-300); color: var(--blue-900); }
 
-.landing-slide.opacity-100 {
-    opacity: 1;
-}
+        /* Surfaces */
+        .surface-card {
+            background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,250,255,.94));
+            border: 1px solid rgba(156, 203, 241, 0.28);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card, 0 12px 40px -20px rgba(10,37,64,.18));
+        }
+        .surface-card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .surface-card-hover:hover { transform: translateY(-4px); box-shadow: 0 24px 55px -28px rgba(10,37,64,.28); border-color: rgba(77,163,224,.35); }
+        .section-fade { background: linear-gradient(180deg, var(--blue-50) 0%, var(--blue-100) 100%); }
+        .section-white { background: linear-gradient(180deg, #fff 0%, var(--blue-50) 100%); }
+        .section-deep {
+            background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+            color: #fff;
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--blue-700);
+        }
+        .eyebrow::before { content: ''; width: 1.75rem; height: 2px; background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); border-radius: 999px; }
+        .section-deep .eyebrow { color: var(--blue-300); }
+        .section-deep .eyebrow::before { background: linear-gradient(90deg, var(--blue-300), rgba(156,203,241,.2)); }
 
-@keyframes kenburns {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.08);
-    }
-    100% {
-        transform: scale(1.15);
-    }
-}
+        .icon-badge {
+            width: 3rem; height: 3rem; border-radius: 1rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--blue-100), #fff); color: var(--blue-700);
+            border: 1px solid rgba(156,203,241,.35);
+        }
+        .icon-badge svg { width: 1.35rem; height: 1.35rem; }
 
-/* Dark gradient shading */
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.15),
-            rgba(0,0,0,0.35),
-            rgba(0,0,0,0.65)
-        );
-    z-index: 2;
-    pointer-events: none;
-}
+        /* Backward-compatible classes used across templates */
+        .content-card, .panel-card {
+            background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(245,250,255,.95));
+            border: 1px solid rgba(156, 203, 241, 0.28);
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 40px -20px rgba(10,37,64,.18);
+        }
+        .panel-card { padding: 1.5rem; }
+        .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .text-hero { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; }
+        .text-lead { font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.75; color: var(--muted); }
+        .reveal-on-scroll, .scroll-fade { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal-on-scroll.visible, .scroll-fade.visible { opacity: 1; transform: translateY(0); }
 
-/* Wind movement */
-.wind-effect {
-    animation: windFlow 10s ease-in-out infinite alternate;
-}
+        /* Legacy compatibility for existing templates */
+        .text-accent { color: var(--blue-700); }
+        .text-soft { color: var(--muted); }
+        .text-strong { color: var(--blue-900); }
+        .section-surface { background: var(--blue-50); }
+        .section-strong { background: linear-gradient(135deg, var(--blue-950), var(--blue-900)); color: #fff; }
+        .footer-surface { background: linear-gradient(180deg, var(--blue-900), var(--blue-950)); color: #fff; }
+        .shadow-soft { box-shadow: 0 18px 50px -24px rgba(10,37,64,.25); }
+        .bg-blue-50 { background: var(--blue-50); } .bg-blue-100 { background: var(--blue-100); }
+        .bg-blue-600 { background: var(--blue-700); } .bg-blue-700 { background: var(--blue-800); }
+        .bg-blue-900 { background: var(--blue-900); } .text-blue-700 { color: var(--blue-700); }
+        .text-blue-900 { color: var(--blue-900); } .border-blue-500 { border-color: var(--blue-500); }
+        .btn-secondary:not(.btn) { background: #fff; color: var(--blue-800); border: 1px solid rgba(156,203,241,.45); }
 
-@keyframes windFlow {
-    from {
-        transform: translateX(-10px);
-    }
-    to {
-        transform: translateX(10px);
-    }
-}
+        /* Footer */
+        .site-footer {
+            background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-950) 100%);
+            color: #fff; position: relative; overflow: hidden;
+        }
+        .site-footer::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at top right, rgba(77,163,224,.18), transparent 30%);
+            pointer-events: none;
+        }
+        .footer-link { color: rgba(255,255,255,.78); transition: color .2s ease, transform .2s ease; display: inline-flex; align-items: center; gap: .5rem; }
+        .footer-link:hover { color: #fff; transform: translateX(2px); }
+        .social-link {
+            width: 2.5rem; height: 2.5rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.06); border: 1px solid rgba(156,203,241,.2); color: #fff;
+            transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
+        }
+        .social-link:hover { background: rgba(77,163,224,.22); border-color: rgba(156,203,241,.4); transform: translateY(-2px); color: #fff; }
+        .social-link svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
 
-.particles {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.particles::before,
-.particles::after {
-    content: "";
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    background:
-        radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 2px);
-    background-size: 50px 50px;
-    animation: drift 30s linear infinite;
-}
-
-.particles::after {
-    animation-direction: reverse;
-    opacity: .5;
-}
-
-@keyframes drift {
-    from {
-        transform: translateY(0) translateX(0);
-    }
-    to {
-        transform: translateY(-120px) translateX(60px);
-    }
-}
-@keyframes floatBlob {
-    0% {
-        transform: translate(0,0);
-    }
-    50% {
-        transform: translate(30px,-20px);
-    }
-    100% {
-        transform: translate(-20px,20px);
-    }
-}
-
-.floating-blob {
-    animation: floatBlob 15s ease-in-out infinite alternate;
-}
-.hero-aurora {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 30%, rgba(255,0,128,.25), transparent 30%),
-        radial-gradient(circle at 80% 20%, rgba(0,255,255,.25), transparent 35%),
-        radial-gradient(circle at 60% 80%, rgba(255,255,0,.15), transparent 30%);
-    animation: auroraMove 20s linear infinite;
-}
-
-@keyframes auroraMove {
-    0% { transform: translateX(0); }
-    50% { transform: translateX(-30px); }
-    100% { transform: translateX(30px); }
-}
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1100;
+            background: linear-gradient(90deg, var(--blue-500), var(--blue-300));
+            box-shadow: 0 0 12px rgba(77,163,224,.45);
+        }
+        .field-input {
+            width: 100%; padding: .85rem 1rem; border-radius: .9rem;
+            border: 1px solid rgba(156,203,241,.45); background: #fff; color: var(--ink);
+        }
+        .field-input:focus { outline: 3px solid var(--ring); outline-offset: 1px; border-color: var(--blue-500); }
     </style>
+    {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-sky-50 text-zinc-900">
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navbar -->
-    <nav class="site-nav bg-[#0A2540] text-white fixed top-0 z-50 shadow-lg">
-        <div class="nav-shell mx-auto px-3 sm:px-6">
-            <div class="flex items-center justify-between gap-3 py-3 sm:py-4 min-h-[4rem]">
-                <a href="{% url 'home' %}" class="brand-wrap flex items-center gap-3 hover:scale-[1.02] transition-transform">
-                    <div class="w-10 h-10 md:w-11 md:h-11 flex-shrink-0 bg-white rounded-2xl flex items-center justify-center text-[#0A2540] font-bold text-2xl md:text-3xl">B</div>
+    <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-shell">
+            <div class="flex items-center justify-between gap-4 min-h-[5rem] py-3">
+                <a href="{% url 'home' %}" class="flex items-center gap-3 min-w-0 group" aria-label="Busiada Girls Senior School home">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-white to-brand-100 text-brand-900 flex items-center justify-center font-display font-extrabold text-xl shadow-soft flex-shrink-0">B</div>
                     <div class="min-w-0">
-                        <span class="brand-title font-bold text-sm sm:text-base md:text-xl">Busiada Girls Senior School</span>
-                        <span class="brand-subtitle block text-xs text-white/70">Unleash Your Potential</span>
+                        <span class="block font-display font-bold text-white text-base sm:text-lg leading-tight truncate">Busiada Girls Senior School</span>
+                        <span class="block text-xs sm:text-sm text-brand-200/90 truncate">Unleash Your Potential</span>
                     </div>
                 </a>
 
-                <div class="hidden lg:flex items-center gap-x-2 text-sm font-medium">
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#1E3A8A] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="about-menu" aria-expanded="false" aria-controls="about-menu">About <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="about-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'school_history' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-book-open text-sm text-[#0A2540]"></i><span>School History</span></a>
-                            <a href="{% url 'site_page' slug='location' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-location-dot text-sm text-[#0A2540]"></i><span>Location</span></a>
-                            <a href="{% url 'school_anthem' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-music text-sm text-[#0A2540]"></i><span>School Anthem</span></a>
-                            <a href="{% url 'school_leadership' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-users-gear text-sm text-[#0A2540]"></i><span>School Leadership</span></a>
-                            <a href="{% url 'strategic_plan' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-chart-line text-sm text-[#0A2540]"></i><span>Strategic Plan</span></a>
-                            <a href="{% url 'school_chaplaincy' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-church text-sm text-[#0A2540]"></i><span>School Chaplaincy</span></a>
-                            <a href="{% url 'service_charter' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-file-lines text-sm text-[#0A2540]"></i><span>Service Charter</span></a>
-                            <a href="{% url 'contact_page' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-address-book text-sm text-[#0A2540]"></i><span>Contacts</span></a>
+                <div class="hidden lg:flex items-center gap-1">
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="about-menu" aria-expanded="false" aria-controls="about-menu">
+                            About <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="about-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'school_history' %}" class="dropdown-link"><i data-lucide="book-open"></i><span>School History</span></a>
+                            <a href="{% url 'site_page' slug='location' %}" class="dropdown-link"><i data-lucide="map-pin"></i><span>Location</span></a>
+                            <a href="{% url 'school_anthem' %}" class="dropdown-link"><i data-lucide="music"></i><span>School Anthem</span></a>
+                            <a href="{% url 'school_leadership' %}" class="dropdown-link"><i data-lucide="users"></i><span>School Leadership</span></a>
+                            <a href="{% url 'strategic_plan' %}" class="dropdown-link"><i data-lucide="target"></i><span>Strategic Plan</span></a>
+                            <a href="{% url 'school_chaplaincy' %}" class="dropdown-link"><i data-lucide="heart-handshake"></i><span>School Chaplaincy</span></a>
+                            <a href="{% url 'service_charter' %}" class="dropdown-link"><i data-lucide="file-text"></i><span>Service Charter</span></a>
+                            <a href="{% url 'contact_page' %}" class="dropdown-link"><i data-lucide="phone"></i><span>Contacts</span></a>
                         </div>
                     </div>
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#1E3A8A] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="admissions-menu" aria-expanded="false" aria-controls="admissions-menu">Admissions <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="admissions-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'site_page' slug='admission-process' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-file-signature text-sm text-[#0A2540]"></i><span>Admission Process</span></a>
-                            <a href="{% url 'fee_payment' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-credit-card text-sm text-[#0A2540]"></i><span>Fee Payment</span></a>
-                            <a href="{% url 'site_page' slug='admissions-office' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-building text-sm text-[#0A2540]"></i><span>Admissions Office</span></a>
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="admissions-menu" aria-expanded="false" aria-controls="admissions-menu">
+                            Admissions <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="admissions-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'site_page' slug='admission-process' %}" class="dropdown-link"><i data-lucide="clipboard-list"></i><span>Admission Process</span></a>
+                            <a href="{% url 'fee_payment' %}" class="dropdown-link"><i data-lucide="credit-card"></i><span>Fee Payment</span></a>
+                            <a href="{% url 'site_page' slug='admissions-office' %}" class="dropdown-link"><i data-lucide="building-2"></i><span>Admissions Office</span></a>
                         </div>
                     </div>
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#1E3A8A] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="academics-menu" aria-expanded="false" aria-controls="academics-menu">Academics <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="academics-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'academics_844' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-school text-sm text-[#0A2540]"></i><span>8-4-4</span></a>
-                            <a href="{% url 'academics_26333' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-graduation-cap text-sm text-[#0A2540]"></i><span>2-6-3-3-3</span></a>
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="academics-menu" aria-expanded="false" aria-controls="academics-menu">
+                            Academics <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="academics-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'academics_844' %}" class="dropdown-link"><i data-lucide="library-big"></i><span>8-4-4 Curriculum</span></a>
+                            <a href="{% url 'academics_26333' %}" class="dropdown-link"><i data-lucide="graduation-cap"></i><span>Senior School (CBE)</span></a>
                         </div>
                     </div>
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#1E3A8A] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="student-life-menu" aria-expanded="false" aria-controls="student-life-menu">Student Life <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="student-life-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'boarding' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-bed text-sm text-[#0A2540]"></i><span>Boarding</span></a>
-                            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-hands-praying text-sm text-[#0A2540]"></i><span>Guiding & Counselling</span></a>
-                            <a href="{% url 'site_page' slug='games-sports' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-futbol text-sm text-[#0A2540]"></i><span>Games & Sports</span></a>
-                            <a href="{% url 'site_page' slug='clubs-societies' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-users text-sm text-[#0A2540]"></i><span>Clubs & Societies</span></a>
-                            <a href="{% url 'site_page' slug='performing-visual-arts' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-palette text-sm text-[#0A2540]"></i><span>Performing & Visual Arts</span></a>
-                            <a href="{% url 'site_page' slug='student-welfare' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-hands-holding text-sm text-[#0A2540]"></i><span>Student Welfare</span></a>
-                            <a href="{% url 'site_page' slug='school-gallery' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-image text-sm text-[#0A2540]"></i><span>School Gallery</span></a>
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="student-life-menu" aria-expanded="false" aria-controls="student-life-menu">
+                            Student Life <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="student-life-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'boarding' %}" class="dropdown-link"><i data-lucide="home"></i><span>Boarding</span></a>
+                            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="dropdown-link"><i data-lucide="heart"></i><span>Guiding &amp; Counselling</span></a>
+                            <a href="{% url 'site_page' slug='games-sports' %}" class="dropdown-link"><i data-lucide="trophy"></i><span>Games &amp; Sports</span></a>
+                            <a href="{% url 'site_page' slug='clubs-societies' %}" class="dropdown-link"><i data-lucide="users-round"></i><span>Clubs &amp; Societies</span></a>
+                            <a href="{% url 'site_page' slug='performing-visual-arts' %}" class="dropdown-link"><i data-lucide="palette"></i><span>Performing &amp; Visual Arts</span></a>
+                            <a href="{% url 'site_page' slug='student-welfare' %}" class="dropdown-link"><i data-lucide="shield-check"></i><span>Student Welfare</span></a>
+                            <a href="{% url 'site_page' slug='school-gallery' %}" class="dropdown-link"><i data-lucide="images"></i><span>School Gallery</span></a>
                         </div>
                     </div>
-                    <a href="{% url 'boarding' %}" class="desktop-nav-item px-4 py-2 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all">Departments</a>
-                    <a href="{% url 'announcements' %}" class="desktop-nav-item px-4 py-2 hover:bg-[#1E3A8A] rounded-xl transition-all">Announcements</a>
+                    <a href="{% url 'announcements' %}" class="nav-link">Announcements</a>
+                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary ml-2 !py-2.5 !px-5 !text-sm">Apply Now</a>
                 </div>
 
-                <button id="menu-btn" class="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-xl text-white hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-cyan-300" aria-label="Open menu" aria-expanded="false" type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+                <button id="menu-btn" class="inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
+                    <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+                    <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-menu" class="navbar-collapse hidden lg:hidden bg-[#0A2540] text-white px-3 pb-4">
-            <div class="mobile-menu-scroll grid gap-2 py-3">
-                <a href="{% url 'home' %}" class="block px-4 py-3 rounded-xl hover:bg-white/10">Home</a>
+        <div id="mobile-menu" class="mobile-panel hidden lg:hidden">
+            <div class="nav-shell py-4 grid gap-2 max-h-[calc(100vh-5rem)] overflow-y-auto">
+                <a href="{% url 'home' %}" class="nav-link !justify-start">Home</a>
 
-                <div class="rounded-2xl border border-white/10 bg-white/6">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-about" aria-expanded="false">
-                        <span>About</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-about" aria-expanded="false">
+                        <span>About</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-about" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'school_history' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School History</a>
-                        <a href="{% url 'site_page' slug='location' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Location</a>
-                        <a href="{% url 'school_anthem' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Anthem</a>
-                        <a href="{% url 'school_leadership' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Leadership</a>
-                        <a href="{% url 'strategic_plan' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Strategic Plan</a>
-                        <a href="{% url 'school_chaplaincy' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Chaplaincy</a>
-                        <a href="{% url 'service_charter' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Service Charter</a>
-                        <a href="{% url 'contact_page' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Contacts</a>
+                    <div id="mobile-about" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'school_history' %}">School History</a>
+                        <a href="{% url 'site_page' slug='location' %}">Location</a>
+                        <a href="{% url 'school_anthem' %}">School Anthem</a>
+                        <a href="{% url 'school_leadership' %}">School Leadership</a>
+                        <a href="{% url 'strategic_plan' %}">Strategic Plan</a>
+                        <a href="{% url 'school_chaplaincy' %}">School Chaplaincy</a>
+                        <a href="{% url 'service_charter' %}">Service Charter</a>
+                        <a href="{% url 'contact_page' %}">Contacts</a>
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 bg-white/6">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-admissions" aria-expanded="false">
-                        <span>Admissions</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-admissions" aria-expanded="false">
+                        <span>Admissions</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-admissions" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'site_page' slug='admission-process' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Admission Process</a>
-                        <a href="{% url 'site_page' slug='fee-payment' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Fee Payment</a>
-                        <a href="{% url 'site_page' slug='admissions-office' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Admissions Office</a>
+                    <div id="mobile-admissions" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'site_page' slug='admission-process' %}">Admission Process</a>
+                        <a href="{% url 'fee_payment' %}">Fee Payment</a>
+                        <a href="{% url 'site_page' slug='admissions-office' %}">Admissions Office</a>
                     </div>
                 </div>
 
-                    <div class="rounded-2xl border border-white/10 bg-white/6">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-academics" aria-expanded="false">
-                        <span>Academics</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-academics" aria-expanded="false">
+                        <span>Academics</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-academics" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'academics_844' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">8-4-4</a>
-                        <a href="{% url 'academics_26333' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">2-6-3-3-3</a>
+                    <div id="mobile-academics" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'academics_844' %}">8-4-4 Curriculum</a>
+                        <a href="{% url 'academics_26333' %}">Senior School (CBE)</a>
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 bg-white/6">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-student-life" aria-expanded="false">
-                        <span>Student Life</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-student-life" aria-expanded="false">
+                        <span>Student Life</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-student-life" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'boarding' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Departments</a>
-                        <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Guiding & Counselling</a>
-                        <a href="{% url 'site_page' slug='games-sports' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Games & Sports</a>
-                        <a href="{% url 'site_page' slug='clubs-societies' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Clubs & Societies</a>
-                        <a href="{% url 'site_page' slug='performing-visual-arts' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Performing & Visual Arts</a>
-                        <a href="{% url 'site_page' slug='student-welfare' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Student Welfare</a>
-                        <a href="{% url 'site_page' slug='school-gallery' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Gallery</a>
+                    <div id="mobile-student-life" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'boarding' %}">Boarding</a>
+                        <a href="{% url 'site_page' slug='guiding-and-counselling' %}">Guiding &amp; Counselling</a>
+                        <a href="{% url 'site_page' slug='games-sports' %}">Games &amp; Sports</a>
+                        <a href="{% url 'site_page' slug='clubs-societies' %}">Clubs &amp; Societies</a>
+                        <a href="{% url 'site_page' slug='performing-visual-arts' %}">Performing &amp; Visual Arts</a>
+                        <a href="{% url 'site_page' slug='student-welfare' %}">Student Welfare</a>
+                        <a href="{% url 'site_page' slug='school-gallery' %}">School Gallery</a>
                     </div>
                 </div>
 
-                <a href="{% url 'announcements' %}" class="block px-4 py-3 rounded-xl hover:bg-white/10">Announcements</a>
+                <a href="{% url 'announcements' %}" class="nav-link !justify-start">Announcements</a>
+                <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary mt-2 w-full">Apply Now</a>
             </div>
         </div>
     </nav>
 
-    <main class="w-full overflow-x-hidden">
+    <main id="main-content" class="min-h-[60vh]">
         {% block content_wrapper_start %}
-        <div class="w-full max-w-none px-3 py-5 sm:px-6 lg:px-8 lg:py-8 reveal-on-scroll">
+        <div class="page-shell py-10 lg:py-14 reveal-on-scroll">
         {% endblock %}
-
             {% block content %}{% endblock %}
-
         {% block content_wrapper_end %}
         </div>
         {% endblock %}
     </main>
 
-    <footer class="site-footer-mobile bg-[#0A2540] text-white py-4 reveal-on-scroll">
-       
-        
-            <div class="footer-column">
-                <h4 class="footer-heading font-semibold mb-2">Follow Us</h4>
-                <div class="flex flex-wrap gap-3">
-                    <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="flex items-center justify-center footer-icon rounded-full border border-white/20 bg-[#0A2540]/70 text-white transition hover:bg-white/10 hover:border-white/40">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" class="w-4 h-4 fill-current">
-                            <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
-                        </svg>
-                    </a>
-                    <a href="https://tiktok.com" target="_blank" aria-label="TikTok" class="flex items-center justify-center footer-icon rounded-full border border-white/20 bg-[#0A2540]/70 text-white transition hover:bg-white/10 hover:border-white/40">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-4 h-4 fill-current">
-                            <path d="M448 209.9a210.1 210.1 0 0 1-122.8-39.3v178.7A133.4 133.4 0 1 1 191.8 216v72.6a61.8 61.8 0 1 0 43.2 59V0h90.2a121.2 121.2 0 0 0 122.8 121.2z"/>
-                        </svg>
-                    </a>
-                    <a href="https://x.com" target="_blank" aria-label="X" class="flex items-center justify-center footer-icon rounded-full border border-white/20 bg-[#0A2540]/70 text-white transition hover:bg-white/10 hover:border-white/40">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-4 h-4 fill-current">
-                            <path d="M389.2 48h70.6L305.6 224.2 487.2 464H345.3L233.7 318.6 106.5 464H35.8l164.8-188.5L24.8 48h145.6l101 132.3L389.2 48z"/>
-                        </svg>
-                    </a>
-                    <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="flex items-center justify-center footer-icon rounded-full border border-white/20 bg-[#0A2540]/70 text-white transition hover:bg-white/10 hover:border-white/40">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-4 h-4 fill-current">
-                            <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9S160.5 370.8 224.1 370.8 339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.2 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.5 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.9-26.9 26.9s-26.9-12-26.9-26.9 12-26.9 26.9-26.9 26.9 12 26.9 26.9zM398.8 80A48.1 48.1 0 0 0 364.8 46C337.7 32 224 32 224 32S110.3 32 83.2 46A48.1 48.1 0 0 0 49.2 80C35.2 107.1 35.2 256 35.2 256s0 148.9 14 176a48.1 48.1 0 0 0 34 34c27.1 14 140.8 14 140.8 14s113.7 0 140.8-14a48.1 48.1 0 0 0 34-34c14-27.1 14-176 14-176s0-148.9-14-176z"/>
-                        </svg>
-                    </a>
-                    <a href="https://wa.me/254795650863" target="_blank" aria-label="WhatsApp" class="flex items-center justify-center footer-icon rounded-full border border-white/20 bg-[#0A2540]/70 text-white transition hover:bg-white/10 hover:border-white/40">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-4 h-4 fill-current">
-                            <path d="M380.9 97.1C339-6.8 217.5-33.2 123.1 28.6 28.7 90.4-8.4 208.7 34.2 311.2L0 480l172.7-45.3c92.5 50.5 208.7 16.8 269.4-75.9 60.8-92.7 50.3-214.5-61.2-261.7zM224 392c-30.4 0-60.1-8.1-86.1-23.4l-6.2-3.7-102.5 26.9 27.4-99.8-4-6.5c-55.3-89.7-3.4-207.3 101.4-229.7 104.8-22.4 201.8 63.8 177.7 169.2C312.2 327.4 274.1 392 224 392zm101.2-138.2c-5.5-2.8-32.6-16.1-37.6-17.9-5-1.8-8.6-2.8-12.2 2.8-3.6 5.5-14 17.9-17.2 21.5-3.1 3.6-6.3 4.1-11.8 1.4-5.5-2.8-23.3-8.6-44.3-27.4-16.3-14.5-27.3-32.4-30.5-37.9-3.2-5.5-.3-8.5 2.4-11.3 2.5-2.5 5.5-6.3 8.3-9.5 2.8-3.2 3.6-5.5 5.5-9.1 1.8-3.6.9-6.8-.5-9.5-1.4-2.8-12.2-29.4-16.7-40.2-4.4-10.6-8.9-9.1-12.2-9.3-3.1-.2-6.8-.2-10.5-.2s-9.5 1.4-14.5 6.8c-5 5.5-19.1 18.7-19.1 45.6s19.6 53 22.3 56.6c2.8 3.6 38.6 59 93.5 82.7 13.1 5.7 23.3 9.1 31.2 11.6 13.1 4.2 25.1 3.6 34.5 2.2 10.5-1.6 32.6-13.3 37.2-26.2 4.6-12.9 4.6-23.9 3.2-26.2-1.3-2.3-5-3.6-10.5-6.3z"/>
-                        </svg>
-                    </a>
+    <footer class="site-footer mt-auto">
+        <div class="relative page-shell py-14 lg:py-16">
+            <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+                <div class="xl:col-span-1">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-display font-extrabold text-lg">B</div>
+                        <div>
+                            <p class="font-display font-bold text-lg leading-tight">Busiada Girls</p>
+                            <p class="text-sm text-brand-200/80">Senior School</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-7 text-white/75 max-w-sm">Nurturing confident, compassionate leaders through excellent education, strong pastoral care, and opportunities for every learner to thrive.</p>
+                    <div class="flex flex-wrap gap-3 mt-6" aria-label="Social media">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm4.25 4a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5Zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm5.4-2.15a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                        </a>
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2H21l-6.52 7.455L22 22h-6.172l-4.833-6.32L5.464 22H2.706l6.973-7.973L2 2h6.328l4.369 5.777L18.244 2Zm-2.164 17.97h1.715L7.42 3.922H5.58l10.5 16.047Z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3c.4 2.38 1.95 4.25 4.5 4.71V10c-1.74-.05-3.27-.57-4.5-1.5v6.25A6.75 6.75 0 1 1 7.25 8v2.43a4.32 4.32 0 1 0 4.32 4.32V3H14Z"/></svg>
+                        </a>
+                        <a href="https://wa.me/2547000006758" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 3.5 16.9L2 22l5.23-1.37A9.95 9.95 0 1 0 12.04 2Zm0 18.27c-1.5 0-2.97-.4-4.26-1.17l-.3-.18-3.1.81.83-3.02-.2-.31A8.3 8.3 0 1 1 12.04 20.27Zm4.56-6.2c-.25-.13-1.48-.73-1.7-.81-.23-.08-.4-.13-.56.12-.17.25-.64.82-.78.98-.14.17-.29.19-.54.07-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.38-1.73-.15-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.78 2.72 4.32 3.81.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.3Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-semibold text-base mb-4">Quick Links</h2>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="{% url 'school_history' %}" class="footer-link">About Us</a></li>
+                        <li><a href="{% url 'site_page' slug='admission-process' %}" class="footer-link">Admissions</a></li>
+                        <li><a href="{% url 'academics_844' %}" class="footer-link">Academics</a></li>
+                        <li><a href="{% url 'site_page' slug='school-gallery' %}" class="footer-link">Gallery</a></li>
+                        <li><a href="{% url 'announcements' %}" class="footer-link">Announcements</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-semibold text-base mb-4">Student Life</h2>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="{% url 'boarding' %}" class="footer-link">Boarding</a></li>
+                        <li><a href="{% url 'site_page' slug='games-sports' %}" class="footer-link">Games &amp; Sports</a></li>
+                        <li><a href="{% url 'site_page' slug='clubs-societies' %}" class="footer-link">Clubs &amp; Societies</a></li>
+                        <li><a href="{% url 'site_page' slug='student-welfare' %}" class="footer-link">Student Welfare</a></li>
+                        <li><a href="{% url 'contact_page' %}" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-semibold text-base mb-4">Contact</h2>
+                    <ul class="space-y-4 text-sm text-white/78">
+                        <li class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><span>P.O. Box 35-50404, Bumala,<br>Busia County, Kenya</span></li>
+                        <li class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><a href="tel:+2547000006758" class="footer-link">+254 700 000 6758</a></li>
+                        <li class="flex gap-3"><i data-lucide="mail" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><a href="mailto:info@busiadagirls.ac.ke" class="footer-link">info@busiadagirls.ac.ke</a></li>
+                    </ul>
+                    <a href="{% url 'contact_page' %}" class="btn btn-primary mt-6 !py-2.5 !px-5 !text-sm">Get in Touch</a>
                 </div>
             </div>
-        </div>
-        <div class="text-center text-white/50 text-xs mt-6 pt-6 border-t border-white/10">
-            © 2026 Busiada Girls Senior School. All Rights Reserved.
+
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 items-center justify-between text-sm text-white/55">
+                <p>&copy; {% now "Y" %} Busiada Girls Senior School. All rights reserved.</p>
+                <p>Designed for clarity, trust, and care.</p>
+            </div>
         </div>
     </footer>
 
-    {% block extra_js %}{% endblock %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) { window.lucide.createIcons(); }
 
-   <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const progressBar = document.getElementById('scroll-progress');
-    const revealItems = document.querySelectorAll('.reveal-on-scroll');
-    const footer = document.querySelector('footer.site-footer-mobile');
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
+            const progressBar = document.getElementById('scroll-progress');
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const dropdownTriggers = document.querySelectorAll('.nav-dropdown-trigger');
+            const dropdownMenus = document.querySelectorAll('[data-dropdown-menu]');
+            const mobileToggles = document.querySelectorAll('.mobile-nav-toggle');
 
-    if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const willOpen = mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            menuBtn.setAttribute('aria-expanded', String(willOpen));
-            menuBtn.innerHTML = willOpen
-                ? '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>'
-                : '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>';
-        });
-    }
-
-    const dropdownTriggers = document.querySelectorAll('.nav-dropdown-trigger');
-    const dropdownMenus = document.querySelectorAll('[data-dropdown-menu]');
-    const mobileNavToggles = document.querySelectorAll('.mobile-nav-toggle');
-
-    function closeMobileDropdowns() {
-        mobileNavToggles.forEach((button) => {
-            const targetId = button.getAttribute('data-mobile-target');
-            const panel = document.getElementById(targetId);
-            if (panel) {
-                panel.classList.add('hidden');
+            function closeDropdowns() {
+                dropdownMenus.forEach(m => m.classList.add('hidden'));
+                dropdownTriggers.forEach(b => b.setAttribute('aria-expanded', 'false'));
             }
-            button.setAttribute('aria-expanded', 'false');
-            button.querySelector('i')?.classList.remove('fa-chevron-up');
-            button.querySelector('i')?.classList.add('fa-chevron-down');
-        });
-    }
-
-    function closeAllDropdowns() {
-        dropdownMenus.forEach((menu) => menu.classList.add('hidden'));
-        dropdownTriggers.forEach((button) => button.setAttribute('aria-expanded', 'false'));
-    }
-
-    dropdownTriggers.forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const target = button.getAttribute('data-dropdown-target');
-            const menu = document.getElementById(target);
-
-            if (!menu) return;
-
-            const isOpen = !menu.classList.contains('hidden');
-
-            closeAllDropdowns();
-
-            if (!isOpen) {
-                menu.classList.remove('hidden');
-                button.setAttribute('aria-expanded', 'true');
+            function closeMobileSubmenus() {
+                mobileToggles.forEach(btn => {
+                    const panel = document.getElementById(btn.dataset.mobileTarget);
+                    if (panel) panel.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                    const icon = btn.querySelector('[data-lucide], svg');
+                    if (icon) { icon.style.transform = ''; }
+                });
             }
-        });
-    });
-
-    mobileNavToggles.forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const targetId = button.getAttribute('data-mobile-target');
-            const panel = document.getElementById(targetId);
-            const icon = button.querySelector('i');
-
-            if (!panel) return;
-
-            const isOpen = !panel.classList.contains('hidden');
-            closeMobileDropdowns();
-
-            if (!isOpen) {
-                panel.classList.remove('hidden');
-                button.setAttribute('aria-expanded', 'true');
-                icon?.classList.remove('fa-chevron-down');
-                icon?.classList.add('fa-chevron-up');
+            function setMobileMenu(open) {
+                if (!mobileMenu || !menuBtn) return;
+                mobileMenu.classList.toggle('hidden', !open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+                openIcon && openIcon.classList.toggle('hidden', open);
+                closeIcon && closeIcon.classList.toggle('hidden', !open);
+                if (!open) closeMobileSubmenus();
             }
-        });
-    });
 
-    document.addEventListener('click', (event) => {
-        if (!event.target.closest('.relative.group')) {
-            closeAllDropdowns();
-        }
-        if (!event.target.closest('.mobile-nav-toggle') && !event.target.closest('#mobile-menu')) {
-            closeMobileDropdowns();
-        }
-        if (mobileMenu && !event.target.closest('#mobile-menu') && !event.target.closest('#menu-btn')) {
-            mobileMenu.classList.add('hidden');
-            if (menuBtn) {
-                menuBtn.setAttribute('aria-expanded', 'false');
-                menuBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>';
-            }
-        }
-    });
+            menuBtn && menuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMobileMenu(mobileMenu.classList.contains('hidden'));
+            });
 
-    if (progressBar) {
-        const updateProgress = () => {
-            const scrollTop = window.scrollY;
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-            progressBar.style.width = `${Math.min(Math.max(progress, 0), 100)}%`;
-        };
-        updateProgress();
-        window.addEventListener('scroll', updateProgress, { passive: true });
-    }
+            dropdownTriggers.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const menu = document.getElementById(btn.dataset.dropdownTarget);
+                    if (!menu) return;
+                    const isOpen = !menu.classList.contains('hidden');
+                    closeDropdowns();
+                    if (!isOpen) { menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+                });
+            });
 
-    if (footer && window.innerWidth < 768) {
-        const toggleFooterVisibility = () => {
-            footer.classList.toggle('is-visible', window.scrollY > 120);
-        };
-        toggleFooterVisibility();
-        window.addEventListener('scroll', toggleFooterVisibility, { passive: true });
-    }
+            mobileToggles.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const panel = document.getElementById(btn.dataset.mobileTarget);
+                    if (!panel) return;
+                    const isOpen = !panel.classList.contains('hidden');
+                    closeMobileSubmenus();
+                    if (!isOpen) {
+                        panel.classList.remove('hidden');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
 
-    if (revealItems.length) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('[data-dropdown-menu]') && !e.target.closest('.nav-dropdown-trigger')) closeDropdowns();
+                if (mobileMenu && !mobileMenu.classList.contains('hidden') && !e.target.closest('#mobile-menu') && !e.target.closest('#menu-btn')) {
+                    setMobileMenu(false);
                 }
             });
-        }, { threshold: 0.12 });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') { closeDropdowns(); setMobileMenu(false); menuBtn && menuBtn.focus(); }
+            });
 
-        revealItems.forEach((item) => revealObserver.observe(item));
-    }
+            const updateProgress = () => {
+                if (!progressBar) return;
+                const h = document.documentElement;
+                const max = h.scrollHeight - h.clientHeight;
+                progressBar.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : '0%';
+            };
+            updateProgress();
+            window.addEventListener('scroll', updateProgress, { passive: true });
 
-    const slides = document.querySelectorAll('.landing-slide');
-
-    if (slides.length > 1) {
-        let current = 0;
-
-        setInterval(() => {
-            slides[current].classList.remove('opacity-100');
-            slides[current].classList.add('opacity-0');
-
-            current = (current + 1) % slides.length;
-
-            slides[current].classList.remove('opacity-0');
-            slides[current].classList.add('opacity-100');
-        }, 6000);
-    }
-});
-</script>
+            const revealItems = document.querySelectorAll('.reveal-on-scroll, .scroll-fade, [data-reveal]');
+            if ('IntersectionObserver' in window && revealItems.length) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealItems.forEach(el => obs.observe(el));
+            } else {
+                revealItems.forEach(el => el.classList.add('visible'));
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
