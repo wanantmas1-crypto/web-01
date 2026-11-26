@@ -6,57 +6,63 @@
 {% block content %}
 {% with hero_images=hero_images|default:None %}
 
-<!-- HERO: clear value prop, strong CTA, blue fade overlay (Nelson: visibility, recognition, aesthetic/minimalist) -->
-<section class="relative min-h-[88vh] flex items-center overflow-hidden bg-brand-950 text-white">
-    <div class="absolute inset-0" aria-hidden="true">
-        {% if hero_images %}
-            {% for img in hero_images %}
-            <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-[1500ms] ease-in-out scale-100" data-bg-url="{{ img.url }}" role="img" aria-label="{{ img.alt|default:'Busiada Girls Senior School campus' }}"></div>
-            {% endfor %}
-        {% else %}
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(42,115,184,0.35),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(169,203,234,0.2),transparent_25%),linear-gradient(135deg,#081C33_0%,#0C2D52_45%,#15457A_100%)]"></div>
-        {% endif %}
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-950/75 via-brand-900/55 to-brand-800/30"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/55 via-transparent to-brand-950/15"></div>
-    </div>
-
-    <div class="relative page-shell py-20 lg:py-28">
-        <div class="max-w-3xl">
-            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-brand-100 backdrop-blur-sm">
-                <span class="w-2 h-2 rounded-full bg-red-400"></span> Busiada Girls Senior School
-            </p>
-            <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight text-white">
-                Unleash Your
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#A9CBEA] via-[#D5E7F7] to-white">Potential.</span>
-            </h1>
-            <p class="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl leading-8 text-white/85">
-                A nurturing boarding school where every girl is empowered to grow in confidence, character, and academic excellence.
-            </p>
-            <div class="mt-10 flex flex-col sm:flex-row gap-4">
-                <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !px-7 !py-4 text-base">
-                    <i data-lucide="file-text" class="w-5 h-5"></i> Admission Process
-                </a>
-                <a href="{% url 'contact_page' %}" class="btn btn-ghost !px-7 !py-4 text-base">
-                    <i data-lucide="phone" class="w-5 h-5"></i> Contact Us
-                </a>
+<!-- HERO: clean, light, no gradients -->
+<section class="bg-white">
+    <div class="page-shell py-12 lg:py-20">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div class="max-w-2xl">
+                <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-brand-900">
+                    Busiada Girls Senior School
+                </p>
+                <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-slate-900">
+                    Unleash Your <span class="text-brand-800">Potential</span>
+                </h1>
+                <p class="mt-6 max-w-xl text-base sm:text-lg leading-8 text-slate-600">
+                    A nurturing boarding school where every girl is empowered to grow in confidence, character, and academic excellence.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !px-6 !py-3.5 text-base">
+                        <i data-lucide="file-text" class="w-5 h-5"></i> Admission Process
+                    </a>
+                    <a href="{% url 'contact_page' %}" class="btn btn-secondary !px-6 !py-3.5 text-base">
+                        <i data-lucide="phone" class="w-5 h-5"></i> Contact Us
+                    </a>
+                </div>
+                <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg">
+                    <div class="border border-brand-200 rounded-lg p-4 bg-white">
+                        <p class="font-display text-lg font-bold text-brand-900">Values</p>
+                        <p class="text-sm text-slate-500 mt-1">Character-led</p>
+                    </div>
+                    <div class="border border-brand-200 rounded-lg p-4 bg-white">
+                        <p class="font-display text-lg font-bold text-brand-900">Safe</p>
+                        <p class="text-sm text-slate-500 mt-1">Boarding care</p>
+                    </div>
+                    <div class="border border-brand-200 rounded-lg p-4 bg-white">
+                        <p class="font-display text-lg font-bold text-brand-900">Ready</p>
+                        <p class="text-sm text-slate-500 mt-1">For the future</p>
+                    </div>
+                </div>
             </div>
-            <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl">
-                <div class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm px-4 py-4">
-                    <p class="font-display text-2xl font-bold text-white">Values</p>
-                    <p class="text-sm text-white/70 mt-1">Character-driven culture</p>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm px-4 py-4">
-                    <p class="font-display text-2xl font-bold text-white">Safe</p>
-                    <p class="text-sm text-white/70 mt-1">Boarding environment</p>
-                </div>
-                <div class="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm px-4 py-4 col-span-2 sm:col-span-1">
-                    <p class="font-display text-2xl font-bold text-white">Ready</p>
-                    <p class="text-sm text-white/70 mt-1">For future success</p>
+
+            <div class="relative">
+                <div class="relative aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/4.5] overflow-hidden rounded-xl border border-brand-200 bg-brand-100" aria-label="School highlights slideshow">
+                    {% if hero_images %}
+                        {% for img in hero_images %}
+                        <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0" data-bg-url="{{ img.url }}" role="img" aria-label="{{ img.alt|default:'Busiada Girls Senior School campus' }}"></div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="absolute inset-0 flex items-center justify-center bg-brand-50 text-brand-800">
+                            <div class="text-center px-6">
+                                <i data-lucide="image" class="w-12 h-12 mx-auto mb-3"></i>
+                                <p class="font-display font-semibold">School photos will appear here</p>
+                                <p class="text-sm text-slate-500 mt-1">Add homepage images from the admin.</p>
+                            </div>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
     </div>
-    <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-brand-50 to-transparent"></div>
 </section>
 
 <!-- TRUST / VALUE PROPS: recognition rather than recall, consistency -->
@@ -91,7 +97,7 @@
                     {% if site_settings.principal_image %}
                         <img src="{{ site_settings.principal_image.url }}" alt="Portrait of {{ site_settings.principal_name|default:'the Principal' }}" class="w-full h-full object-cover" loading="lazy">
                     {% else %}
-                        <div class="w-full h-full min-h-[360px] flex items-center justify-center bg-gradient-to-br from-brand-100 to-brand-200 text-brand-700">
+                        <div class="w-full h-full min-h-[360px] flex items-center justify-center bg-brand-100 text-brand-800">
                             <div class="text-center px-6">
                                 <i data-lucide="user-round" class="w-16 h-16 mx-auto mb-4"></i>
                                 <p class="font-display font-semibold">Principal Portrait</p>
@@ -154,7 +160,7 @@
             </article>
 
             <article class="surface-card surface-card-hover p-7 reveal-on-scroll relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-brand-100 to-transparent rounded-bl-full pointer-events-none" aria-hidden="true"></div>
+
                 <div class="flex items-center justify-between gap-4 mb-6 relative">
                     <div class="icon-badge"><i data-lucide="graduation-cap"></i></div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-full">CBE pathway</span>
@@ -217,17 +223,16 @@
 <!-- CTA BANNER -->
 <section class="py-8 sm:py-12">
     <div class="page-shell">
-        <div class="section-deep rounded-[2rem] p-8 sm:p-10 lg:p-12 relative overflow-hidden reveal-on-scroll">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(77,163,224,.3),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(156,203,241,.15),transparent_30%)]" aria-hidden="true"></div>
-            <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="section-deep rounded-xl p-8 sm:p-10 lg:p-12 reveal-on-scroll">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
                 <div class="max-w-2xl">
                     <p class="eyebrow">Admissions</p>
-                    <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold tracking-tight">Ready to join the Busiada community?</h2>
-                    <p class="mt-4 text-white/80 leading-8 text-lg">Learn about our admission process, requirements, and how to give your daughter a strong foundation for the future.</p>
+                    <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Ready to join the Busiada community?</h2>
+                    <p class="mt-4 text-slate-600 leading-8 text-lg">Learn about our admission process, requirements, and how to give your daughter a strong foundation for the future.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 lg:flex-shrink-0">
-                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary !bg-white !text-brand-900 hover:!bg-brand-50 !shadow-none">Start Admission</a>
-                    <a href="{% url 'contact_page' %}" class="btn btn-ghost">Talk to Us</a>
+                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary">Start Admission</a>
+                    <a href="{% url 'contact_page' %}" class="btn btn-secondary">Talk to Us</a>
                 </div>
             </div>
         </div>

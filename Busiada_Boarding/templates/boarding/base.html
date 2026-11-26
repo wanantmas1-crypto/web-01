@@ -21,22 +21,16 @@
                     },
                     colors: {
                         brand: {
-                            950: '#081C33',
-                            900: '#0C2D52',
-                            800: '#15457A',
-                            700: '#1D5F9E',
-                            600: '#2A73B8',
-                            500: '#4A93D1',
-                            300: '#A9CBEA',
-                            200: '#D5E7F7',
-                            100: '#EBF4FC',
-                            50:  '#F6FAFF',
-                        },
-                        accent: {
-                            red: '#B83232',
-                            redDark: '#8F1F28',
-                            green: '#1F7A5A',
-                            greenDark: '#166147',
+                            950: '#1A4F8A',
+                            900: '#1E5FA3',
+                            800: '#2570B8',
+                            700: '#2F80C7',
+                            600: '#3B93D5',
+                            500: '#5AA7DD',
+                            300: '#B9D9F2',
+                            200: '#DCECF9',
+                            100: '#EDF6FC',
+                            50:  '#F7FBFE',
                         }
                     },
                     boxShadow: {
@@ -53,26 +47,21 @@
 
     <style>
         :root {
-            /* Uniform-inspired: school blue, white, red tie, green sash */
-            --blue-950: #081C33;
-            --blue-900: #0C2D52;
-            --blue-800: #15457A;
-            --blue-700: #1D5F9E;
-            --blue-600: #2A73B8;
-            --blue-500: #4A93D1;
-            --blue-300: #A9CBEA;
-            --blue-200: #D5E7F7;
-            --blue-100: #EBF4FC;
-            --blue-50:  #F6FAFF;
-            --accent-red: #B83232;
-            --accent-red-dark: #8F1F28;
-            --accent-green: #1F7A5A;
-            --accent-green-dark: #166147;
-            --ink: #142033;
-            --muted: #4B5F73;
+            --blue-950: #1A4F8A;
+            --blue-900: #1E5FA3;
+            --blue-800: #2570B8;
+            --blue-700: #2F80C7;
+            --blue-600: #3B93D5;
+            --blue-500: #5AA7DD;
+            --blue-300: #B9D9F2;
+            --blue-200: #DCECF9;
+            --blue-100: #EDF6FC;
+            --blue-50:  #F7FBFE;
+            --ink: #1A2B3C;
+            --muted: #5F7085;
             --surface: #FFFFFF;
-            --ring: rgba(42, 115, 184, 0.35);
-            --radius: 1.25rem;
+            --ring: rgba(47, 128, 199, 0.28);
+            --radius: 0.75rem;
             --nav-height: 5rem;
         }
 
@@ -82,10 +71,7 @@
             margin: 0;
             font-family: 'Inter', system-ui, sans-serif;
             color: var(--ink);
-            background:
-                radial-gradient(circle at 12% 0%, rgba(42, 115, 184, 0.12), transparent 26%),
-                radial-gradient(circle at 88% 0%, rgba(184, 50, 50, 0.06), transparent 18%),
-                linear-gradient(180deg, #FBFDFF 0%, var(--blue-50) 55%, #F3F8FD 100%);
+            background: #ffffff;
             min-height: 100vh;
             overflow-x: hidden;
             padding-top: var(--nav-height);
@@ -117,55 +103,50 @@
         /* Navigation - consistency & recognition */
         .site-nav {
             position: fixed; inset: 0 0 auto 0; z-index: 1000;
-            background: linear-gradient(120deg, rgba(8,28,51,.97) 0%, rgba(12,45,82,.95) 60%, rgba(21,69,122,.92) 100%);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(169, 203, 234, 0.14);
-            box-shadow: 0 4px 24px rgba(8,28,51,.12);
-        }
-        .site-nav::after {
-            content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-            background: linear-gradient(90deg, var(--blue-600) 0%, var(--blue-300) 35%, #fff 50%, var(--accent-red) 72%, var(--accent-green) 100%);
-            opacity: .55;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--blue-200);
         }
         .nav-shell { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
         .nav-link, .nav-dropdown-trigger, .mobile-nav-toggle {
             display: inline-flex; align-items: center; gap: .45rem;
-            padding: .65rem .9rem; border-radius: .85rem;
-            font-size: .925rem; font-weight: 500; color: rgba(255,255,255,.9);
-            transition: background-color .2s ease, color .2s ease, transform .2s ease;
+            padding: .65rem .9rem; border-radius: .6rem;
+            font-size: .925rem; font-weight: 500; color: var(--ink);
+            transition: background-color .2s ease, color .2s ease;
             white-space: nowrap;
+            background: transparent;
+            border: 0;
         }
         .nav-link:hover, .nav-dropdown-trigger:hover, .mobile-nav-toggle:hover,
         .nav-link:focus-visible, .nav-dropdown-trigger:focus-visible {
-            background: rgba(156, 203, 241, 0.14); color: #fff;
+            background: var(--blue-100); color: var(--blue-900);
         }
-        .nav-link.is-active { background: rgba(77, 163, 224, 0.2); color: #fff; }
+        .nav-link.is-active { background: var(--blue-100); color: var(--blue-900); }
         .dropdown-menu {
             position: absolute; top: calc(100% + .5rem); left: 0; min-width: 16rem;
-            padding: .6rem; background: rgba(255,255,255,.98); color: var(--ink);
-            border: 1px solid rgba(156, 203, 241, 0.35); border-radius: 1rem;
-            box-shadow: 0 24px 60px -24px rgba(10,37,64,.35);
+            padding: .5rem; background: #fff; color: var(--ink);
+            border: 1px solid var(--blue-200); border-radius: .75rem;
+            box-shadow: 0 12px 30px -16px rgba(26,43,60,.2);
         }
         .dropdown-link {
-            display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem;
-            border-radius: .75rem; font-size: .92rem; color: #1e293b;
-            transition: background-color .2s ease, color .2s ease, transform .2s ease;
+            display: flex; align-items: center; gap: .75rem; padding: .65rem .75rem;
+            border-radius: .5rem; font-size: .92rem; color: #24384d;
+            transition: background-color .2s ease, color .2s ease;
         }
         .dropdown-link:hover, .dropdown-link:focus-visible {
-            background: linear-gradient(135deg, var(--blue-100), #fff); color: var(--blue-900);
-            transform: translateX(2px);
+            background: var(--blue-100); color: var(--blue-900);
         }
-        .dropdown-link svg, .dropdown-link i { color: var(--blue-700); width: 1rem; height: 1rem; flex-shrink: 0; }
+        .dropdown-link svg, .dropdown-link i { color: var(--blue-800); width: 1rem; height: 1rem; flex-shrink: 0; }
         .mobile-panel {
-            border-top: 1px solid rgba(156,203,241,.12);
-            background: linear-gradient(180deg, rgba(10,37,64,.98), rgba(7,27,47,.98));
+            border-top: 1px solid var(--blue-200);
+            background: #fff;
         }
         .mobile-nav-toggle { width: 100%; justify-content: space-between; padding: .85rem 1rem; }
         .mobile-submenu a {
-            display: block; padding: .65rem .9rem; border-radius: .7rem;
-            color: rgba(255,255,255,.86); font-size: .92rem;
+            display: block; padding: .65rem .9rem; border-radius: .5rem;
+            color: #334e68; font-size: .92rem;
         }
-        .mobile-submenu a:hover { background: rgba(156,203,241,.12); color: #fff; }
+        .mobile-submenu a:hover { background: var(--blue-100); color: var(--blue-900); }
 
         /* Buttons - clear affordance */
         .btn {
@@ -178,19 +159,18 @@
         .btn:hover { transform: translateY(-1px); }
         .btn:active { transform: translateY(0); }
         .btn-primary {
-            background: linear-gradient(135deg, var(--blue-800), var(--blue-600)); color: #fff;
-            box-shadow: 0 16px 34px -18px rgba(21, 69, 122, .55);
+            background: var(--blue-800); color: #fff;
+            box-shadow: none;
         }
-        .btn-primary:hover { background: linear-gradient(135deg, var(--blue-900), var(--blue-700)); box-shadow: 0 20px 40px -18px rgba(21, 69, 122, .45); color: #fff; }
+        .btn-primary:hover { background: var(--blue-900); color: #fff; }
         .btn-secondary {
-            background: #fff; color: var(--blue-800); border-color: rgba(156,203,241,.45);
+            background: #fff; color: var(--blue-900); border-color: var(--blue-300);
         }
-        .btn-secondary:hover { background: var(--blue-50); color: var(--blue-900); border-color: rgba(77,163,224,.45); }
+        .btn-secondary:hover { background: var(--blue-50); color: var(--blue-900); border-color: var(--blue-500); }
         .btn-ghost {
-            background: rgba(255,255,255,.1); color: #fff; border-color: rgba(156,203,241,.28);
-            backdrop-filter: blur(8px);
+            background: #fff; color: var(--blue-900); border-color: var(--blue-300);
         }
-        .btn-ghost:hover { background: rgba(255,255,255,.18); color: #fff; }
+        .btn-ghost:hover { background: var(--blue-50); color: var(--blue-900); }
         .btn-outline {
             background: #fff; color: var(--blue-800); border-color: var(--blue-200);
         }
@@ -198,42 +178,42 @@
 
         /* Surfaces */
         .surface-card {
-            background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,250,255,.94));
-            border: 1px solid rgba(156, 203, 241, 0.28);
+            background: #fff;
+            border: 1px solid var(--blue-200);
             border-radius: var(--radius);
-            box-shadow: var(--shadow-card, 0 12px 40px -20px rgba(10,37,64,.18));
+            box-shadow: none;
         }
-        .surface-card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-        .surface-card-hover:hover { transform: translateY(-4px); box-shadow: 0 24px 55px -28px rgba(10,37,64,.28); border-color: rgba(77,163,224,.35); }
-        .section-fade { background: linear-gradient(180deg, var(--blue-50) 0%, var(--blue-100) 100%); }
-        .section-white { background: linear-gradient(180deg, #fff 0%, var(--blue-50) 100%); }
+        .surface-card-hover { transition: border-color .2s ease, box-shadow .2s ease; }
+        .surface-card-hover:hover { border-color: var(--blue-300); box-shadow: 0 8px 24px -16px rgba(26,43,60,.18); }
+        .section-fade { background: var(--blue-50); }
+        .section-white { background: #fff; }
         .section-deep {
-            background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
-            color: #fff;
+            background: var(--blue-100);
+            color: var(--ink);
         }
         .eyebrow {
             display: inline-flex; align-items: center; gap: .5rem;
             font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
             color: var(--blue-700);
         }
-        .eyebrow::before { content: ''; width: 1.75rem; height: 2px; background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); border-radius: 999px; }
-        .section-deep .eyebrow { color: var(--blue-300); }
-        .section-deep .eyebrow::before { background: linear-gradient(90deg, var(--blue-300), rgba(156,203,241,.2)); }
+        .eyebrow::before { content: ''; width: 1.75rem; height: 2px; background: var(--blue-500); border-radius: 999px; }
+        .section-deep .eyebrow { color: #dcecf9; }
+        .section-deep .eyebrow::before { background: #b9d9f2; }
 
         .icon-badge {
-            width: 3rem; height: 3rem; border-radius: 1rem;
+            width: 3rem; height: 3rem; border-radius: .75rem;
             display: inline-flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, var(--blue-100), #fff); color: var(--blue-700);
-            border: 1px solid rgba(156,203,241,.35);
+            background: var(--blue-100); color: var(--blue-800);
+            border: 1px solid var(--blue-200);
         }
         .icon-badge svg { width: 1.35rem; height: 1.35rem; }
 
         /* Backward-compatible classes used across templates */
         .content-card, .panel-card {
-            background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(245,250,255,.95));
-            border: 1px solid rgba(156, 203, 241, 0.28);
-            border-radius: 1.25rem;
-            box-shadow: 0 12px 40px -20px rgba(10,37,64,.18);
+            background: #fff;
+            border: 1px solid var(--blue-200);
+            border-radius: var(--radius);
+            box-shadow: none;
         }
         .panel-card { padding: 1.5rem; }
         .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -247,8 +227,8 @@
         .text-soft { color: var(--muted); }
         .text-strong { color: var(--blue-900); }
         .section-surface { background: var(--blue-50); }
-        .section-strong { background: linear-gradient(135deg, var(--blue-950), var(--blue-900)); color: #fff; }
-        .footer-surface { background: linear-gradient(180deg, var(--blue-900), var(--blue-950)); color: #fff; }
+        .section-strong { background: var(--blue-900); color: #fff; }
+        .footer-surface { background: var(--blue-900); color: #fff; }
         .shadow-soft { box-shadow: 0 18px 50px -24px rgba(10,37,64,.25); }
         .bg-blue-50 { background: var(--blue-50); } .bg-blue-100 { background: var(--blue-100); }
         .bg-blue-600 { background: var(--blue-700); } .bg-blue-700 { background: var(--blue-800); }
@@ -258,13 +238,8 @@
 
         /* Footer */
         .site-footer {
-            background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-950) 100%);
-            color: #fff; position: relative; overflow: hidden;
-        }
-        .site-footer::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(circle at top right, rgba(77,163,224,.18), transparent 30%);
-            pointer-events: none;
+            background: var(--blue-900);
+            color: #fff; position: relative;
         }
         .footer-link { color: rgba(255,255,255,.78); transition: color .2s ease, transform .2s ease; display: inline-flex; align-items: center; gap: .5rem; }
         .footer-link:hover { color: #fff; transform: translateX(2px); }
@@ -278,8 +253,7 @@
 
         .scroll-progress {
             position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1100;
-            background: linear-gradient(90deg, var(--accent-green), var(--blue-500), var(--accent-red));
-            box-shadow: 0 0 12px rgba(42,115,184,.35);
+            background: var(--blue-700);
         }
         .field-input {
             width: 100%; padding: .85rem 1rem; border-radius: .9rem;
@@ -297,10 +271,10 @@
         <div class="nav-shell">
             <div class="flex items-center justify-between gap-4 min-h-[5rem] py-3">
                 <a href="{% url 'home' %}" class="flex items-center gap-3 min-w-0 group" aria-label="Busiada Girls Senior School home">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-white to-brand-100 text-brand-900 flex items-center justify-center font-display font-extrabold text-xl shadow-soft flex-shrink-0">B</div>
+                    <div class="w-11 h-11 rounded-xl bg-brand-800 text-white flex items-center justify-center font-display font-extrabold text-xl flex-shrink-0">B</div>
                     <div class="min-w-0">
-                        <span class="block font-display font-bold text-white text-base sm:text-lg leading-tight truncate">Busiada Girls Senior School</span>
-                        <span class="block text-xs sm:text-sm text-brand-200/90 truncate">Unleash Your Potential</span>
+                        <span class="block font-display font-bold text-slate-900 text-base sm:text-lg leading-tight truncate">Busiada Girls Senior School</span>
+                        <span class="block text-xs sm:text-sm text-brand-800 truncate">Unleash Your Potential</span>
                     </div>
                 </a>
 
@@ -357,7 +331,7 @@
                     <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary ml-2 !py-2.5 !px-5 !text-sm">Apply Now</a>
                 </div>
 
-                <button id="menu-btn" class="inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
+                <button id="menu-btn" class="inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-lg border border-brand-200 bg-white text-slate-700 hover:bg-brand-50 transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
                     <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
                     <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
                 </button>
@@ -368,11 +342,11 @@
             <div class="nav-shell py-4 grid gap-2 max-h-[calc(100vh-5rem)] overflow-y-auto">
                 <a href="{% url 'home' %}" class="nav-link !justify-start">Home</a>
 
-                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                <div class="rounded-lg border border-brand-200 overflow-hidden">
                     <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-about" aria-expanded="false">
                         <span>About</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-about" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                    <div id="mobile-about" class="hidden mobile-submenu px-3 pb-3 bg-brand-50/50">
                         <a href="{% url 'school_history' %}">School History</a>
                         <a href="{% url 'site_page' slug='location' %}">Location</a>
                         <a href="{% url 'school_anthem' %}">School Anthem</a>
@@ -384,32 +358,32 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                <div class="rounded-lg border border-brand-200 overflow-hidden">
                     <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-admissions" aria-expanded="false">
                         <span>Admissions</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-admissions" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                    <div id="mobile-admissions" class="hidden mobile-submenu px-3 pb-3 bg-brand-50/50">
                         <a href="{% url 'site_page' slug='admission-process' %}">Admission Process</a>
                         <a href="{% url 'fee_payment' %}">Fee Payment</a>
                         <a href="{% url 'site_page' slug='admissions-office' %}">Admissions Office</a>
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                <div class="rounded-lg border border-brand-200 overflow-hidden">
                     <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-academics" aria-expanded="false">
                         <span>Academics</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-academics" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                    <div id="mobile-academics" class="hidden mobile-submenu px-3 pb-3 bg-brand-50/50">
                         <a href="{% url 'academics_844' %}">8-4-4 Curriculum</a>
                         <a href="{% url 'academics_26333' %}">Senior School (CBE)</a>
                     </div>
                 </div>
 
-                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                <div class="rounded-lg border border-brand-200 overflow-hidden">
                     <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-student-life" aria-expanded="false">
                         <span>Student Life</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-student-life" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                    <div id="mobile-student-life" class="hidden mobile-submenu px-3 pb-3 bg-brand-50/50">
                         <a href="{% url 'boarding' %}">Boarding</a>
                         <a href="{% url 'site_page' slug='guiding-and-counselling' %}">Guiding &amp; Counselling</a>
                         <a href="{% url 'site_page' slug='games-sports' %}">Games &amp; Sports</a>
