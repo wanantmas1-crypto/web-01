@@ -1,2033 +1,592 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Busiada Girls Senior School</title>
+    <title>{% block title %}Busiada Girls Senior School{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Busiada Girls Senior School - nurturing confident, compassionate leaders through academic excellence and strong character formation.{% endblock %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
-   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-   <link rel="preconnect" href="https://cdn.jsdelivr.net">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous">
-    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            950: '#071B2F',
+                            900: '#0A2540',
+                            800: '#123B63',
+                            700: '#1D5D96',
+                            600: '#2B7EC8',
+                            500: '#4DA3E0',
+                            300: '#9CCBF1',
+                            200: '#CFE5F8',
+                            100: '#EAF4FD',
+                            50:  '#F5FAFF',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 18px 50px -24px rgba(10, 37, 64, 0.25)',
+                        card: '0 12px 40px -20px rgba(10, 37, 64, 0.18)',
+                        glow: '0 20px 45px -20px rgba(43, 126, 200, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.5.2/css/all.css">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
     <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        html {
-            scroll-behavior: smooth;
-            background: #f3f7fc;
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-        body {
-            background: linear-gradient(180deg, #f8fbff 0%, #f1f6fc 100%);
-            color: #1A2A44;
-            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-            line-height: 1.7;
-            min-height: 100vh;
-            overflow-x: clip;
-            padding-top: 5rem;
-            color-scheme: light;
-        }
-
         :root {
-            --navy: #2D63B8;
-            --navy-dark: #1C477F;
-            --blue: #2D63B8;
-            --cream: #EFF5FC;
-            --cream-light: #F8FBFF;
-            --sky: #EAF2FC;
-            --soft-gray: #F1F5F9;
-            --text-dark: #1E293B;
-            --text-muted: #475569;
-            --spacing: 1rem;
-            --container-3xs: 16rem;
-            --container-2xs: 18rem;
-            --container-xs: 20rem;
-            --container-sm: 24rem;
-            --container-md: 28rem;
-            --container-lg: 32rem;
-            --container-xl: 36rem;
-            --container-2xl: 42rem;
-            --container-3xl: 48rem;
-            --container-4xl: 56rem;
-            --container-5xl: 64rem;
-            --container-6xl: 72rem;
-            --container-7xl: 80rem;
-            --primary-blue: #2D63B8;
-            --secondary-sky: #5B91D1;
-            --accent-red: #1C477F;
-            --dark-accent: #1C477F;
-            --background: #F3F7FC;
+            --blue-950: #071B2F;
+            --blue-900: #0A2540;
+            --blue-800: #123B63;
+            --blue-700: #1D5D96;
+            --blue-600: #2B7EC8;
+            --blue-500: #4DA3E0;
+            --blue-300: #9CCBF1;
+            --blue-200: #CFE5F8;
+            --blue-100: #EAF4FD;
+            --blue-50:  #F5FAFF;
+            --ink: #0F172A;
+            --muted: #475569;
             --surface: #FFFFFF;
-            --text-primary: #1E293B;
-            --text-secondary: #526174;
-            --logo-gold: #2D63B8;
+            --ring: rgba(77, 163, 224, 0.45);
+            --radius: 1.25rem;
+            --nav-height: 5rem;
         }
 
-        .w-1 { width: calc(var(--spacing) * 1); }
-        .w-2 { width: calc(var(--spacing) * 2); }
-        .w-3 { width: calc(var(--spacing) * 3); }
-        .w-4 { width: calc(var(--spacing) * 4); }
-        .w-5 { width: calc(var(--spacing) * 5); }
-        .w-6 { width: calc(var(--spacing) * 6); }
-        .w-8 { width: calc(var(--spacing) * 8); }
-        .w-10 { width: calc(var(--spacing) * 10); }
-        .w-12 { width: calc(var(--spacing) * 12); }
-        .w-1\/2 { width: calc(50%); }
-        .w-1\/3 { width: calc(33.3333%); }
-        .w-2\/3 { width: calc(66.6667%); }
-        .w-1\/4 { width: calc(25%); }
-        .w-3\/4 { width: calc(75%); }
-        .w-1\/5 { width: calc(20%); }
-        .w-2\/5 { width: calc(40%); }
-        .w-3\/5 { width: calc(60%); }
-        .w-4\/5 { width: calc(80%); }
-        .w-1\/6 { width: calc(16.6667%); }
-        .w-5\/6 { width: calc(83.3333%); }
-        .w-3xs { width: var(--container-3xs); }
-        .w-2xs { width: var(--container-2xs); }
-        .w-xs { width: var(--container-xs); }
-        .w-sm { width: var(--container-sm); }
-        .w-md { width: var(--container-md); }
-        .w-lg { width: var(--container-lg); }
-        .w-xl { width: var(--container-xl); }
-        .w-2xl { width: var(--container-2xl); }
-        .w-3xl { width: var(--container-3xl); }
-        .w-4xl { width: var(--container-4xl); }
-        .w-5xl { width: var(--container-5xl); }
-        .w-6xl { width: var(--container-6xl); }
-        .w-7xl { width: var(--container-7xl); }
-        .w-auto { width: auto; }
-        .w-px { width: 1px; }
-        .w-full { width: 100%; }
-        .w-screen { width: 100vw; }
-        .w-min { width: min-content; }
-        .w-max { width: max-content; }
-        .w-fit { width: fit-content; }
-        .size-1 { width: calc(var(--spacing) * 1); height: calc(var(--spacing) * 1); }
-        .size-2 { width: calc(var(--spacing) * 2); height: calc(var(--spacing) * 2); }
-        .size-3 { width: calc(var(--spacing) * 3); height: calc(var(--spacing) * 3); }
-        .size-4 { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
-        .size-6 { width: calc(var(--spacing) * 6); height: calc(var(--spacing) * 6); }
-        .size-full { width: 100%; height: 100%; }
-        .size-auto { width: auto; height: auto; }
-        .size-px { width: 1px; height: 1px; }
-        .size-min { width: min-content; height: min-content; }
-        .size-max { width: max-content; height: max-content; }
-        .size-fit { width: fit-content; height: fit-content; }
-
-        .bg-blue-50 { background: linear-gradient(135deg, rgba(74, 144, 200, 0.12), rgba(255, 247, 248, 0.78)); }
-        .bg-blue-100 { background: rgba(74, 144, 200, 0.16); }
-        .bg-blue-200 { background: rgba(74, 144, 200, 0.24); }
-        .bg-blue-300 { background: rgba(74, 144, 200, 0.32); }
-        .bg-blue-400 { background: rgba(74, 144, 200, 0.4); }
-        .bg-blue-500 { background: var(--secondary-sky); }
-        .bg-blue-600 { background: var(--primary-blue); }
-        .bg-blue-700 { background: var(--primary-blue); }
-        .bg-blue-800 { background: var(--primary-blue); }
-        .bg-blue-900 { background: var(--primary-blue); }
-        .bg-blue-950 { background: var(--primary-blue); }
-        .text-blue-700 { color: var(--secondary-sky); }
-        .text-blue-900 { color: var(--primary-blue); }
-        .border-blue-500 { border-color: var(--secondary-sky); }
-        .shadow-soft { box-shadow: 0 18px 60px rgba(30, 58, 95, 0.12); }
-        .surface-rose { background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(255, 247, 248, 0.8)); }
-        .surface-sky { background: linear-gradient(135deg, rgba(74, 144, 200, 0.12), rgba(240, 248, 255, 0.78)); }
-        .surface-amber { background: linear-gradient(135deg, rgba(212, 160, 23, 0.16), rgba(255, 247, 237, 0.8)); }
-        .surface-soft {
-            background: rgba(255, 255, 255, 0.58);
-            border: 1px solid rgba(74, 144, 200, 0.16);
-            backdrop-filter: blur(10px);
-        }
-        .icon-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 3rem;
-            height: 3rem;
-            border-radius: 9999px;
-            background: rgba(45, 99, 184, 0.12);
-            color: #2D63B8;
-            box-shadow: inset 0 0 0 1px rgba(45, 99, 184, 0.18);
-        }
-        .icon-badge-soft {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 3rem;
-            height: 3rem;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.72);
-            color: #1E5AA8;
-            border: 1px solid rgba(74, 144, 200, 0.2);
-        }
-        .icon-badge,
-        .icon-badge-soft {
-            color: #1E5AA8;
-        }
-        .icon-badge i,
-        .icon-badge-soft i,
-        .brand-feature-icon {
-            font-size: clamp(1.25rem, 1.8vw, 1.75rem);
-            line-height: 1;
-            color: #1E5AA8;
-            transition: color .2s ease;
-        }
-        .icon-badge:hover i,
-        .icon-badge-soft:hover i,
-        .brand-feature-icon:hover,
-        h3:hover .brand-feature-icon,
-        h3:hover .brand-feature-icon-svg,
-        .scroll-morph:hover .brand-feature-icon {
-            color: #3B7DD8;
-        }
-        .utility-info-icon {
-            width: clamp(1.25rem, 1.8vw, 1.75rem);
-            height: clamp(1.25rem, 1.8vw, 1.75rem);
-            flex-shrink: 0;
-        }
-        .utility-social-link svg {
-            width: clamp(1.25rem, 1.6vw, 1.5rem);
-            height: clamp(1.25rem, 1.6vw, 1.5rem);
-        }
-        .fee-payment-icon i,
-        .curriculum-844-resource-icon i {
-            color: #1E5AA8;
-            font-size: clamp(1.25rem, 1.8vw, 1.75rem);
-        }
-        .brand-feature-icon-svg {
-            width: clamp(1.25rem, 1.8vw, 1.75rem);
-            height: clamp(1.25rem, 1.8vw, 1.75rem);
-            flex-shrink: 0;
-            color: #1E5AA8;
-            transition: color .2s ease;
-        }
-        .brand-feature-icon-svg:hover {
-            color: #3B7DD8;
-        }
-        .utility-phone-link:hover .utility-info-icon,
-        .utility-bar-inner a:hover .utility-info-icon {
-            color: #3B7DD8;
-        }
-        .site-nav .nav-dropdown-trigger i,
-        #mobile-menu i,
-        .site-footer-mobile .footer-contact-icon i {
-            color: #fff;
-        }
-        .site-footer-mobile .footer-contact-icon i {
-            font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-        }
-        .site-nav .nav-dropdown-trigger:hover i,
-        .site-nav .nav-dropdown-trigger:focus-visible i,
-        #mobile-menu .mobile-nav-toggle:hover i,
-        #mobile-menu .mobile-nav-toggle:focus-visible i,
-        .utility-social-link:hover svg,
-        .utility-social-link:focus-visible svg {
-            color: #3B7DD8;
-        }
-        .site-nav .dropdown-link i {
-            color: #1E5AA8;
-        }
-        .site-nav .dropdown-link:hover i,
-        .site-nav .dropdown-link:focus-visible i {
-            color: #3B7DD8;
-        }
-
-        @media (max-width: 640px) {
-            .icon-badge,
-            .icon-badge-soft {
-                width: 2.75rem;
-                height: 2.75rem;
-                flex-shrink: 0;
-            }
-            .icon-badge i,
-            .icon-badge-soft i {
-                font-size: 1.25rem;
-            }
-            .utility-info-icon {
-                width: 1.25rem;
-                height: 1.25rem;
-            }
-        }
-        @media (min-width: 641px) and (max-width: 1023px) {
-            .icon-badge i,
-            .icon-badge-soft i,
-            .brand-feature-icon,
-            .fee-payment-icon i,
-            .curriculum-844-resource-icon i,
-            .site-footer-mobile .footer-contact-icon i,
-            .utility-info-icon,
-            .brand-feature-icon-svg {
-                font-size: 1.375rem;
-                width: 1.375rem;
-                height: 1.375rem;
-            }
-        }
-
-        i.bi,
-        i[class*="fa-"] {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-            font-style: normal;
-            vertical-align: -0.125em;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+        *, *::before, *::after { box-sizing: border-box; }
+        html { background: var(--blue-50); }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(77, 163, 224, 0.16), transparent 28%),
+                radial-gradient(circle at top right, rgba(156, 203, 241, 0.18), transparent 24%),
+                linear-gradient(180deg, #F8FCFF 0%, var(--blue-50) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-top: var(--nav-height);
             text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; }
+        a { color: inherit; }
+        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+        /* Accessibility / Nelson: visibility, error prevention, control */
+        .skip-link {
+            position: absolute; left: 1rem; top: -100px; z-index: 2000;
+            padding: .75rem 1rem; background: #fff; color: var(--blue-900);
+            border-radius: .75rem; box-shadow: 0 10px 30px rgba(10,37,64,.15);
+            font-weight: 600; transition: top .2s ease;
+        }
+        .skip-link:focus { top: 1rem; outline: 3px solid var(--ring); outline-offset: 2px; }
+        :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
         }
 
-        i.bi {
-            font-size: 1.05em;
-        }
+        .page-shell { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; }
+        .section-pad { padding: 5rem 0; }
+        .section-pad-sm { padding: 3.5rem 0; }
+        @media (max-width: 768px) { .section-pad { padding: 3.5rem 0; } }
 
-        .bg-white,
-        .bg-white\/95,
-        .bg-white\/90,
-        .bg-white\/85,
-        .bg-white\/80,
-        .bg-white\/70,
-        .bg-white\/60,
-        .bg-white\/50,
-        .bg-slate-50,
-        .bg-slate-50\/90,
-        .bg-slate-50\/95,
-        .bg-slate-50\/80,
-        .bg-slate-50\/70 {
-            background-color: rgba(248, 250, 252, 0.5) !important;
-            color: inherit;
-        }
-
-        .bg-white\/10,
-        .bg-white\/5,
-        .bg-white\/20,
-        .bg-slate-100,
-        .bg-slate-100\/80 {
-            background-color: rgba(224, 242, 254, 0.5) !important;
-        }
-
-        .border-slate-200 {
-            border-color: rgba(147, 197, 253, 0.45) !important;
-        }
-
-        .section-strong,
-        .footer-surface {
-            background: linear-gradient(180deg, rgba(30, 58, 95, 0.97), rgba(74, 144, 200, 0.95));
-            color: white;
-        }
-        .site-footer-mobile {
-            background: linear-gradient(180deg, #1C477F 0%, #1C477F 55%, #163B6B 100%);
-            color: #ffffff;
-            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-        }
-        .site-footer-mobile .footer-card {
-            border-color: rgba(255, 255, 255, 0.16);
-            background: rgba(255, 255, 255, 0.06);
-        }
-        .site-footer-mobile .footer-heading { color: #ffffff; }
-        .site-footer-mobile .footer-small,
-        .site-footer-mobile .footer-contact-item { color: rgba(255, 255, 255, 0.82); }
-        .site-footer-mobile .footer-contact-icon {
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-        }
-
-        .page-shell { max-width: min(1180px, 100%); margin: 0 auto; padding: 0 1.25rem; }
-        .footer-grid { display: grid; gap: 0.9rem; grid-template-columns: 1fr; }
-        .footer-card { display: grid; gap: 0.7rem; padding: 0.9rem 1rem; border-radius: 1rem; border: 1px solid rgba(212, 160, 23, 0.2); background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04)); }
-        .footer-small { font-size: 0.88rem; line-height: 1.5; }
-        .footer-heading { font-size: 1rem; }
-        .footer-icon { width: 2rem; height: 2rem; }
-        .footer-socials { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-        .footer-contact-list { display: grid; gap: 0.7rem; }
-        .footer-contact-item { display: flex; align-items: flex-start; gap: 0.7rem; color: rgba(255,255,255,0.84); font-size: 0.92rem; line-height: 1.5; }
-        .footer-contact-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border-radius: 9999px; background: rgba(255, 255, 255, 0.14); color: #ffffff; flex-shrink: 0; }
-        @media (min-width: 768px) {
-            .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-        }
-        @media (max-width: 767.98px) {
-            .site-footer-mobile {
-                position: relative;
-                inset: auto;
-                z-index: auto;
-                padding: 0.85rem 0.95rem 1rem;
-                box-shadow: none;
-                border-radius: 0;
-            }
-            .site-footer-mobile .footer-card {
-                padding: 0.85rem 0.9rem;
-            }
-            .site-footer-mobile .footer-heading {
-                font-size: 0.95rem;
-                margin-bottom: 0;
-            }
-            .site-footer-mobile .footer-small,
-            .site-footer-mobile .footer-contact-item {
-                font-size: 0.84rem;
-                line-height: 1.45;
-            }
-            .site-footer-mobile .footer-socials {
-                gap: 0.55rem;
-            }
-            .site-footer-mobile .footer-icon {
-                width: 1.8rem;
-                height: 1.8rem;
-            }
-        }
-        .site-nav { position: sticky; top: 0; left: 0; width: 100%; z-index: 1000; }
-        .site-nav.scrolled { box-shadow: 0 4px 20px rgba(28, 71, 127, 0.2); }
-        .site-utility-bar {
-            position: fixed;
-            top: var(--site-nav-height, 5rem);
-            left: 0;
-            z-index: 40;
-            width: 100%;
-            background: #164785;
-            color: #ffffff;
-            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-        }
-        .site-utility-bar .utility-bar-inner {
-            flex-wrap: nowrap;
-            min-width: 0;
-        }
-        .site-utility-bar .utility-bar-inner > div:first-child {
-            flex-wrap: nowrap;
-            min-width: 0;
-            white-space: nowrap;
-        }
-        .site-main {
-            margin-top: 3.75rem;
-            overflow-x: clip;
-        }
-        .utility-phone-link {
-            display: inline-flex;
-            align-items: center;
-            gap: .5rem;
-            color: #fff;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        .utility-mobile-contacts {
-            display: none;
-        }
-        .utility-mobile-contact-link {
-            display: inline-flex;
-            align-items: center;
-            gap: .35rem;
-            min-height: 2rem;
-            color: #fff;
-            font-size: .78rem;
-            font-weight: 600;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .utility-mobile-contact-link svg {
-            width: 1rem;
-            height: 1rem;
-            flex-shrink: 0;
-            white-space: nowrap;
-        }
-        .utility-phone-link:hover { color: rgba(255, 255, 255, .82); }
-        .utility-phone-link:focus-visible {
-            border-radius: .2rem;
-            outline: 2px solid #fff;
-            outline-offset: 3px;
-        }
-        .utility-social-link {
-            display: inline-flex;
-            width: 2.25rem;
-            height: 2.25rem;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255, 255, 255, 0.38);
-            border-radius: 9999px;
-            color: #ffffff;
-            transition: background-color .2s ease, transform .2s ease;
-        }
-        .utility-social-link:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
-        .utility-social-link svg { width: 1.1rem; height: 1.1rem; }
-        .floating-whatsapp {
-            position: fixed;
-            right: max(1rem, env(safe-area-inset-right));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 1090;
-            display: inline-flex;
-            width: 3.5rem;
-            height: 3.5rem;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #fff;
-            border-radius: 9999px;
-            background: #16a34a;
-            color: #fff;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, .3);
-            transition: background-color .2s ease, transform .2s ease;
-        }
-        .floating-whatsapp:hover { background: #15803d; transform: translateY(-2px); }
-        .floating-whatsapp:focus-visible { outline: 3px solid #164785; outline-offset: 3px; }
-        .floating-whatsapp svg { width: 1.8rem; height: 1.8rem; }
-        @media (max-width: 360px) {
-            .floating-whatsapp { right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); width: 3.1rem; height: 3.1rem; }
-        }
-        .accessibility-widget {
-            position: fixed;
-            left: max(1rem, env(safe-area-inset-left));
-            bottom: max(1rem, env(safe-area-inset-bottom));
-            z-index: 1100;
-            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-        }
-        .accessibility-trigger {
-            display: inline-flex;
-            width: 3.25rem;
-            height: 3.25rem;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #fff;
-            border-radius: 9999px;
-            background: #164785;
-            color: #fff;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, .3);
-            cursor: pointer;
-        }
-        .accessibility-trigger:hover { background: #1E5AA8; }
-        .accessibility-trigger:focus-visible,
-        .accessibility-panel input:focus-visible {
-            outline: 3px solid #FACC15;
-            outline-offset: 3px;
-        }
-        .accessibility-trigger svg { width: 1.75rem; height: 1.75rem; }
-        .accessibility-panel {
-            position: absolute;
-            bottom: calc(100% + .75rem);
-            left: 0;
-            width: min(21rem, calc(100vw - 2rem));
-            padding: 1rem;
-            border: 1px solid #cbd5e1;
-            border-radius: .75rem;
-            background: #fff;
-            color: #1e293b;
-            box-shadow: 0 8px 28px rgba(15, 23, 42, .24);
-        }
-        .accessibility-panel[hidden] { display: none; }
-        .accessibility-panel h2 {
-            margin: 0 0 .75rem;
-            font-size: 1rem;
-            font-weight: 700;
-        }
-        .accessibility-option {
-            display: flex;
-            min-height: 2.75rem;
-            align-items: center;
-            gap: .65rem;
-            cursor: pointer;
-            font-size: .9rem;
-        }
-        .accessibility-option input { width: 1.1rem; height: 1.1rem; accent-color: #164785; }
-        body.accessibility-color-filter > :not(.accessibility-widget) {
-            filter: invert(1) grayscale(.3) contrast(1.35) brightness(.9) saturate(1.4);
-        }
-        body.accessibility-larger-text {
-            font-size: 110% !important;
-            line-height: 1.55 !important;
-            letter-spacing: .04em !important;
-        }
-        body.accessibility-larger-text > :not(.accessibility-widget) { zoom: 1.05; }
-        body.accessibility-highlight-links a {
-            outline: 2px solid #00f !important;
-            background: yellow !important;
-        }
-        body.accessibility-highlight-headings h1,
-        body.accessibility-highlight-headings h2,
-        body.accessibility-highlight-headings h3,
-        body.accessibility-highlight-headings h4,
-        body.accessibility-highlight-headings h5,
-        body.accessibility-highlight-headings h6 {
-            outline: 3px solid #f00 !important;
-            background: #ff0 !important;
-        }
-        @media (max-width: 360px) {
-            .accessibility-widget { left: max(.75rem, env(safe-area-inset-left)); bottom: max(.75rem, env(safe-area-inset-bottom)); }
-            .accessibility-trigger { width: 3rem; height: 3rem; }
-        }
-        @media (min-width: 768px) and (max-width: 1099px) {
-            .site-utility-bar .utility-bar-inner > div:first-child > span,
-            .site-utility-bar .utility-bar-inner > div:first-child > a[href^="mailto:"] {
-                display: none;
-            }
-        }
-        @media (max-width: 767.98px) {
-            .utility-desktop-whatsapp-link { display: none; }
-        }
-        .site-nav-inner { width: min(1180px, 100%); margin: 0 auto; padding: 0 1.25rem; }
-        .responsive-img { width: 100%; max-width: 100%; height: auto; display: block; }
-        .responsive-card { width: 100%; overflow: hidden; border-radius: 1.5rem; }
-        .text-hero { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.05; }
-        .text-lead { font-size: clamp(1rem, 2.2vw, 1.15rem); }
-        .section-title {
-            font-size: clamp(1.6rem, 2.5vw, 2.25rem);
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            font-weight: 800;
-            color: #2D63B8;
-        }
-        .section-kicker {
-            font-size: 0.82rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: #2D63B8;
-        }
-        .section-copy {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: rgba(15, 23, 42, 0.72);
-        }
-        .content-block {
-            display: grid;
-            gap: 1rem;
-        }
-        .content-block h2,
-        .content-block h3,
-        .content-block h4 {
-            color: #0f172a;
-            font-weight: 700;
-            line-height: 1.25;
-        }
-        .content-block h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
-        .content-block h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
-        .content-block p,
-        .content-block li {
-            color: rgba(15, 23, 42, 0.74);
-            line-height: 1.8;
-        }
-        .content-block a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-        .content-block a:hover {
-            text-decoration: underline;
-        }
-
-        @media (min-width: 640px) {
-            .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        @media (min-width: 1024px) {
-            .footer-grid {
-                grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
-                gap: 1.25rem;
-            }
-            .footer-card { padding: 0.75rem 1rem; }
-            .footer-contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; }
-            .footer-contact-item { align-items: center; }
-            .footer-contact-icon { width: 1.7rem; height: 1.7rem; }
-        }
-        @media (max-width: 1024px) {
-            .nav-shell, .page-shell { padding-left: 1rem; padding-right: 1rem; }
-        }
-        @media (max-width: 768px) {
-            .site-nav .md\:hidden, .site-nav .hidden { display: none !important; }
-            .mobile-only { display: block !important; }
-            .desktop-only { display: none !important; }
-            .social-icons a,
-            .social-icons svg,
-            .social-icons i,
-            footer svg,
-            footer i {
-                display: inline-flex !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-                width: 28px !important;
-                height: 28px !important;
-                min-width: 28px !important;
-                min-height: 28px !important;
-            }
-        }
-        @media (max-width: 640px) {
-            .page-shell { padding: 0 0.75rem; }
-            .footer-grid { gap: 1rem; }
-            .brand-title { font-size: 1rem; }
-            .site-utility-bar .utility-bar-inner {
-                flex-wrap: nowrap;
-                justify-content: center;
-                gap: 0;
-                padding: .35rem .5rem;
-                min-height: 2.75rem;
-            }
-            .utility-bar-inner > div:first-child { display: none; }
-            .utility-actions {
-                flex: 1 1 auto;
-                min-width: 0;
-                flex-direction: row;
-                justify-content: center;
-                gap: clamp(.2rem, 1.2vw, .5rem);
-                white-space: nowrap;
-            }
-            .utility-mobile-contacts {
-                display: flex;
-                flex: 0 0 auto;
-                flex-wrap: nowrap;
-                align-items: center;
-                gap: clamp(.2rem, 1vw, .4rem);
-            }
-            .utility-mobile-contact-link {
-                gap: .2rem;
-                font-size: clamp(.62rem, 2.7vw, .75rem);
-            }
-            .utility-mobile-contact-link svg {
-                width: .9rem;
-                height: .9rem;
-            }
-            .utility-actions .utility-social-link {
-                width: clamp(1.55rem, 7.5vw, 1.9rem);
-                height: clamp(1.55rem, 7.5vw, 1.9rem);
-                flex: 0 0 auto;
-            }
-            .utility-actions .utility-social-link svg {
-                width: .9rem;
-                height: .9rem;
-            }
-            .utility-actions > div[aria-label="Social media"] { gap: clamp(.18rem, .8vw, .35rem); }
-        }
-        @media (max-width: 350px) {
-            .site-utility-bar .utility-bar-inner { padding-right: .25rem; padding-left: .25rem; }
-            .utility-actions { gap: .15rem; }
-            .utility-mobile-contacts { gap: .15rem; }
-            .utility-mobile-contact-link { font-size: .62rem; }
-            .utility-mobile-contact-link svg { display: none; }
-            .utility-actions .utility-social-link { width: 1.5rem; height: 1.5rem; }
-            .utility-actions .utility-social-link svg { width: .82rem; height: .82rem; }
-            .utility-actions > div[aria-label="Social media"] { gap: .12rem; }
-        }
-        @media (max-width: 320px) {
-            .utility-actions > div[aria-label="Social media"] { display: none; }
-        }
-        @media (max-width: 767.98px) {
-            :root { --site-nav-height: 68px; }
-        }
-        .static-nav { position: sticky; top: 0; background: rgba(10, 37, 64, 0.92); backdrop-filter: blur(10px); }
-        .footer-surface { background: var(--color-blue-900); color: white; }
-        .footer-surface a { color: rgba(255,255,255,0.85); }
-        .footer-surface a:hover { color: #ffffff; }
-
-        .layout-grid {
-            display: grid;
-            gap: 1.5rem;
-            grid-template-columns: 1fr;
-        }
-        @media (min-width: 768px) {
-            .layout-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); }
-        }
-        @media (min-width: 1280px) {
-            .layout-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-        }
-
-        .break-100 { width: 100%; }
-        .break-90 { width: 90%; }
-        .break-80 { width: 80%; }
-        .break-70 { width: 70%; }
-        .break-60 { width: 60%; }
-        .break-50 { width: 50%; }
-
-        .screen-xs { max-width: 320px; }
-        .screen-sm { max-width: 480px; }
-        .screen-md { max-width: 768px; }
-        .screen-lg { max-width: 1024px; }
-        .screen-xl { max-width: 1280px; }
-        .screen-2xl { max-width: 1536px; }
-        .screen-3xl { max-width: 1792px; }
-
-        .section-surface { background: var(--color-blue-50); }
-        .section-strong { background: var(--color-blue-900); color: white; }
-
-        .btn-primary { background: var(--color-blue-600); color: #fff; border: 1px solid transparent; }
-        .btn-primary:hover { background: var(--color-blue-700); }
-        .btn-secondary { background: #ffffff; color: var(--color-blue-900); border: 1px solid var(--color-blue-200); }
-
-        .text-slate-700 { color: rgba(15, 23, 42, 0.75); }
-        .text-slate-500 { color: rgba(100, 116, 139, 0.72); }
-        .border-soft { border-color: rgba(148, 163, 184, 0.18); }
-
-        .max-w-screen-sm { max-width: 36rem; }
-        .max-w-screen-md { max-width: 48rem; }
-        .max-w-screen-lg { max-width: 64rem; }
-        .max-w-screen-xl { max-width: 80rem; }
-        .max-w-screen-2xl { max-width: 96rem; }
-
-        .p-safe { padding: env(safe-area-inset-top, 1rem) env(safe-area-inset-right, 1rem) env(safe-area-inset-bottom, 1rem) env(safe-area-inset-left, 1rem); }
-
-        .fill-container { width: 100%; min-height: 100vh; }
-
-        .image-block { width: 100%; height: auto; max-height: 80vh; object-fit: cover; }
-        .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
-        .card-grid-lg { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
-        .card-grid-sm { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-
-        .responsive-cta { width: min(100%, 18rem); }
-
-        .nav-gap { gap: 1rem; }
-        .nav-link { display: inline-flex; align-items: center; gap: 0.5rem; }
-        .nav-link:hover { text-decoration: none; }
-
-        .img-cover { object-fit: cover; width: 100%; height: 100%; }
-        .img-contain { object-fit: contain; width: 100%; height: 100%; }
-
-        .stack { display: flex; flex-direction: column; gap: 1rem; }
-        .stack-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
-
-        .text-xxs { font-size: 0.72rem; }
-        .text-xs { font-size: 0.78rem; }
-        .text-sm { font-size: 0.9rem; }
-        .text-base { font-size: 1rem; }
-        .text-lg { font-size: 1.125rem; }
-        .text-xl { font-size: 1.25rem; }
-        .text-2xl { font-size: 1.5rem; }
-        .text-3xl { font-size: 1.875rem; }
-        .text-4xl { font-size: 2.25rem; }
-
-        .button-responsive { min-width: 8rem; width: fit-content; padding: 0.75rem 1.25rem; }
-
-        .footer-column { display: grid; gap: 1rem; }
-
-        .nav-sticky { position: sticky; top: 0; left: 0; right: 0; z-index: 1000; }
-        .nav-overlay { background: rgba(10, 37, 64, 0.92); border-bottom: 1px solid rgba(255,255,255,0.08); }
-
-        .headline-wide { max-width: 70ch; }
-        .text-soft { color: rgba(15, 23, 42, 0.68); }
-        .text-strong { color: var(--color-blue-900); }
-        .text-accent { color: var(--color-blue-600); }
-
-        .border-radius-xl { border-radius: 1.5rem; }
-        .border-radius-lg { border-radius: 1.25rem; }
-        .border-radius-md { border-radius: 1rem; }
-        .border-radius-sm { border-radius: 0.75rem; }
-
-        .gap-wide { gap: 1.5rem; }
-        .gap-tight { gap: 0.75rem; }
-
-        .section-pad { padding: 3rem 0; }
-        .section-pad-sm { padding: 2rem 0; }
-        .section-pad-lg { padding: 4rem 0; }
-        .section-shell {
-            padding: 2.25rem 1.25rem;
-            border-radius: 1.5rem;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 252, 0.9));
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            box-shadow: 0 16px 45px rgba(15, 23, 42, 0.06);
-            backdrop-filter: blur(10px);
-        }
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
-            color: #0f172a;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-        }
-        h1 { font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 800; }
-        h2 { font-size: clamp(1.45rem, 2.2vw, 1.95rem); font-weight: 700; }
-        h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 700; }
-        p { margin-bottom: 0.8rem; }
-        .btn, .form-control, .form-select {
-            border-radius: 999px;
-        }
-        .btn {
-            font-weight: 600;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-        }
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-        .form-control, .form-select {
-            padding: 0.85rem 1rem;
-            border-color: rgba(148, 163, 184, 0.35);
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: #4A90C8;
-            box-shadow: 0 0 0 0.2rem rgba(74, 144, 200, 0.18);
-        }
-        @media (min-width: 768px) {
-            .section-shell { padding: 2.75rem 2rem; }
-        }
-
-        .hero-shell { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-        @media (min-width: 960px) { .hero-shell { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); } }
-
-        .footer-links { display: grid; gap: 0.75rem; }
-        .footer-links a { color: rgba(255,255,255,0.82); }
-
-        .nav-shell {
-            width: 100%;
-            max-width: 100%;
-        }
+        /* Navigation - consistency & recognition */
         .site-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            backdrop-filter: blur(8px);
-            width: 100%;
-            display: block;
-            will-change: transform;
+            position: fixed; inset: 0 0 auto 0; z-index: 1000;
+            background: linear-gradient(135deg, rgba(7,27,47,.92), rgba(10,37,64,.88));
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(156, 203, 241, 0.12);
         }
-
-        body > .site-nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+        .nav-shell { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
+        .nav-link, .nav-dropdown-trigger, .mobile-nav-toggle {
+            display: inline-flex; align-items: center; gap: .45rem;
+            padding: .65rem .9rem; border-radius: .85rem;
+            font-size: .925rem; font-weight: 500; color: rgba(255,255,255,.9);
+            transition: background-color .2s ease, color .2s ease, transform .2s ease;
+            white-space: nowrap;
         }
-        .brand-wrap {
-            min-width: 0;
-            flex: 1 1 auto;
+        .nav-link:hover, .nav-dropdown-trigger:hover, .mobile-nav-toggle:hover,
+        .nav-link:focus-visible, .nav-dropdown-trigger:focus-visible {
+            background: rgba(156, 203, 241, 0.14); color: #fff;
         }
-        .brand-title {
-            display: block;
-            line-height: 1.15;
-            word-break: break-word;
-        }
-        .brand-subtitle {
-            display: block;
-        }
-        @media (max-width: 640px) {
-            .brand-title { font-size: 0.98rem; }
-            .brand-subtitle { display: none; }
-        }
-        .mobile-menu-scroll {
-            width: 100%;
-        }
-        @media (min-width: 1024px) {
-            .site-nav .dropdown-menu {
-                z-index: 1010;
-                min-width: 15rem;
-                margin-top: .55rem;
-                padding: .5rem;
-                border: 1px solid rgba(30, 58, 95, .12);
-                border-radius: .85rem;
-                background: #fff;
-                background-color: #fff !important;
-                box-shadow: 0 18px 45px rgba(15, 23, 42, .18);
-                color: #1e3a5f !important;
-                opacity: 0;
-                transform: translateY(-.35rem) scale(.98);
-                transform-origin: top left;
-                transition: opacity .16s ease, transform .16s ease;
-            }
-            .site-nav .dropdown-menu:not(.hidden) {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-            .site-nav .dropdown-menu.is-closing {
-                opacity: 0;
-                transform: translateY(-.35rem) scale(.98);
-            }
-            .site-nav .dropdown-link {
-                min-height: 2.75rem;
-                padding: .65rem .85rem;
-                border-radius: .55rem;
-                color: #1e3a5f;
-                font-size: .9rem;
-                font-weight: 500;
-                transition: background-color .16s ease, color .16s ease;
-            }
-            .site-nav .dropdown-link i {
-                width: 1rem;
-                flex: 0 0 1rem;
-                color: #2b6cb0;
-                transition: color .16s ease;
-            }
-            .site-nav .dropdown-link:hover,
-            .site-nav .dropdown-link:focus-visible {
-                background: #ebf4ff;
-                color: #152a45;
-                outline: none;
-                transform: none;
-                box-shadow: none;
-            }
-            .site-nav .dropdown-link:hover i,
-            .site-nav .dropdown-link:focus-visible i {
-                color: #1e3a5f;
-            }
-            .site-nav .nav-dropdown-trigger[aria-expanded="true"] {
-                background: rgba(255, 255, 255, .14);
-            }
-        }
-        #mobile-menu[hidden] {
-            display: none !important;
-        }
-        #mobile-menu.hidden {
-            display: none;
-        }
-        @media (max-width: 1023px) {
-            #mobile-menu {
-                position: fixed;
-                z-index: 1002;
-                inset: 0;
-                display: flex;
-                flex-direction: column;
-                width: 100%;
-                height: 100vh;
-                height: 100dvh;
-                padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1rem, env(safe-area-inset-bottom));
-                overflow: hidden;
-                background: #164785;
-                opacity: 0;
-                transform: translateY(-.5rem);
-                transition: opacity .22s ease, transform .22s ease;
-                pointer-events: none;
-            }
-            #mobile-menu.is-open {
-                opacity: 1;
-                transform: translateY(0);
-                pointer-events: auto;
-            }
-            .mobile-menu-header {
-                display: flex;
-                flex: 0 0 auto;
-                align-items: center;
-                justify-content: space-between;
-                gap: 1rem;
-                padding: .25rem 0 1rem;
-                border-bottom: 1px solid rgba(255, 255, 255, .16);
-            }
-            .mobile-menu-title {
-                color: #fff;
-                font-size: 1.1rem;
-                font-weight: 700;
-                letter-spacing: .01em;
-            }
-            .mobile-menu-close {
-                display: inline-flex;
-                min-width: 2.9rem;
-                min-height: 2.9rem;
-                align-items: center;
-                justify-content: center;
-                gap: .5rem;
-                border: 1px solid rgba(255, 255, 255, .28);
-                border-radius: .8rem;
-                background: transparent;
-                color: #fff;
-                font-size: 1rem;
-                font-weight: 600;
-                cursor: pointer;
-                transition: background-color .16s ease;
-            }
-            .mobile-menu-close:hover,
-            .mobile-menu-close:focus-visible {
-                background: #3B7DD8;
-                outline: 2px solid #fff;
-                outline-offset: 2px;
-            }
-            .mobile-menu-scroll {
-                flex: 1 1 auto;
-                min-height: 0;
-                display: flex;
-                flex-direction: column;
-                gap: .5rem;
-                overflow-y: auto;
-                overscroll-behavior: contain;
-                padding: 1rem 0 max(1rem, env(safe-area-inset-bottom));
-                scrollbar-color: #3B7DD8 #164785;
-                scrollbar-width: thin;
-            }
-            .mobile-menu-scroll::-webkit-scrollbar {
-                width: .45rem;
-            }
-            .mobile-menu-scroll::-webkit-scrollbar-track {
-                background: #164785;
-                border-radius: 999px;
-            }
-            .mobile-menu-scroll::-webkit-scrollbar-thumb {
-                background: #3B7DD8;
-                border-radius: 999px;
-            }
-            .mobile-menu-scroll > * {
-                flex: 0 0 auto;
-            }
-            #mobile-menu .mobile-menu-home,
-            #mobile-menu .mobile-menu-announcements {
-                display: flex;
-                min-height: 3.25rem;
-                align-items: center;
-                padding: .8rem 1rem;
-                border: 1px solid rgba(255, 255, 255, .12);
-                border-radius: .85rem;
-                background: #164785;
-                color: #fff;
-                font-size: 1rem;
-                font-weight: 600;
-                transition: background-color .16s ease;
-            }
-            #mobile-menu .mobile-menu-home:hover,
-            #mobile-menu .mobile-menu-announcements:hover,
-            #mobile-menu .mobile-menu-home:focus-visible,
-            #mobile-menu .mobile-menu-announcements:focus-visible {
-                background: #3B7DD8;
-                outline: none;
-            }
-            #mobile-menu .mobile-menu-group {
-                overflow: hidden;
-                border: 1px solid rgba(255, 255, 255, .14);
-                border-radius: .9rem;
-                background: #164785;
-            }
-            #mobile-menu .mobile-nav-toggle {
-                min-height: 3.35rem;
-                padding: .8rem 1rem;
-                border-radius: 0;
-                color: #fff;
-                font-size: 1rem;
-                font-weight: 650;
-                transition: background-color .16s ease, color .16s ease;
-            }
-            #mobile-menu .mobile-nav-toggle:hover,
-            #mobile-menu .mobile-nav-toggle[aria-expanded="true"] {
-                background: #3B7DD8;
-                color: #fff;
-                transform: none;
-                box-shadow: none;
-            }
-            #mobile-menu .mobile-nav-toggle i {
-                transition: transform .18s ease;
-            }
-            #mobile-menu .mobile-nav-toggle[aria-expanded="true"] i {
-                transform: rotate(180deg);
-            }
-            #mobile-menu [id^="mobile-"]:not(.mobile-menu-scroll) {
-                padding: .35rem .65rem .65rem;
-                border-top: 1px solid rgba(255, 255, 255, .12);
-                background: #164785;
-            }
-            #mobile-menu [id^="mobile-"] a {
-                display: flex;
-                min-height: 2.9rem;
-                align-items: center;
-                padding: .65rem .75rem;
-                border-radius: .6rem;
-                color: rgba(255, 255, 255, .88);
-                font-size: 1rem;
-                line-height: 1.4;
-                transition: background-color .16s ease, color .16s ease;
-            }
-            #mobile-menu [id^="mobile-"] a:hover,
-            #mobile-menu [id^="mobile-"] a:focus-visible {
-                background: #3B7DD8;
-                color: #fff;
-                outline: none;
-            }
-            body.mobile-menu-open {
-                overflow: hidden;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .site-nav .dropdown-menu,
-            #mobile-menu,
-            #mobile-menu .mobile-menu-close,
-            #mobile-menu .mobile-nav-toggle,
-            #mobile-menu [id^="mobile-"] a {
-                transition: none;
-            }
-        }
-        .site-nav .desktop-nav-item {
-            position: relative;
-        }
-        .page-shell {
-            max-width: 1180px;
-            margin: 0 auto;
-            min-height: calc(100vh - 5rem);
-            padding-top: 1.5rem;
-            padding-bottom: 3rem;
-        }
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1100;
-            height: 3px;
-            width: 0;
-            background: linear-gradient(90deg, #2D63B8, #5B91D1, #1C477F);
-            box-shadow: 0 0 16px rgba(45, 99, 184, 0.25);
-            transition: width 0.15s ease-out;
-        }
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .scroll-morph {
-            opacity: .58;
-            translate: 0 16px;
-            scale: .985;
-            box-shadow: 0 8px 24px rgba(30, 75, 135, 0);
-            transition:
-                opacity .6s ease-out,
-                translate .65s cubic-bezier(.2, .7, .25, 1),
-                scale .65s cubic-bezier(.2, .7, .25, 1),
-                box-shadow .65s ease-out;
-        }
-        .scroll-morph.visible {
-            opacity: 1;
-            translate: 0 0;
-            scale: 1;
-            box-shadow: 0 14px 34px rgba(30, 75, 135, .09);
-        }
-        .scroll-morph.visible:hover {
-            box-shadow: 0 18px 36px rgba(30, 75, 135, .16);
-        }
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .reveal-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .fade-up, .reveal-on-scroll, .scroll-morph { opacity: 1; transform: none; translate: none; scale: none; transition: none; box-shadow: none; }
-        }
-        .panel-card,
-        .content-card,
-        .nav-dropdown-trigger,
-        .mobile-nav-toggle,
-        .dropdown-link,
-        .footer-icon {
-            transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
-        }
-        .panel-card:hover,
-        .content-card:hover,
-        .nav-dropdown-trigger:hover,
-        .mobile-nav-toggle:hover,
-        .dropdown-link:hover {
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
-        }
-        .panel-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(240, 249, 255, 0.98));
-        }
-        .panel-card:hover {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.995), rgba(224, 242, 254, 0.98));
-        }
-        .content-card {
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98));
-            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.05);
-        }
-        .surface-sky {
-            background: linear-gradient(135deg, rgba(240, 248, 255, 0.96), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(74, 144, 200, 0.24);
-        }
-        .surface-amber {
-            background: linear-gradient(135deg, rgba(254, 249, 195, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(245, 158, 11, 0.24);
-        }
-        .surface-rose {
-            background: linear-gradient(135deg, rgba(255, 237, 242, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(244, 114, 182, 0.24);
-        }
-        .surface-violet {
-            background: linear-gradient(135deg, rgba(237, 233, 254, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(139, 92, 246, 0.24);
-        }
-        .surface-emerald {
-            background: linear-gradient(135deg, rgba(220, 252, 231, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(16, 185, 129, 0.24);
-        }
-        .surface-slate {
-            background: linear-gradient(135deg, rgba(241, 245, 249, 0.95), rgba(255, 255, 255, 0.98));
-            border: 1px solid rgba(100, 116, 139, 0.2);
-        }
-        .footer-icon:hover {
-            transform: rotate(-4deg) scale(1.08);
-        }
-        .site-footer-mobile {
-            transition: opacity .3s ease, transform .3s ease;
-            background: linear-gradient(180deg, #1C477F 0%, rgba(28, 71, 127, 0.95) 55%, #163B6B 100%);
-        }
-        @media (max-width: 768px) {
-            .site-footer-mobile {
-                opacity: 0;
-                transform: translateY(16px);
-                pointer-events: none;
-            }
-            .site-footer-mobile.is-visible {
-                opacity: 1;
-                transform: translateY(0);
-                pointer-events: auto;
-            }
-        }
-        .scroll-fade {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity .7s ease, transform .7s ease;
-        }
-        .scroll-fade.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .nav-link.is-active { background: rgba(77, 163, 224, 0.2); color: #fff; }
         .dropdown-menu {
-            min-width: 15rem;
-            animation: dropdownFade .18s ease;
+            position: absolute; top: calc(100% + .5rem); left: 0; min-width: 16rem;
+            padding: .6rem; background: rgba(255,255,255,.98); color: var(--ink);
+            border: 1px solid rgba(156, 203, 241, 0.35); border-radius: 1rem;
+            box-shadow: 0 24px 60px -24px rgba(10,37,64,.35);
         }
         .dropdown-link {
-            border-radius: 0.9rem;
-            transition: transform .18s ease, background-color .18s ease, color .18s ease;
+            display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem;
+            border-radius: .75rem; font-size: .92rem; color: #1e293b;
+            transition: background-color .2s ease, color .2s ease, transform .2s ease;
         }
-        .dropdown-link:hover {
-            background: linear-gradient(135deg, #f3f7fb 0%, #dbeaf7 100%);
-            color: #1E3A5F;
-            transform: translateX(3px);
+        .dropdown-link:hover, .dropdown-link:focus-visible {
+            background: linear-gradient(135deg, var(--blue-100), #fff); color: var(--blue-900);
+            transform: translateX(2px);
         }
-        .dropdown-link:hover i {
-            color: #2D63B8;
+        .dropdown-link svg, .dropdown-link i { color: var(--blue-700); width: 1rem; height: 1rem; flex-shrink: 0; }
+        .mobile-panel {
+            border-top: 1px solid rgba(156,203,241,.12);
+            background: linear-gradient(180deg, rgba(10,37,64,.98), rgba(7,27,47,.98));
         }
-        @keyframes dropdownFade {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+        .mobile-nav-toggle { width: 100%; justify-content: space-between; padding: .85rem 1rem; }
+        .mobile-submenu a {
+            display: block; padding: .65rem .9rem; border-radius: .7rem;
+            color: rgba(255,255,255,.86); font-size: .92rem;
         }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-14px); }
-        }
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
+        .mobile-submenu a:hover { background: rgba(156,203,241,.12); color: #fff; }
 
+        /* Buttons - clear affordance */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+            padding: .85rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
+            line-height: 1; text-decoration: none; border: 1px solid transparent;
+            transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+            cursor: pointer; white-space: nowrap;
         }
-        /* Hero slideshow effects */
-.landing-slide {
-    opacity: 0;
-    transition: opacity 1.8s ease-in-out;
-    animation: kenburns 12s ease-in-out infinite;
-}
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue-700), var(--blue-600)); color: #fff;
+            box-shadow: 0 16px 34px -18px rgba(43,126,200,.65);
+        }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--blue-800), var(--blue-700)); box-shadow: 0 20px 40px -18px rgba(43,126,200,.55); color: #fff; }
+        .btn-secondary {
+            background: #fff; color: var(--blue-800); border-color: rgba(156,203,241,.45);
+        }
+        .btn-secondary:hover { background: var(--blue-50); color: var(--blue-900); border-color: rgba(77,163,224,.45); }
+        .btn-ghost {
+            background: rgba(255,255,255,.1); color: #fff; border-color: rgba(156,203,241,.28);
+            backdrop-filter: blur(8px);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,.18); color: #fff; }
+        .btn-outline {
+            background: #fff; color: var(--blue-800); border-color: var(--blue-200);
+        }
+        .btn-outline:hover { background: var(--blue-50); border-color: var(--blue-300); color: var(--blue-900); }
 
-.landing-slide.opacity-100 {
-    opacity: 1;
-}
+        /* Surfaces */
+        .surface-card {
+            background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,250,255,.94));
+            border: 1px solid rgba(156, 203, 241, 0.28);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card, 0 12px 40px -20px rgba(10,37,64,.18));
+        }
+        .surface-card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .surface-card-hover:hover { transform: translateY(-4px); box-shadow: 0 24px 55px -28px rgba(10,37,64,.28); border-color: rgba(77,163,224,.35); }
+        .section-fade { background: linear-gradient(180deg, var(--blue-50) 0%, var(--blue-100) 100%); }
+        .section-white { background: linear-gradient(180deg, #fff 0%, var(--blue-50) 100%); }
+        .section-deep {
+            background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-900) 55%, var(--blue-800) 100%);
+            color: #fff;
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: .5rem;
+            font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--blue-700);
+        }
+        .eyebrow::before { content: ''; width: 1.75rem; height: 2px; background: linear-gradient(90deg, var(--blue-500), var(--blue-300)); border-radius: 999px; }
+        .section-deep .eyebrow { color: var(--blue-300); }
+        .section-deep .eyebrow::before { background: linear-gradient(90deg, var(--blue-300), rgba(156,203,241,.2)); }
 
-@keyframes kenburns {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.08);
-    }
-    100% {
-        transform: scale(1.15);
-    }
-}
+        .icon-badge {
+            width: 3rem; height: 3rem; border-radius: 1rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--blue-100), #fff); color: var(--blue-700);
+            border: 1px solid rgba(156,203,241,.35);
+        }
+        .icon-badge svg { width: 1.35rem; height: 1.35rem; }
 
-/* Dark gradient shading */
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.15),
-            rgba(0,0,0,0.35),
-            rgba(0,0,0,0.65)
-        );
-    z-index: 2;
-    pointer-events: none;
-}
+        /* Backward-compatible classes used across templates */
+        .content-card, .panel-card {
+            background: linear-gradient(180deg, rgba(255,255,255,.97), rgba(245,250,255,.95));
+            border: 1px solid rgba(156, 203, 241, 0.28);
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 40px -20px rgba(10,37,64,.18);
+        }
+        .panel-card { padding: 1.5rem; }
+        .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .text-hero { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -0.03em; }
+        .text-lead { font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.75; color: var(--muted); }
+        .reveal-on-scroll, .scroll-fade { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal-on-scroll.visible, .scroll-fade.visible { opacity: 1; transform: translateY(0); }
 
-/* Wind movement */
-.wind-effect {
-    animation: windFlow 10s ease-in-out infinite alternate;
-}
+        /* Legacy compatibility for existing templates */
+        .text-accent { color: var(--blue-700); }
+        .text-soft { color: var(--muted); }
+        .text-strong { color: var(--blue-900); }
+        .section-surface { background: var(--blue-50); }
+        .section-strong { background: linear-gradient(135deg, var(--blue-950), var(--blue-900)); color: #fff; }
+        .footer-surface { background: linear-gradient(180deg, var(--blue-900), var(--blue-950)); color: #fff; }
+        .shadow-soft { box-shadow: 0 18px 50px -24px rgba(10,37,64,.25); }
+        .bg-blue-50 { background: var(--blue-50); } .bg-blue-100 { background: var(--blue-100); }
+        .bg-blue-600 { background: var(--blue-700); } .bg-blue-700 { background: var(--blue-800); }
+        .bg-blue-900 { background: var(--blue-900); } .text-blue-700 { color: var(--blue-700); }
+        .text-blue-900 { color: var(--blue-900); } .border-blue-500 { border-color: var(--blue-500); }
+        .btn-secondary:not(.btn) { background: #fff; color: var(--blue-800); border: 1px solid rgba(156,203,241,.45); }
 
-@keyframes windFlow {
-    from {
-        transform: translateX(-10px);
-    }
-    to {
-        transform: translateX(10px);
-    }
-}
+        /* Footer */
+        .site-footer {
+            background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-950) 100%);
+            color: #fff; position: relative; overflow: hidden;
+        }
+        .site-footer::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at top right, rgba(77,163,224,.18), transparent 30%);
+            pointer-events: none;
+        }
+        .footer-link { color: rgba(255,255,255,.78); transition: color .2s ease, transform .2s ease; display: inline-flex; align-items: center; gap: .5rem; }
+        .footer-link:hover { color: #fff; transform: translateX(2px); }
+        .social-link {
+            width: 2.5rem; height: 2.5rem; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.06); border: 1px solid rgba(156,203,241,.2); color: #fff;
+            transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
+        }
+        .social-link:hover { background: rgba(77,163,224,.22); border-color: rgba(156,203,241,.4); transform: translateY(-2px); color: #fff; }
+        .social-link svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
 
-.particles {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    z-index: 3;
-    pointer-events: none;
-}
-
-.particles::before,
-.particles::after {
-    content: "";
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    background:
-        radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 2px);
-    background-size: 50px 50px;
-    animation: drift 30s linear infinite;
-}
-
-.particles::after {
-    animation-direction: reverse;
-    opacity: .5;
-}
-
-@keyframes drift {
-    from {
-        transform: translateY(0) translateX(0);
-    }
-    to {
-        transform: translateY(-120px) translateX(60px);
-    }
-}
-@keyframes floatBlob {
-    0% {
-        transform: translate(0,0);
-    }
-    50% {
-        transform: translate(30px,-20px);
-    }
-    100% {
-        transform: translate(-20px,20px);
-    }
-}
-
-.floating-blob {
-    animation: floatBlob 15s ease-in-out infinite alternate;
-}
-.hero-aurora {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 30%, rgba(255,0,128,.25), transparent 30%),
-        radial-gradient(circle at 80% 20%, rgba(0,255,255,.25), transparent 35%),
-        radial-gradient(circle at 60% 80%, rgba(255,255,0,.15), transparent 30%);
-    animation: auroraMove 20s linear infinite;
-}
-
-@keyframes auroraMove {
-    0% { transform: translateX(0); }
-    50% { transform: translateX(-30px); }
-    100% { transform: translateX(30px); }
-}
-
-        [class~="text-[#1E3A5F]"],
-        [class~="text-[#2B6CB0]"] {
-            color: #2D63B8 !important;
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1100;
+            background: linear-gradient(90deg, var(--blue-500), var(--blue-300));
+            box-shadow: 0 0 12px rgba(77,163,224,.45);
         }
-        [class~="bg-[#1E3A5F]"],
-        [class~="bg-[#152A45]"] {
-            background-color: #2D63B8 !important;
+        .field-input {
+            width: 100%; padding: .85rem 1rem; border-radius: .9rem;
+            border: 1px solid rgba(156,203,241,.45); background: #fff; color: var(--ink);
         }
-        [class~="bg-[#0A2540]"] {
-            background-color: #1C477F !important;
-        }
-        [class~="bg-[#FDF8F0]"],
-        [class~="bg-[#F7F5F2]"],
-        [class~="bg-[#F8FAFC]"] {
-            background-color: #F8FBFF !important;
-        }
-        [class~="bg-[#EBF4FF]"] {
-            background-color: #EFF5FC !important;
-        }
-        [class~="bg-[#2B6CB0]"] {
-            background-color: #2D63B8 !important;
-        }
-        [class~="border-[#1E3A5F]/10"],
-        [class~="border-[#1E3A5F]/15"] {
-            border-color: rgba(45, 99, 184, 0.18) !important;
-        }
-        [class~="text-cyan-600"],
-        [class~="text-cyan-700"] {
-            color: #2D63B8 !important;
-        }
-        [class~="bg-cyan-50"] {
-            background-color: #EAF2FC !important;
-        }
-        .site-nav [class~="hover:bg-[#4A90C8]"]:hover,
-        .site-nav [class~="hover:bg-[#4A90C8]"]:focus-visible {
-            background-color: #5B91D1 !important;
-        }
-        .site-nav .dropdown-link:hover,
-        .site-nav .dropdown-link:focus-visible {
-            color: #2D63B8;
-        }
-        .site-nav .dropdown-link:hover i,
-        .site-nav .dropdown-link:focus-visible i {
-            color: #2D63B8;
-        }
+        .field-input:focus { outline: 3px solid var(--ring); outline-offset: 1px; border-color: var(--blue-500); }
     </style>
+    {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-sky-50 text-zinc-900">
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navbar -->
-    <nav class="site-nav bg-[#1E5AA8] text-white fixed top-0 z-50 shadow-lg">
-        <div class="nav-shell mx-auto px-3 sm:px-6">
-            <div class="flex items-center justify-between gap-3 py-3 sm:py-4 min-h-[4rem]">
-                <a href="{% url 'home' %}" class="brand-wrap flex items-center gap-3 hover:scale-[1.02] transition-transform">
-                    <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center whitespace-nowrap rounded-2xl border border-white/40 bg-transparent text-[0.55rem] font-black leading-none tracking-[0.08em] text-white shadow-lg shadow-black/10 md:h-12 md:w-12">B.G.S.S</div>
+    <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-shell">
+            <div class="flex items-center justify-between gap-4 min-h-[5rem] py-3">
+                <a href="{% url 'home' %}" class="flex items-center gap-3 min-w-0 group" aria-label="Busiada Girls Senior School home">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-white to-brand-100 text-brand-900 flex items-center justify-center font-display font-extrabold text-xl shadow-soft flex-shrink-0">B</div>
                     <div class="min-w-0">
-                        <span class="brand-title font-bold text-sm sm:text-base md:text-xl">Busiada Girls Senior School</span>
-                        <span class="brand-subtitle block text-xs text-white/70">Unleash Your Potential</span>
+                        <span class="block font-display font-bold text-white text-base sm:text-lg leading-tight truncate">Busiada Girls Senior School</span>
+                        <span class="block text-xs sm:text-sm text-brand-200/90 truncate">Unleash Your Potential</span>
                     </div>
                 </a>
 
-                <div class="hidden lg:flex items-center gap-x-2 text-sm font-medium">
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#4A90C8] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="about-menu" aria-expanded="false" aria-controls="about-menu">About <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="about-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'school_history' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-book-open text-sm text-[#1E3A5F]"></i><span>School History</span></a>
-                            <a href="{% url 'site_page' slug='location' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-location-dot text-sm text-[#1E3A5F]"></i><span>Location</span></a>
-                            <a href="{% url 'school_anthem' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-music text-sm text-[#1E3A5F]"></i><span>School Anthem</span></a>
-                            <a href="{% url 'school_leadership' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-users-gear text-sm text-[#1E3A5F]"></i><span>School Leadership</span></a>
-                            <a href="{% url 'strategic_plan' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-chart-line text-sm text-[#1E3A5F]"></i><span>Strategic Plan</span></a>
-                            <a href="{% url 'school_chaplaincy' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-church text-sm text-[#1E3A5F]"></i><span>School Chaplaincy</span></a>
-                            <a href="{% url 'service_charter' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-file-lines text-sm text-[#1E3A5F]"></i><span>Service Charter</span></a>
-                            <a href="{% url 'contact_page' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-address-book text-sm text-[#1E3A5F]"></i><span>Contacts</span></a>
+                <div class="hidden lg:flex items-center gap-1">
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="about-menu" aria-expanded="false" aria-controls="about-menu">
+                            About <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="about-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'school_history' %}" class="dropdown-link"><i data-lucide="book-open"></i><span>School History</span></a>
+                            <a href="{% url 'site_page' slug='location' %}" class="dropdown-link"><i data-lucide="map-pin"></i><span>Location</span></a>
+                            <a href="{% url 'school_anthem' %}" class="dropdown-link"><i data-lucide="music"></i><span>School Anthem</span></a>
+                            <a href="{% url 'school_leadership' %}" class="dropdown-link"><i data-lucide="users"></i><span>School Leadership</span></a>
+                            <a href="{% url 'strategic_plan' %}" class="dropdown-link"><i data-lucide="target"></i><span>Strategic Plan</span></a>
+                            <a href="{% url 'school_chaplaincy' %}" class="dropdown-link"><i data-lucide="heart-handshake"></i><span>School Chaplaincy</span></a>
+                            <a href="{% url 'service_charter' %}" class="dropdown-link"><i data-lucide="file-text"></i><span>Service Charter</span></a>
+                            <a href="{% url 'contact_page' %}" class="dropdown-link"><i data-lucide="phone"></i><span>Contacts</span></a>
                         </div>
                     </div>
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#4A90C8] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="admissions-menu" aria-expanded="false" aria-controls="admissions-menu">Admissions <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="admissions-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'site_page' slug='admission-process' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-file-signature text-sm text-[#1E3A5F]"></i><span>Admission Process</span></a>
-                            <a href="{% url 'fee_payment' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-credit-card text-sm text-[#1E3A5F]"></i><span>Fee Payment</span></a>
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="admissions-menu" aria-expanded="false" aria-controls="admissions-menu">
+                            Admissions <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="admissions-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'site_page' slug='admission-process' %}" class="dropdown-link"><i data-lucide="clipboard-list"></i><span>Admission Process</span></a>
+                            <a href="{% url 'fee_payment' %}" class="dropdown-link"><i data-lucide="credit-card"></i><span>Fee Payment</span></a>
+                            <a href="{% url 'site_page' slug='admissions-office' %}" class="dropdown-link"><i data-lucide="building-2"></i><span>Admissions Office</span></a>
                         </div>
                     </div>
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#4A90C8] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="academics-menu" aria-expanded="false" aria-controls="academics-menu">Academics <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="academics-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'academics_844' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-school text-sm text-[#1E3A5F]"></i><span>8-4-4 Curriculum</span></a>
-                            <a href="{% url 'academics_26333' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-graduation-cap text-sm text-[#1E3A5F]"></i><span>Senior School (CBE)</span></a>
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="academics-menu" aria-expanded="false" aria-controls="academics-menu">
+                            Academics <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="academics-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'academics_844' %}" class="dropdown-link"><i data-lucide="library-big"></i><span>8-4-4 Curriculum</span></a>
+                            <a href="{% url 'academics_26333' %}" class="dropdown-link"><i data-lucide="graduation-cap"></i><span>Senior School (CBE)</span></a>
                         </div>
                     </div>
-                    <div class="desktop-nav-item relative group">
-                        <button type="button" class="nav-dropdown-trigger px-4 py-2 hover:bg-[#4A90C8] rounded-xl flex items-center gap-1 transition-all" data-dropdown-target="student-life-menu" aria-expanded="false" aria-controls="student-life-menu">Student Life <i class="fa-solid fa-chevron-down text-xs"></i></button>
-                        <div id="student-life-menu" class="dropdown-menu absolute hidden bg-white text-zinc-800 shadow-lg rounded-2xl py-3 mt-1 origin-top" data-dropdown-menu>
-                            <a href="{% url 'boarding' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-bed text-sm text-[#1E3A5F]"></i><span>Boarding</span></a>
-                            <a href="{% url 'guiding_and_counselling' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-hands-praying text-sm text-[#1E3A5F]"></i><span>Guiding & Counselling</span></a>
-                            <a href="{% url 'games_and_sports' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-futbol text-sm text-[#1E3A5F]"></i><span>Games & Sports</span></a>
-                            <a href="{% url 'clubs_and_societies' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-users text-sm text-[#1E3A5F]"></i><span>Clubs & Societies</span></a>
-                            <a href="{% url 'performing_and_visual_arts_page' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-palette text-sm text-[#1E3A5F]"></i><span>Performing & Visual Arts</span></a>
-                            <a href="{% url 'student_welfare' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-hands-holding text-sm text-[#1E3A5F]"></i><span>Student Welfare</span></a>
-                            <a href="{% url 'school_gallery' %}" class="dropdown-link flex items-center gap-3 px-6 py-2.5"><i class="fa-solid fa-image text-sm text-[#1E3A5F]"></i><span>School Gallery</span></a>
+                    <div class="relative">
+                        <button type="button" class="nav-dropdown-trigger" data-dropdown-target="student-life-menu" aria-expanded="false" aria-controls="student-life-menu">
+                            Student Life <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div id="student-life-menu" class="dropdown-menu hidden" data-dropdown-menu>
+                            <a href="{% url 'boarding' %}" class="dropdown-link"><i data-lucide="home"></i><span>Boarding</span></a>
+                            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="dropdown-link"><i data-lucide="heart"></i><span>Guiding &amp; Counselling</span></a>
+                            <a href="{% url 'site_page' slug='games-sports' %}" class="dropdown-link"><i data-lucide="trophy"></i><span>Games &amp; Sports</span></a>
+                            <a href="{% url 'site_page' slug='clubs-societies' %}" class="dropdown-link"><i data-lucide="users-round"></i><span>Clubs &amp; Societies</span></a>
+                            <a href="{% url 'site_page' slug='performing-visual-arts' %}" class="dropdown-link"><i data-lucide="palette"></i><span>Performing &amp; Visual Arts</span></a>
+                            <a href="{% url 'site_page' slug='student-welfare' %}" class="dropdown-link"><i data-lucide="shield-check"></i><span>Student Welfare</span></a>
+                            <a href="{% url 'site_page' slug='school-gallery' %}" class="dropdown-link"><i data-lucide="images"></i><span>School Gallery</span></a>
                         </div>
                     </div>
-                    <!-- Departments link removed per UI request -->
-                    <a href="{% url 'announcements' %}" class="desktop-nav-item px-4 py-2 hover:bg-[#4A90C8] rounded-xl transition-all">Announcements</a>
+                    <a href="{% url 'announcements' %}" class="nav-link">Announcements</a>
+                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary ml-2 !py-2.5 !px-5 !text-sm">Apply Now</a>
                 </div>
 
-                <button id="menu-btn" class="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-transparent text-xl text-white hover:bg-[#3B7DD8] focus:outline-none focus:ring-2 focus:ring-white" aria-label="Open menu" aria-expanded="false" type="button">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+                <button id="menu-btn" class="inline-flex lg:hidden items-center justify-center w-11 h-11 rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
+                    <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+                    <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-menu" class="navbar-collapse hidden lg:hidden bg-[#164785] text-white px-3 pb-4" aria-hidden="true">
-            <div class="mobile-menu-header">
-                <span class="mobile-menu-title">Explore Busiada</span>
-                <button type="button" id="mobile-menu-close" class="mobile-menu-close">
-                    <span>Close</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="mobile-menu-scroll py-3">
-                <a href="{% url 'home' %}" class="mobile-menu-home">Home</a>
+        <div id="mobile-menu" class="mobile-panel hidden lg:hidden">
+            <div class="nav-shell py-4 grid gap-2 max-h-[calc(100vh-5rem)] overflow-y-auto">
+                <a href="{% url 'home' %}" class="nav-link !justify-start">Home</a>
 
-                <div class="mobile-menu-group">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-about" aria-expanded="false" aria-controls="mobile-about">
-                        <span>About</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-about" aria-expanded="false">
+                        <span>About</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-about" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'school_history' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School History</a>
-                        <a href="{% url 'site_page' slug='location' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Location</a>
-                        <a href="{% url 'school_anthem' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Anthem</a>
-                        <a href="{% url 'school_leadership' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Leadership</a>
-                        <a href="{% url 'strategic_plan' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Strategic Plan</a>
-                        <a href="{% url 'school_chaplaincy' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Chaplaincy</a>
-                        <a href="{% url 'service_charter' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Service Charter</a>
-                        <a href="{% url 'contact_page' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Contacts</a>
+                    <div id="mobile-about" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'school_history' %}">School History</a>
+                        <a href="{% url 'site_page' slug='location' %}">Location</a>
+                        <a href="{% url 'school_anthem' %}">School Anthem</a>
+                        <a href="{% url 'school_leadership' %}">School Leadership</a>
+                        <a href="{% url 'strategic_plan' %}">Strategic Plan</a>
+                        <a href="{% url 'school_chaplaincy' %}">School Chaplaincy</a>
+                        <a href="{% url 'service_charter' %}">Service Charter</a>
+                        <a href="{% url 'contact_page' %}">Contacts</a>
                     </div>
                 </div>
 
-                <div class="mobile-menu-group">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-admissions" aria-expanded="false" aria-controls="mobile-admissions">
-                        <span>Admissions</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-admissions" aria-expanded="false">
+                        <span>Admissions</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-admissions" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'site_page' slug='admission-process' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Admission Process</a>
-                        <a href="{% url 'fee_payment' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Fee Payment</a>
+                    <div id="mobile-admissions" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'site_page' slug='admission-process' %}">Admission Process</a>
+                        <a href="{% url 'fee_payment' %}">Fee Payment</a>
+                        <a href="{% url 'site_page' slug='admissions-office' %}">Admissions Office</a>
                     </div>
                 </div>
 
-                <div class="mobile-menu-group">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-academics" aria-expanded="false" aria-controls="mobile-academics">
-                        <span>Academics</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-academics" aria-expanded="false">
+                        <span>Academics</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-academics" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <a href="{% url 'academics_844' %}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10"><i class="fa-solid fa-school text-sm"></i><span>8-4-4 Curriculum</span></a>
-                        <a href="{% url 'academics_26333' %}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10"><i class="fa-solid fa-graduation-cap text-sm"></i><span>Senior School (CBE)</span></a>
+                    <div id="mobile-academics" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'academics_844' %}">8-4-4 Curriculum</a>
+                        <a href="{% url 'academics_26333' %}">Senior School (CBE)</a>
                     </div>
                 </div>
 
-                <div class="mobile-menu-group">
-                    <button type="button" class="mobile-nav-toggle flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-white hover:bg-white/10 rounded-2xl" data-mobile-target="mobile-student-life" aria-expanded="false" aria-controls="mobile-student-life">
-                        <span>Student Life</span>
-                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                <div class="rounded-2xl border border-white/10 overflow-hidden">
+                    <button type="button" class="mobile-nav-toggle" data-mobile-target="mobile-student-life" aria-expanded="false">
+                        <span>Student Life</span><i data-lucide="chevron-down" class="w-4 h-4"></i>
                     </button>
-                    <div id="mobile-student-life" class="hidden space-y-1 border-t border-white/10 bg-black/10 px-3 pb-3 pt-2">
-                        <!-- Departments link removed from mobile menu -->
-                        <a href="{% url 'boarding' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Boarding</a>
-                        <a href="{% url 'guiding_and_counselling' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Guiding & Counselling</a>
-                        <a href="{% url 'games_and_sports' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Games & Sports</a>
-                        <a href="{% url 'clubs_and_societies' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Clubs & Societies</a>
-                        <a href="{% url 'performing_and_visual_arts_page' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Performing & Visual Arts</a>
-                        <a href="{% url 'student_welfare' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">Student Welfare</a>
-                        <a href="{% url 'school_gallery' %}" class="block rounded-xl px-3 py-2.5 text-sm text-white/90 hover:bg-white/10">School Gallery</a>
+                    <div id="mobile-student-life" class="hidden mobile-submenu px-3 pb-3 bg-black/10">
+                        <a href="{% url 'boarding' %}">Boarding</a>
+                        <a href="{% url 'site_page' slug='guiding-and-counselling' %}">Guiding &amp; Counselling</a>
+                        <a href="{% url 'site_page' slug='games-sports' %}">Games &amp; Sports</a>
+                        <a href="{% url 'site_page' slug='clubs-societies' %}">Clubs &amp; Societies</a>
+                        <a href="{% url 'site_page' slug='performing-visual-arts' %}">Performing &amp; Visual Arts</a>
+                        <a href="{% url 'site_page' slug='student-welfare' %}">Student Welfare</a>
+                        <a href="{% url 'site_page' slug='school-gallery' %}">School Gallery</a>
                     </div>
                 </div>
 
-                <a href="{% url 'announcements' %}" class="mobile-menu-announcements">Events & Announcements</a>
+                <a href="{% url 'announcements' %}" class="nav-link !justify-start">Announcements</a>
+                <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary mt-2 w-full">Apply Now</a>
             </div>
         </div>
     </nav>
 
-    <section class="site-utility-bar text-white" aria-label="School contact information and social media">
-        {% with contact_email=site_settings.contact_email|default:'info@busiadagirls.ac.ke' postal_address=site_settings.postal_address|default:'P.O. Box 35-50404, Bumala, Busia County, Kenya' whatsapp_href=site_settings.whatsapp_number_href|default:'254700000000' %}
-        <div class="utility-bar-inner mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 text-sm sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-                {% with contact_phone=site_settings.phone_number|default:'+254700000000' contact_phone_href=site_settings.phone_number_href|default:'+254700000000' %}
-                <a href="tel:{{ contact_phone_href }}" class="utility-phone-link" aria-label="Call the school at {{ contact_phone }}">
-                    <svg class="utility-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h2A1.5 1.5 0 0 1 10 4.2l.8 3.2a1.5 1.5 0 0 1-.7 1.7l-1.4.9a14 14 0 0 0 5.5 5.5l.9-1.4a1.5 1.5 0 0 1 1.7-.7l3.2.8a1.5 1.5 0 0 1 1.2 1.5v2A2.5 2.5 0 0 1 18.7 20 15.7 15.7 0 0 1 4 5.5Z"/></svg>
-                    <span>{{ contact_phone }}</span>
-                </a>
-                {% endwith %}
-                <span class="hidden items-center gap-2 md:inline-flex">
-                    <svg class="utility-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 9h16M8 5v4m8-4v4M8 13h3m2 0h3M8 16h3"/></svg>
-                    <span>{{ postal_address }}</span>
-                </span>
-                <a href="mailto:{{ contact_email }}" class="hidden items-center gap-2 transition hover:text-white/80 md:inline-flex">
-                    <svg class="utility-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
-                    <span>{{ contact_email }}</span>
-                </a>
-            </div>
-            <div class="utility-actions flex items-center gap-2">
-                <div class="utility-mobile-contacts" aria-label="Quick contact links">
-                    {% with contact_phone=site_settings.phone_number|default:'+254700000000' contact_phone_href=site_settings.phone_number_href|default:'+254700000000' %}
-                    <a href="tel:{{ contact_phone_href }}" class="utility-mobile-contact-link" aria-label="Call the school at {{ contact_phone }}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h2A1.5 1.5 0 0 1 10 4.2l.8 3.2a1.5 1.5 0 0 1-.7 1.7l-1.4.9a14 14 0 0 0 5.5 5.5l.9-1.4a1.5 1.5 0 0 1 1.7-.7l3.2.8a1.5 1.5 0 0 1 1.2 1.5v2A2.5 2.5 0 0 1 18.7 20 15.7 15.7 0 0 1 4 5.5Z"/></svg>
-                        <span>{{ contact_phone }}</span>
-                    </a>
-                    <a href="https://wa.me/{{ whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="utility-social-link" aria-label="Contact the school on WhatsApp">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.96 9.96 0 1 0 12.04 2Zm0 18.05a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.04.8.81-2.96-.2-.31a8.09 8.09 0 1 1 6.85 3.78Zm4.44-6.06c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
-                    </a>
-                    {% endwith %}
-                    <a href="mailto:{{ contact_email }}" class="utility-social-link" aria-label="Email the school at {{ contact_email }}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
-                    </a>
-                </div>
-                <a href="https://wa.me/{{ whatsapp_href }}" target="_blank" rel="noopener noreferrer" class="utility-social-link utility-desktop-whatsapp-link" aria-label="Contact the school on WhatsApp">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.96 9.96 0 1 0 12.04 2Zm0 18.05a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.04.8.81-2.96-.2-.31a8.09 8.09 0 1 1 6.85 3.78Zm4.44-6.06c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
-                </a>
-                <div class="flex items-center gap-2" aria-label="Social media">
-                    <a href="{{ site_settings.tiktok_url|default:'https://www.tiktok.com/' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="utility-social-link">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 4v10.5a4.5 4.5 0 1 1-4-4.47M14 4c.6 3.1 2.4 4.8 5 5"/></svg>
-                    </a>
-                    <a href="{{ site_settings.facebook_url|default:'https://www.facebook.com/' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="utility-social-link">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg>
-                    </a>
-                    <a href="{{ site_settings.instagram_url|default:'https://www.instagram.com/' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="utility-social-link">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
-                    </a>
-                    <a href="{{ site_settings.x_url|default:'https://x.com/' }}" target="_blank" rel="noopener noreferrer" aria-label="X" class="utility-social-link">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.9 5.8 22H2.7l7.3-8.4L2.2 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.7 3.9H5.9L17.8 20Z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-        {% endwith %}
-    </section>
-
-    <a class="floating-whatsapp"
-       href="https://wa.me/{{ site_settings.whatsapp_number_href|default:'254700000000' }}"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat with the school on WhatsApp">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.12-1.34A9.96 9.96 0 1 0 12.04 2Zm0 18.05a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.04.8.81-2.96-.2-.31a8.09 8.09 0 1 1 6.85 3.78Zm4.44-6.06c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.18-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
-        </svg>
-    </a>
-
-    <main class="site-main w-full">
+    <main id="main-content" class="min-h-[60vh]">
         {% block content_wrapper_start %}
-        <div class="w-full max-w-none px-3 py-5 sm:px-6 lg:px-8 lg:py-8 reveal-on-scroll">
+        <div class="page-shell py-10 lg:py-14 reveal-on-scroll">
         {% endblock %}
-
             {% block content %}{% endblock %}
-
         {% block content_wrapper_end %}
         </div>
         {% endblock %}
     </main>
 
-    <footer class="site-footer-mobile bg-[#1C477F] text-white py-3 sm:py-4">
-        <div class="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-            <div class="mt-3 border-t border-white/10 pt-3 text-center text-[0.72rem] text-white/60">
-                © 2026 Busiada Girls Senior School. All Rights Reserved. | Vindex Technologies
+    <footer class="site-footer mt-auto">
+        <div class="relative page-shell py-14 lg:py-16">
+            <div class="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
+                <div class="xl:col-span-1">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-display font-extrabold text-lg">B</div>
+                        <div>
+                            <p class="font-display font-bold text-lg leading-tight">Busiada Girls</p>
+                            <p class="text-sm text-brand-200/80">Senior School</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-7 text-white/75 max-w-sm">Nurturing confident, compassionate leaders through excellent education, strong pastoral care, and opportunities for every learner to thrive.</p>
+                    <div class="flex flex-wrap gap-3 mt-6" aria-label="Social media">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm4.25 4a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5Zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm5.4-2.15a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                        </a>
+                        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2H21l-6.52 7.455L22 22h-6.172l-4.833-6.32L5.464 22H2.706l6.973-7.973L2 2h6.328l4.369 5.777L18.244 2Zm-2.164 17.97h1.715L7.42 3.922H5.58l10.5 16.047Z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3c.4 2.38 1.95 4.25 4.5 4.71V10c-1.74-.05-3.27-.57-4.5-1.5v6.25A6.75 6.75 0 1 1 7.25 8v2.43a4.32 4.32 0 1 0 4.32 4.32V3H14Z"/></svg>
+                        </a>
+                        <a href="https://wa.me/2547000006758" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="social-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.94 9.94 0 0 0 3.5 16.9L2 22l5.23-1.37A9.95 9.95 0 1 0 12.04 2Zm0 18.27c-1.5 0-2.97-.4-4.26-1.17l-.3-.18-3.1.81.83-3.02-.2-.31A8.3 8.3 0 1 1 12.04 20.27Zm4.56-6.2c-.25-.13-1.48-.73-1.7-.81-.23-.08-.4-.13-.56.12-.17.25-.64.82-.78.98-.14.17-.29.19-.54.07-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.38-1.73-.15-.25-.02-.38.1-.5.12-.11.25-.29.38-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.17 1.78 2.72 4.32 3.81.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.48-.6 1.69-1.19.2-.58.2-1.08.14-1.18-.06-.11-.23-.17-.48-.3Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-semibold text-base mb-4">Quick Links</h2>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="{% url 'school_history' %}" class="footer-link">About Us</a></li>
+                        <li><a href="{% url 'site_page' slug='admission-process' %}" class="footer-link">Admissions</a></li>
+                        <li><a href="{% url 'academics_844' %}" class="footer-link">Academics</a></li>
+                        <li><a href="{% url 'site_page' slug='school-gallery' %}" class="footer-link">Gallery</a></li>
+                        <li><a href="{% url 'announcements' %}" class="footer-link">Announcements</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-semibold text-base mb-4">Student Life</h2>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="{% url 'boarding' %}" class="footer-link">Boarding</a></li>
+                        <li><a href="{% url 'site_page' slug='games-sports' %}" class="footer-link">Games &amp; Sports</a></li>
+                        <li><a href="{% url 'site_page' slug='clubs-societies' %}" class="footer-link">Clubs &amp; Societies</a></li>
+                        <li><a href="{% url 'site_page' slug='student-welfare' %}" class="footer-link">Student Welfare</a></li>
+                        <li><a href="{% url 'contact_page' %}" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-semibold text-base mb-4">Contact</h2>
+                    <ul class="space-y-4 text-sm text-white/78">
+                        <li class="flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><span>P.O. Box 35-50404, Bumala,<br>Busia County, Kenya</span></li>
+                        <li class="flex gap-3"><i data-lucide="phone" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><a href="tel:+2547000006758" class="footer-link">+254 700 000 6758</a></li>
+                        <li class="flex gap-3"><i data-lucide="mail" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><a href="mailto:info@busiadagirls.ac.ke" class="footer-link">info@busiadagirls.ac.ke</a></li>
+                    </ul>
+                    <a href="{% url 'contact_page' %}" class="btn btn-primary mt-6 !py-2.5 !px-5 !text-sm">Get in Touch</a>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3 items-center justify-between text-sm text-white/55">
+                <p>&copy; {% now "Y" %} Busiada Girls Senior School. All rights reserved.</p>
+                <p>Designed for clarity, trust, and care.</p>
             </div>
         </div>
     </footer>
 
-    <aside class="accessibility-widget" aria-label="Accessibility display controls">
-        <section class="accessibility-panel" id="accessibility-panel" aria-labelledby="accessibility-panel-title" hidden>
-            <h2 id="accessibility-panel-title">Display options</h2>
-            <label class="accessibility-option">
-                <input type="checkbox" data-accessibility-class="accessibility-color-filter">
-                <span>High contrast colors</span>
-            </label>
-            <label class="accessibility-option">
-                <input type="checkbox" data-accessibility-class="accessibility-larger-text">
-                <span>Larger text and spacing</span>
-            </label>
-            <label class="accessibility-option">
-                <input type="checkbox" data-accessibility-class="accessibility-highlight-links">
-                <span>Highlight links</span>
-            </label>
-            <label class="accessibility-option">
-                <input type="checkbox" data-accessibility-class="accessibility-highlight-headings">
-                <span>Highlight headings</span>
-            </label>
-        </section>
-        <button class="accessibility-trigger" id="accessibility-trigger" type="button" aria-label="Open accessibility display options" aria-controls="accessibility-panel" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <circle cx="12" cy="7" r="1.5"></circle>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 10.5h13M12 9v9m0 0-4-4m4 4 4-4M8 11l-2 5m10-5 2 5"></path>
-            </svg>
-        </button>
-    </aside>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) { window.lucide.createIcons(); }
 
-    {% block extra_js %}{% endblock %}
+            const progressBar = document.getElementById('scroll-progress');
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const dropdownTriggers = document.querySelectorAll('.nav-dropdown-trigger');
+            const dropdownMenus = document.querySelectorAll('[data-dropdown-menu]');
+            const mobileToggles = document.querySelectorAll('.mobile-nav-toggle');
 
-   <script>
-document.addEventListener('DOMContentLoaded', () => {
-    document.addEventListener('contextmenu', (event) => {
-        if (event.target instanceof Element && event.target.closest('img, video, audio')) {
-            event.preventDefault();
-        }
-    });
+            function closeDropdowns() {
+                dropdownMenus.forEach(m => m.classList.add('hidden'));
+                dropdownTriggers.forEach(b => b.setAttribute('aria-expanded', 'false'));
+            }
+            function closeMobileSubmenus() {
+                mobileToggles.forEach(btn => {
+                    const panel = document.getElementById(btn.dataset.mobileTarget);
+                    if (panel) panel.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                    const icon = btn.querySelector('[data-lucide], svg');
+                    if (icon) { icon.style.transform = ''; }
+                });
+            }
+            function setMobileMenu(open) {
+                if (!mobileMenu || !menuBtn) return;
+                mobileMenu.classList.toggle('hidden', !open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+                openIcon && openIcon.classList.toggle('hidden', open);
+                closeIcon && closeIcon.classList.toggle('hidden', !open);
+                if (!open) closeMobileSubmenus();
+            }
 
-    const progressBar = document.getElementById('scroll-progress');
-    const morphItems = document.querySelectorAll('.site-main article, .site-main .panel-card, .site-main .content-card, .site-main .admission-process-section');
-    morphItems.forEach((item) => item.classList.add('scroll-morph'));
-    const revealItems = document.querySelectorAll('.reveal-on-scroll, .fade-up, .scroll-morph');
-    const footer = document.querySelector('footer.site-footer-mobile');
-    const siteNav = document.querySelector('.site-nav');
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
-    const accessibilityWidget = document.querySelector('.accessibility-widget');
-    const accessibilityButton = document.getElementById('accessibility-trigger');
-    const accessibilityPanel = document.getElementById('accessibility-panel');
-    let mobileMenuCloseTimer;
-
-    if (accessibilityWidget && accessibilityButton && accessibilityPanel) {
-        const closeAccessibilityPanel = (restoreFocus = false) => {
-            accessibilityPanel.hidden = true;
-            accessibilityButton.setAttribute('aria-expanded', 'false');
-            accessibilityButton.setAttribute('aria-label', 'Open accessibility display options');
-            if (restoreFocus) accessibilityButton.focus();
-        };
-
-        accessibilityButton.addEventListener('click', () => {
-            const isOpen = !accessibilityPanel.hidden;
-            accessibilityPanel.hidden = isOpen;
-            accessibilityButton.setAttribute('aria-expanded', String(!isOpen));
-            accessibilityButton.setAttribute(
-                'aria-label',
-                isOpen ? 'Open accessibility display options' : 'Close accessibility display options',
-            );
-            if (!isOpen) accessibilityPanel.querySelector('input')?.focus();
-        });
-
-        accessibilityPanel.querySelectorAll('input[data-accessibility-class]').forEach((control) => {
-            control.addEventListener('change', () => {
-                document.body.classList.toggle(control.dataset.accessibilityClass, control.checked);
+            menuBtn && menuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMobileMenu(mobileMenu.classList.contains('hidden'));
             });
-        });
 
-        document.addEventListener('click', (event) => {
-            if (event.target instanceof Node && !accessibilityWidget.contains(event.target)) {
-                closeAccessibilityPanel();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && !accessibilityPanel.hidden) {
-                closeAccessibilityPanel(true);
-            }
-        });
-    }
-
-    if (menuBtn && mobileMenu) {
-        const menuIcon = (open) => open
-            ? '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>'
-            : '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>';
-
-        const openMobileMenu = () => {
-            window.clearTimeout(mobileMenuCloseTimer);
-            mobileMenu.classList.remove('hidden', 'is-closing');
-            mobileMenu.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('mobile-menu-open');
-            menuBtn.setAttribute('aria-expanded', 'true');
-            menuBtn.setAttribute('aria-label', 'Close menu');
-            menuBtn.innerHTML = menuIcon(true);
-            window.requestAnimationFrame(() => mobileMenu.classList.add('is-open'));
-            mobileMenuClose?.focus();
-        };
-
-        const closeMobileMenu = (restoreFocus = false) => {
-            if (mobileMenu.classList.contains('hidden')) return;
-            mobileMenu.classList.remove('is-open');
-            mobileMenu.classList.add('is-closing');
-            mobileMenu.setAttribute('aria-hidden', 'true');
-            document.body.classList.remove('mobile-menu-open');
-            menuBtn.setAttribute('aria-expanded', 'false');
-            menuBtn.setAttribute('aria-label', 'Open menu');
-            menuBtn.innerHTML = menuIcon(false);
-            closeMobileDropdowns();
-            const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;
-            mobileMenuCloseTimer = window.setTimeout(() => {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.classList.remove('is-closing');
-                if (restoreFocus) menuBtn.focus();
-            }, delay);
-        };
-
-        menuBtn.addEventListener('click', (event) => {
-            event.stopPropagation();
-            if (mobileMenu.classList.contains('hidden')) openMobileMenu();
-            else closeMobileMenu();
-        });
-        mobileMenuClose?.addEventListener('click', () => closeMobileMenu(true));
-        mobileMenu.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => closeMobileMenu());
-        });
-        mobileMenu.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                closeMobileMenu(true);
-                return;
-            }
-            if (event.key !== 'Tab') return;
-            const focusable = Array.from(mobileMenu.querySelectorAll('a[href], button:not([disabled])'))
-                .filter((element) => element.getClientRects().length && !element.closest('.hidden'));
-            if (!focusable.length) return;
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
-            }
-        });
-        window.addEventListener('resize', () => {
-            if (window.innerWidth >= 1024 && !mobileMenu.classList.contains('hidden')) closeMobileMenu();
-        });
-    }
-
-    const dropdownTriggers = document.querySelectorAll('.nav-dropdown-trigger');
-    const dropdownMenus = document.querySelectorAll('[data-dropdown-menu]');
-    const mobileNavToggles = document.querySelectorAll('.mobile-nav-toggle');
-    const dropdownCloseTimers = new Map();
-
-    function closeMobileDropdowns() {
-        mobileNavToggles.forEach((button) => {
-            const targetId = button.getAttribute('data-mobile-target');
-            const panel = document.getElementById(targetId);
-            if (panel) {
-                panel.classList.add('hidden');
-            }
-            button.setAttribute('aria-expanded', 'false');
-            button.querySelector('i')?.classList.remove('fa-chevron-up');
-            button.querySelector('i')?.classList.add('fa-chevron-down');
-        });
-    }
-
-    function closeDropdown(button) {
-        const menu = document.getElementById(button.getAttribute('data-dropdown-target'));
-        if (!menu || menu.classList.contains('hidden')) return;
-        menu.classList.add('is-closing');
-        button.setAttribute('aria-expanded', 'false');
-        const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
-        const timer = window.setTimeout(() => {
-            menu.classList.add('hidden');
-            menu.classList.remove('is-closing');
-            dropdownCloseTimers.delete(menu);
-        }, delay);
-        dropdownCloseTimers.set(menu, timer);
-    }
-
-    function openDropdown(button) {
-        const menu = document.getElementById(button.getAttribute('data-dropdown-target'));
-        if (!menu) return;
-        const timer = dropdownCloseTimers.get(menu);
-        if (timer) window.clearTimeout(timer);
-        dropdownCloseTimers.delete(menu);
-        menu.classList.remove('hidden', 'is-closing');
-        button.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeAllDropdowns(exceptButton = null) {
-        dropdownTriggers.forEach((button) => {
-            if (button !== exceptButton) closeDropdown(button);
-        });
-    }
-
-    dropdownTriggers.forEach((button) => {
-        const navItem = button.closest('.desktop-nav-item');
-        navItem?.addEventListener('mouseenter', () => {
-            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-            closeAllDropdowns(button);
-            openDropdown(button);
-        });
-        navItem?.addEventListener('mouseleave', () => closeDropdown(button));
-        navItem?.addEventListener('focusout', (event) => {
-            if (!navItem.contains(event.relatedTarget)) closeDropdown(button);
-        });
-        button.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const menu = document.getElementById(button.getAttribute('data-dropdown-target'));
-            const isOpen = menu && !menu.classList.contains('hidden') && !menu.classList.contains('is-closing');
-            closeAllDropdowns(button);
-            const hoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-            if (isOpen && !(hoverDevice && navItem?.matches(':hover'))) closeDropdown(button);
-            else openDropdown(button);
-        });
-    });
-
-    dropdownMenus.forEach((menu) => {
-        menu.addEventListener('mouseenter', () => {
-            const trigger = document.querySelector(`[data-dropdown-target="${menu.id}"]`);
-            if (trigger) openDropdown(trigger);
-        });
-    });
-
-    mobileNavToggles.forEach((button) => {
-        button.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const targetId = button.getAttribute('data-mobile-target');
-            const panel = document.getElementById(targetId);
-            const icon = button.querySelector('i');
-
-            if (!panel) return;
-
-            const isOpen = !panel.classList.contains('hidden');
-
-            if (isOpen) {
-                panel.classList.add('hidden');
-                button.setAttribute('aria-expanded', 'false');
-                icon?.classList.remove('fa-chevron-up');
-                icon?.classList.add('fa-chevron-down');
-                return;
-            }
-
-            panel.classList.remove('hidden');
-            button.setAttribute('aria-expanded', 'true');
-            icon?.classList.remove('fa-chevron-down');
-            icon?.classList.add('fa-chevron-up');
-            panel.scrollIntoView({
-                block: 'nearest',
-                inline: 'nearest',
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            dropdownTriggers.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const menu = document.getElementById(btn.dataset.dropdownTarget);
+                    if (!menu) return;
+                    const isOpen = !menu.classList.contains('hidden');
+                    closeDropdowns();
+                    if (!isOpen) { menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+                });
             });
-        });
-    });
 
-    document.addEventListener('click', (event) => {
-        if (!(event.target instanceof Element) || !event.target.closest('.desktop-nav-item')) {
-            closeAllDropdowns();
-        }
-        if (event.target instanceof Element && !event.target.closest('.mobile-nav-toggle') && !event.target.closest('#mobile-menu')) {
-            closeMobileDropdowns();
-        }
-        if (mobileMenu && event.target === mobileMenu) closeMobileMenu();
-    });
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeAllDropdowns();
-    });
-    window.addEventListener('resize', () => {
-        if (window.innerWidth < 1024) closeAllDropdowns();
-    });
+            mobileToggles.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const panel = document.getElementById(btn.dataset.mobileTarget);
+                    if (!panel) return;
+                    const isOpen = !panel.classList.contains('hidden');
+                    closeMobileSubmenus();
+                    if (!isOpen) {
+                        panel.classList.remove('hidden');
+                        btn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
 
-    if (progressBar) {
-        const updateProgress = () => {
-            const scrollTop = window.scrollY;
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-            progressBar.style.width = `${Math.min(Math.max(progress, 0), 100)}%`;
-        };
-        updateProgress();
-        window.addEventListener('scroll', updateProgress, { passive: true });
-    }
-
-    if (siteNav) {
-        const updateNavShadow = () => {
-            siteNav.classList.toggle('scrolled', window.scrollY > 20);
-        };
-        updateNavShadow();
-        window.addEventListener('scroll', updateNavShadow, { passive: true });
-    }
-
-    if (footer && window.innerWidth < 768) {
-        const toggleFooterVisibility = () => {
-            footer.classList.toggle('is-visible', window.scrollY > 120);
-        };
-        toggleFooterVisibility();
-        window.addEventListener('scroll', toggleFooterVisibility, { passive: true });
-    }
-
-    if (revealItems.length && 'IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('[data-dropdown-menu]') && !e.target.closest('.nav-dropdown-trigger')) closeDropdowns();
+                if (mobileMenu && !mobileMenu.classList.contains('hidden') && !e.target.closest('#mobile-menu') && !e.target.closest('#menu-btn')) {
+                    setMobileMenu(false);
                 }
             });
-        }, { threshold: 0.12 });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') { closeDropdowns(); setMobileMenu(false); menuBtn && menuBtn.focus(); }
+            });
 
-        revealItems.forEach((item) => revealObserver.observe(item));
-    } else {
-        revealItems.forEach((item) => item.classList.add('visible'));
-    }
+            const updateProgress = () => {
+                if (!progressBar) return;
+                const h = document.documentElement;
+                const max = h.scrollHeight - h.clientHeight;
+                progressBar.style.width = max > 0 ? `${(h.scrollTop / max) * 100}%` : '0%';
+            };
+            updateProgress();
+            window.addEventListener('scroll', updateProgress, { passive: true });
 
-    const slides = document.querySelectorAll('.landing-slide');
-
-    if (slides.length > 1) {
-        let current = 0;
-
-        setInterval(() => {
-            slides[current].classList.remove('opacity-100');
-            slides[current].classList.add('opacity-0');
-
-            current = (current + 1) % slides.length;
-
-            slides[current].classList.remove('opacity-0');
-            slides[current].classList.add('opacity-100');
-        }, 6000);
-    }
-});
-</script>
+            const revealItems = document.querySelectorAll('.reveal-on-scroll, .scroll-fade, [data-reveal]');
+            if ('IntersectionObserver' in window && revealItems.length) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealItems.forEach(el => obs.observe(el));
+            } else {
+                revealItems.forEach(el => el.classList.add('visible'));
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
 </body>
-
-</div>
 </html>
