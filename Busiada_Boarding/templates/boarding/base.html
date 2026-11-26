@@ -21,16 +21,22 @@
                     },
                     colors: {
                         brand: {
-                            950: '#071B2F',
-                            900: '#0A2540',
-                            800: '#123B63',
-                            700: '#1D5D96',
-                            600: '#2B7EC8',
-                            500: '#4DA3E0',
-                            300: '#9CCBF1',
-                            200: '#CFE5F8',
-                            100: '#EAF4FD',
-                            50:  '#F5FAFF',
+                            950: '#081C33',
+                            900: '#0C2D52',
+                            800: '#15457A',
+                            700: '#1D5F9E',
+                            600: '#2A73B8',
+                            500: '#4A93D1',
+                            300: '#A9CBEA',
+                            200: '#D5E7F7',
+                            100: '#EBF4FC',
+                            50:  '#F6FAFF',
+                        },
+                        accent: {
+                            red: '#B83232',
+                            redDark: '#8F1F28',
+                            green: '#1F7A5A',
+                            greenDark: '#166147',
                         }
                     },
                     boxShadow: {
@@ -47,20 +53,25 @@
 
     <style>
         :root {
-            --blue-950: #071B2F;
-            --blue-900: #0A2540;
-            --blue-800: #123B63;
-            --blue-700: #1D5D96;
-            --blue-600: #2B7EC8;
-            --blue-500: #4DA3E0;
-            --blue-300: #9CCBF1;
-            --blue-200: #CFE5F8;
-            --blue-100: #EAF4FD;
-            --blue-50:  #F5FAFF;
-            --ink: #0F172A;
-            --muted: #475569;
+            /* Uniform-inspired: school blue, white, red tie, green sash */
+            --blue-950: #081C33;
+            --blue-900: #0C2D52;
+            --blue-800: #15457A;
+            --blue-700: #1D5F9E;
+            --blue-600: #2A73B8;
+            --blue-500: #4A93D1;
+            --blue-300: #A9CBEA;
+            --blue-200: #D5E7F7;
+            --blue-100: #EBF4FC;
+            --blue-50:  #F6FAFF;
+            --accent-red: #B83232;
+            --accent-red-dark: #8F1F28;
+            --accent-green: #1F7A5A;
+            --accent-green-dark: #166147;
+            --ink: #142033;
+            --muted: #4B5F73;
             --surface: #FFFFFF;
-            --ring: rgba(77, 163, 224, 0.45);
+            --ring: rgba(42, 115, 184, 0.35);
             --radius: 1.25rem;
             --nav-height: 5rem;
         }
@@ -72,9 +83,9 @@
             font-family: 'Inter', system-ui, sans-serif;
             color: var(--ink);
             background:
-                radial-gradient(circle at top left, rgba(77, 163, 224, 0.16), transparent 28%),
-                radial-gradient(circle at top right, rgba(156, 203, 241, 0.18), transparent 24%),
-                linear-gradient(180deg, #F8FCFF 0%, var(--blue-50) 100%);
+                radial-gradient(circle at 12% 0%, rgba(42, 115, 184, 0.12), transparent 26%),
+                radial-gradient(circle at 88% 0%, rgba(184, 50, 50, 0.06), transparent 18%),
+                linear-gradient(180deg, #FBFDFF 0%, var(--blue-50) 55%, #F3F8FD 100%);
             min-height: 100vh;
             overflow-x: hidden;
             padding-top: var(--nav-height);
@@ -106,9 +117,15 @@
         /* Navigation - consistency & recognition */
         .site-nav {
             position: fixed; inset: 0 0 auto 0; z-index: 1000;
-            background: linear-gradient(135deg, rgba(7,27,47,.92), rgba(10,37,64,.88));
+            background: linear-gradient(120deg, rgba(8,28,51,.97) 0%, rgba(12,45,82,.95) 60%, rgba(21,69,122,.92) 100%);
             backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(156, 203, 241, 0.12);
+            border-bottom: 1px solid rgba(169, 203, 234, 0.14);
+            box-shadow: 0 4px 24px rgba(8,28,51,.12);
+        }
+        .site-nav::after {
+            content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+            background: linear-gradient(90deg, var(--blue-600) 0%, var(--blue-300) 35%, #fff 50%, var(--accent-red) 72%, var(--accent-green) 100%);
+            opacity: .55;
         }
         .nav-shell { width: min(1240px, calc(100% - 2rem)); margin-inline: auto; }
         .nav-link, .nav-dropdown-trigger, .mobile-nav-toggle {
@@ -161,10 +178,10 @@
         .btn:hover { transform: translateY(-1px); }
         .btn:active { transform: translateY(0); }
         .btn-primary {
-            background: linear-gradient(135deg, var(--blue-700), var(--blue-600)); color: #fff;
-            box-shadow: 0 16px 34px -18px rgba(43,126,200,.65);
+            background: linear-gradient(135deg, var(--blue-800), var(--blue-600)); color: #fff;
+            box-shadow: 0 16px 34px -18px rgba(21, 69, 122, .55);
         }
-        .btn-primary:hover { background: linear-gradient(135deg, var(--blue-800), var(--blue-700)); box-shadow: 0 20px 40px -18px rgba(43,126,200,.55); color: #fff; }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--blue-900), var(--blue-700)); box-shadow: 0 20px 40px -18px rgba(21, 69, 122, .45); color: #fff; }
         .btn-secondary {
             background: #fff; color: var(--blue-800); border-color: rgba(156,203,241,.45);
         }
@@ -261,8 +278,8 @@
 
         .scroll-progress {
             position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1100;
-            background: linear-gradient(90deg, var(--blue-500), var(--blue-300));
-            box-shadow: 0 0 12px rgba(77,163,224,.45);
+            background: linear-gradient(90deg, var(--accent-green), var(--blue-500), var(--accent-red));
+            box-shadow: 0 0 12px rgba(42,115,184,.35);
         }
         .field-input {
             width: 100%; padding: .85rem 1rem; border-radius: .9rem;
