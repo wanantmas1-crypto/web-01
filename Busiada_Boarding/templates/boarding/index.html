@@ -4,20 +4,20 @@
 {% block content_wrapper_end %}{% endblock %}
 
 {% block content %}
-{% with slides=slides|default:None %}
+{% with hero_images=hero_images|default:None %}
 
 <!-- HERO: clear value prop, strong CTA, blue fade overlay (Nelson: visibility, recognition, aesthetic/minimalist) -->
 <section class="relative min-h-[88vh] flex items-center overflow-hidden bg-brand-950 text-white">
     <div class="absolute inset-0" aria-hidden="true">
-        {% if slides %}
-            {% for s in slides %}
-            <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-1000" data-bg-url="{{ s.url }}" data-delay="{{ s.delay }}"></div>
+        {% if hero_images %}
+            {% for img in hero_images %}
+            <div class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-[1500ms] ease-in-out scale-100" data-bg-url="{{ img.url }}" role="img" aria-label="{{ img.alt|default:'Busiada Girls Senior School campus' }}"></div>
             {% endfor %}
         {% else %}
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(77,163,224,0.35),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(156,203,241,0.2),transparent_25%),linear-gradient(135deg,#071B2F_0%,#0A2540_45%,#123B63_100%)]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(42,115,184,0.35),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(169,203,234,0.2),transparent_25%),linear-gradient(135deg,#081C33_0%,#0C2D52_45%,#15457A_100%)]"></div>
         {% endif %}
-        <div class="absolute inset-0 bg-gradient-to-r from-brand-950/88 via-brand-900/72 to-brand-800/45"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/55 via-transparent to-brand-950/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-950/75 via-brand-900/55 to-brand-800/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-950/55 via-transparent to-brand-950/15"></div>
     </div>
 
     <div class="relative page-shell py-20 lg:py-28">
@@ -283,27 +283,40 @@
 {% endwith %}
 {% endblock %}
 
+{% block extra_head %}
+<style>
+    .hero-slide { transform: scale(1); transition: opacity 1.5s ease-in-out, transform 7s ease; will-change: opacity, transform; }
+    .hero-slide.is-active { opacity: 1; transform: scale(1.04); }
+</style>
+{% endblock %}
+
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const slides = Array.from(document.querySelectorAll('.hero-slide'));
-        if (slides.length) {
-            slides.forEach((slide) => {
-                const bg = slide.dataset.bgUrl;
-                if (bg) slide.style.backgroundImage = `url('${bg}')`;
+        if (!slides.length) return;
+
+        slides.forEach((slide) => {
+            const bg = slide.dataset.bgUrl;
+            if (bg) slide.style.backgroundImage = `url("${bg}")`;
+        });
+
+        let current = 0;
+        const activate = (index) => {
+            slides.forEach((slide, i) => {
+                const active = i === index;
+                slide.classList.toggle('is-active', active);
+                slide.classList.toggle('opacity-100', active);
+                slide.classList.toggle('opacity-0', !active);
             });
-            let current = 0;
-            slides[0].classList.remove('opacity-0');
-            slides[0].classList.add('opacity-100');
-            if (slides.length > 1) {
-                setInterval(() => {
-                    slides[current].classList.remove('opacity-100');
-                    slides[current].classList.add('opacity-0');
-                    current = (current + 1) % slides.length;
-                    slides[current].classList.remove('opacity-0');
-                    slides[current].classList.add('opacity-100');
-                }, 5500);
-            }
+        };
+
+        activate(0);
+        if (slides.length > 1) {
+            setInterval(() => {
+                current = (current + 1) % slides.length;
+                activate(current);
+            }, 5500);
         }
     });
 </script>
