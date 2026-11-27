@@ -5,11 +5,11 @@
 {% block page_title %}Our History{% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden bg-[#1E3A5F] text-white">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#1E3A5F] via-[#1E3A5F] to-[#152A45]"></div>
+<section class="relative overflow-hidden bg-brand-800 text-white">
+    <div class="absolute inset-0 bg-brand-800"></div>
     <div class="relative mx-auto flex min-h-[42vh] max-w-7xl items-center justify-center px-6 py-16 text-center sm:min-h-[48vh]">
         <div class="max-w-3xl">
-            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#F8F1E3]">Our story</p>
+            <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-brand-100">Our story</p>
             <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl">Our History</h1>
             <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
                 The story of Busiada Girls’ High School — from humble beginnings to a centre of excellence.
@@ -18,12 +18,12 @@
     </div>
 </section>
 
-<section class="bg-[#F8FAFC] py-14 sm:py-18 md:py-20">
+<section class="bg-brand-50 py-14 sm:py-18 md:py-20">
     <div class="mx-auto max-w-5xl px-5 sm:px-6 lg:px-8">
         <div class="mx-auto mb-12 max-w-3xl text-center">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-[#2B6CB0]">A journey of growth</p>
-            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-[#1E3A5F] sm:text-3xl">Building a legacy, one generation at a time</h2>
-            <div class="mt-4 space-y-4 text-left text-base leading-8 text-[#475569]">
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-800">A journey of growth</p>
+            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-brand-900 sm:text-3xl">Building a legacy, one generation at a time</h2>
+            <div class="mt-4 space-y-4 text-left text-base leading-8 text-slate-600">
                 <p>
                     Busiada Girls’ High School has grown from a modest institution into one of the respected girls’ schools in Busia County. Rooted in the values of the Anglican Church of Kenya, the school has remained committed to academic excellence, discipline, and the holistic development of every girl.
                 </p>
@@ -34,14 +34,14 @@
         </div>
 
         <div class="mb-8 flex items-center gap-3">
-            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EBF4FF] text-[#2B6CB0]">
+            <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-100 text-brand-800">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 3v4m8-4v4M4 9h16M8 13h3m2 0h3M8 16h3"/>
                 </svg>
             </span>
             <div>
-                <h2 class="text-xl font-semibold text-[#1E3A5F]">Key Milestones</h2>
-                <p class="text-sm text-[#475569]">
+                <h2 class="text-xl font-semibold text-brand-900">Key Milestones</h2>
+                <p class="text-sm text-slate-600">
                     {% if history_images %}{{ history_images|length }} moments in our story{% else %}Four chapters in our journey{% endif %}
                 </p>
             </div>
@@ -64,9 +64,9 @@
                     <img src="{{ slide.image_url }}" alt="{{ slide.object.title }}" class="history-timeline-image" loading="lazy">
                     {% endif %}
                     <div class="p-5 sm:p-7">
-                        <h3 class="text-xl font-semibold leading-snug text-[#1E3A5F]">{{ slide.object.title }}</h3>
+                        <h3 class="text-xl font-semibold leading-snug text-brand-900">{{ slide.object.title }}</h3>
                         {% if slide.object.description %}
-                        <p class="mt-3 text-sm leading-7 text-[#475569]">{{ slide.object.description }}</p>
+                        <p class="mt-3 text-sm leading-7 text-slate-600">{{ slide.object.description }}</p>
                         {% endif %}
                     </div>
                 </article>
@@ -83,8 +83,8 @@
                     </svg>
                 </span>
                 <article class="history-timeline-card p-5 sm:p-7">
-                    <h3 class="text-xl font-semibold leading-snug text-[#1E3A5F]">Founding Years</h3>
-                    <p class="mt-3 text-sm leading-7 text-[#475569]">The school was established with a clear vision — to provide quality education for girls in the region and raise young women of character and purpose.</p>
+                    <h3 class="text-xl font-semibold leading-snug text-brand-900">Founding Years</h3>
+                    <p class="mt-3 text-sm leading-7 text-slate-600">The school was established with a clear vision — to provide quality education for girls in the region and raise young women of character and purpose.</p>
                 </article>
             </li>
             <li class="history-timeline-item">
@@ -97,8 +97,8 @@
                     </svg>
                 </span>
                 <article class="history-timeline-card p-5 sm:p-7">
-                    <h3 class="text-xl font-semibold leading-snug text-[#1E3A5F]">Growth &amp; Development</h3>
-                    <p class="mt-3 text-sm leading-7 text-[#475569]">Through the dedication of teachers, parents, and the school community, Busiada expanded its facilities and strengthened its academic programmes.</p>
+                    <h3 class="text-xl font-semibold leading-snug text-brand-900">Growth &amp; Development</h3>
+                    <p class="mt-3 text-sm leading-7 text-slate-600">Through the dedication of teachers, parents, and the school community, Busiada expanded its facilities and strengthened its academic programmes.</p>
                 </article>
             </li>
             <li class="history-timeline-item">
@@ -111,8 +111,8 @@
                     </svg>
                 </span>
                 <article class="history-timeline-card p-5 sm:p-7">
-                    <h3 class="text-xl font-semibold leading-snug text-[#1E3A5F]">Rise in Academic Performance</h3>
-                    <p class="mt-3 text-sm leading-7 text-[#475569]">The school began recording improved KCSE results and steadily earned recognition as a centre of academic excellence in Busia County.</p>
+                    <h3 class="text-xl font-semibold leading-snug text-brand-900">Rise in Academic Performance</h3>
+                    <p class="mt-3 text-sm leading-7 text-slate-600">The school began recording improved KCSE results and steadily earned recognition as a centre of academic excellence in Busia County.</p>
                 </article>
             </li>
             <li class="history-timeline-item">
@@ -125,20 +125,20 @@
                     </svg>
                 </span>
                 <article class="history-timeline-card p-5 sm:p-7">
-                    <h3 class="text-xl font-semibold leading-snug text-[#1E3A5F]">Present Day</h3>
-                    <p class="mt-3 text-sm leading-7 text-[#475569]">Today, Busiada Girls’ High School stands as a C2 Senior School offering both the 8-4-4 and Competency-Based pathways. The school continues to uphold its motto: <em>Unleash Your Potential</em>.</p>
+                    <h3 class="text-xl font-semibold leading-snug text-brand-900">Present Day</h3>
+                    <p class="mt-3 text-sm leading-7 text-slate-600">Today, Busiada Girls’ High School stands as a C2 Senior School offering both the 8-4-4 and Competency-Based pathways. The school continues to uphold its motto: <em>Unleash Your Potential</em>.</p>
                 </article>
             </li>
         {% endif %}
         </ol>
 
-        <div class="mt-14 rounded-3xl bg-[#1E3A5F] px-6 py-9 text-center text-white sm:px-10">
+        <div class="mt-14 rounded-3xl bg-brand-800 px-6 py-9 text-center text-white sm:px-10">
             <h2 class="text-2xl font-semibold">Our story continues with every learner</h2>
             <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/80">
                 From its early days to the present, the story of Busiada remains one of resilience, faith, and continuous improvement. We honour the past and look forward to an even brighter future for every girl who passes through our gates.
             </p>
             <div class="mt-6 flex flex-wrap justify-center gap-3">
-                <a href="{% url 'school_leadership' %}" class="inline-flex items-center justify-center rounded-full bg-[#2B6CB0] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#4A90C8]">Meet Our Leadership</a>
+                <a href="{% url 'school_leadership' %}" class="inline-flex items-center justify-center rounded-full bg-brand-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Meet Our Leadership</a>
                 <a href="{% url 'home' %}" class="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/20">Back to Home</a>
             </div>
         </div>
@@ -170,7 +170,7 @@
     .history-timeline-year {
         grid-column: 1;
         padding-top: 1.1rem;
-        color: #1E3A5F;
+        color: #1E5FA3;
         font-size: 0.875rem;
         font-weight: 600;
         text-align: right;
@@ -185,10 +185,10 @@
         height: 1.25rem;
         align-items: center;
         justify-content: center;
-        border: 2px solid #2B6CB0;
+        border: 2px solid #2570B8;
         border-radius: 9999px;
-        background: #F8FAFC;
-        color: #2B6CB0;
+        background: #F7FBFE;
+        color: #2570B8;
     }
     .history-timeline-card {
         grid-column: 2;

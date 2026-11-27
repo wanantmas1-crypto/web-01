@@ -7,11 +7,11 @@
 {% block content %}
 <style>
   .cbe-page {
-    --ink: #475569;
-    --soft: #F8FAFC;
+    --ink: #5F7085;
+    --soft: #F7FBFE;
     --line: rgba(30, 58, 95, .1);
-    --forest: #1E3A5F;
-    --leaf: #2B6CB0;
+    --forest: #1E5FA3;
+    --leaf: #2570B8;
     background: var(--soft);
     color: var(--ink);
     font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
@@ -37,12 +37,12 @@
 
   .cbe-section {
     padding: 4.5rem 1rem;
-    background: #F8FAFC;
+    background: #F7FBFE;
   }
 
   .cbe-page > section:nth-of-type(2) { background: #FDF8F0; }
-  .cbe-page > section:nth-of-type(3) { background: #F8FAFC; }
-  .cbe-page > section:nth-of-type(4) { background: #EBF4FF; }
+  .cbe-page > section:nth-of-type(3) { background: #F7FBFE; }
+  .cbe-page > section:nth-of-type(4) { background: #EDF6FC; }
 
   .cbe-wrap { width: min(1120px, 100%); margin: 0 auto; }
 
@@ -56,12 +56,12 @@
   .cbe-page [role="banner"] .cbe-hero-copy p { color: rgba(255, 255, 255, .88); }
   .cbe-page [role="banner"] .text-white { color: #fff; }
   .cbe-page [role="banner"] .text-white\/85 { color: rgba(255, 255, 255, .85); }
-  .cbe-page .cbe-parent-guidance { background: #1E3A5F; }
-  .cbe-page .cbe-parent-guidance > p { color: #F8F1E3; }
+  .cbe-page .cbe-parent-guidance { background: #1E5FA3; }
+  .cbe-page .cbe-parent-guidance > p { color: #EDF6FC; }
   .cbe-page .cbe-parent-guidance .cbe-parent-note {
     border: 1px solid rgba(30, 58, 95, .1);
-    background: #EBF4FF;
-    color: #334155;
+    background: #EDF6FC;
+    color: #334E68;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -140,8 +140,8 @@
     margin-top: 1rem;
     padding: .4rem .75rem;
     border-radius: 999px;
-    background: #EBF4FF;
-    color: #1E3A5F;
+    background: #EDF6FC;
+    color: #1E5FA3;
     font-size: .85rem;
     font-weight: 700;
   }
@@ -152,7 +152,7 @@
 </style>
 
 <div class="cbe-page">
-  <section role="banner" aria-label="CBE 2-6-3-3-3 overview" class="relative min-h-[620px] overflow-hidden bg-gradient-to-br from-[#1E3A5F] to-[#152A45] text-white">
+  <section role="banner" aria-label="CBE 2-6-3-3-3 overview" class="relative min-h-[620px] overflow-hidden bg-brand-800 text-white">
     <div class="absolute inset-0">
       {% if page_background_image_url %}
         <img
@@ -162,25 +162,25 @@
           aria-hidden="true"
         >
       {% else %}
-        <div class="absolute inset-0 bg-gradient-to-br from-[#1E3A5F] to-[#152A45]"></div>
+        <div class="absolute inset-0 bg-brand-800"></div>
       {% endif %}
     </div>
-    <div class="absolute inset-0 bg-[#152A45]/60" aria-hidden="true"></div>
-    <div class="absolute inset-x-0 bottom-0 h-24 bg-[#FDF8F0]" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-brand-900/60" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 h-24 bg-brand-50" aria-hidden="true"></div>
 
     <div class="cbe-wrap relative grid min-h-[620px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:items-end lg:px-8 lg:py-20">
       <div class="cbe-hero-copy pb-12 lg:pb-20">
-        <p class="text-sm font-semibold uppercase tracking-[.18em] text-[#F8F1E3]">Competency Based Education</p>
+        <p class="text-sm font-semibold uppercase tracking-[.18em] text-brand-100">Competency Based Education</p>
         <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">CBE at Busiada Girls Senior School</h1>
         <p class="mt-6 max-w-2xl text-base leading-8 text-white/88 sm:text-lg">
           The future of learning at Busiada — where every girl chooses a pathway, builds real skills, and prepares for life beyond school.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href="#pathways" class="cbe-action inline-flex items-center justify-center gap-2 bg-[#2B6CB0] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-black/20 hover:bg-[#1E3A5F] focus:outline-none focus:ring-2 focus:ring-[#F8F1E3]">
+          <a href="#pathways" class="cbe-action inline-flex items-center justify-center gap-2 bg-brand-800 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-black/20 hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-200">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V5m0 14h16M7 15l4-4 3 3 5-7"/></svg>
             Explore Pathways
           </a>
-          <a href="/page/admission-process/" class="cbe-action inline-flex items-center justify-center gap-2 border border-white/30 bg-white/12 px-6 py-3 text-sm font-semibold text-white hover:bg-white/18 focus:outline-none focus:ring-2 focus:ring-[#F8F1E3]">
+          <a href="/page/admission-process/" class="cbe-action inline-flex items-center justify-center gap-2 border border-white/30 bg-white/12 px-6 py-3 text-sm font-semibold text-white hover:bg-white/18 focus:outline-none focus:ring-2 focus:ring-brand-200">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5h6m-6 4h6m-6 4h6m-8 7h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2.2a3 3 0 0 0-5.6 0H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
             Admission Process
           </a>
@@ -188,32 +188,32 @@
       </div>
 
       <div class="relative pb-4">
-        <div class="grid gap-3 rounded-3xl border border-white/20 bg-white p-5 text-[#334155] shadow-2xl sm:p-6">
-          <div class="flex items-center justify-between border-b border-[#1E3A5F/10] pb-4">
+        <div class="grid gap-3 rounded-3xl border border-white/20 bg-white p-5 text-slate-700 shadow-2xl sm:p-6">
+          <div class="flex items-center justify-between border-b border-[#1E5FA3/10] pb-4">
             <div>
-              <p class="text-xs font-black uppercase tracking-[.16em] text-[#475569]">Senior School</p>
-              <p class="mt-1 text-2xl font-black text-[#1E3A5F]">Grade 10 to 12</p>
+              <p class="text-xs font-black uppercase tracking-[.16em] text-slate-600">Senior School</p>
+              <p class="mt-1 text-2xl font-black text-brand-900">Grade 10 to 12</p>
             </div>
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2B6CB0] text-white">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-800 text-white">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3.5 2.7 8.5 2.7 12 0v-5m4-2v6"/></svg>
             </span>
           </div>
           <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="rounded-lg bg-[#EBF4FF] p-4">
-              <p class="text-3xl font-black text-[#2B6CB0]">3</p>
-              <p class="mt-1 text-xs font-bold text-[#334155]">Pathways</p>
+            <div class="rounded-lg bg-brand-100 p-4">
+              <p class="text-3xl font-black text-brand-800">3</p>
+              <p class="mt-1 text-xs font-bold text-slate-700">Pathways</p>
             </div>
-            <div class="rounded-lg bg-[#F8F1E3] p-4">
-              <p class="text-3xl font-black text-[#2B6CB0]">6</p>
-              <p class="mt-1 text-xs font-bold text-[#334155]">Core Areas</p>
+            <div class="rounded-lg bg-brand-50 p-4">
+              <p class="text-3xl font-black text-brand-800">6</p>
+              <p class="mt-1 text-xs font-bold text-slate-700">Core Areas</p>
             </div>
-            <div class="rounded-lg bg-[#EBF4FF] p-4">
-              <p class="text-3xl font-black text-[#2B6CB0]">12</p>
-              <p class="mt-1 text-xs font-bold text-[#334155]">Final Grade</p>
+            <div class="rounded-lg bg-brand-100 p-4">
+              <p class="text-3xl font-black text-brand-800">12</p>
+              <p class="mt-1 text-xs font-bold text-slate-700">Final Grade</p>
             </div>
           </div>
-          <div class="rounded-2xl bg-[#1E3A5F] p-5 text-white">
-            <p class="text-sm font-semibold text-[#F8F1E3]">Learner profile</p>
+          <div class="rounded-2xl bg-brand-800 p-5 text-white">
+            <p class="text-sm font-semibold text-brand-100">Learner profile</p>
             <p class="mt-2 text-sm leading-6 text-white/85">Confident, skilled, ethical and ready to serve beyond school.</p>
           </div>
         </div>
@@ -226,16 +226,16 @@
       <div class="grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
         <div>
           <p class="cbe-eyebrow">Why CBE Matters</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#1E3A5F] sm:text-4xl">Learning that turns knowledge into ability.</h2>
-          <p class="mt-4 text-base leading-8 text-[#475569]">
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-900 sm:text-4xl">Learning that turns knowledge into ability.</h2>
+          <p class="mt-4 text-base leading-8 text-slate-600">
             CBE focuses on what a learner can do, not just what she can remember. It helps every girl discover her strengths, develop useful skills, and prepare for university, TVET, employment, or entrepreneurship.
           </p>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
-          <article class="cbe-card p-5"><p class="font-bold leading-6 text-[#334155]">Learners choose a pathway based on interest and ability.</p></article>
-          <article class="cbe-card p-5"><p class="font-bold leading-6 text-[#334155]">Skills, values, and character are emphasized.</p></article>
-          <article class="cbe-card p-5"><p class="font-bold leading-6 text-[#334155]">Learning prepares girls for real life and further education.</p></article>
-          <article class="cbe-card p-5"><p class="font-bold leading-6 text-[#334155]">Talent development goes hand in hand with academics.</p></article>
+          <article class="cbe-card p-5"><p class="font-bold leading-6 text-slate-700">Learners choose a pathway based on interest and ability.</p></article>
+          <article class="cbe-card p-5"><p class="font-bold leading-6 text-slate-700">Skills, values, and character are emphasized.</p></article>
+          <article class="cbe-card p-5"><p class="font-bold leading-6 text-slate-700">Learning prepares girls for real life and further education.</p></article>
+          <article class="cbe-card p-5"><p class="font-bold leading-6 text-slate-700">Talent development goes hand in hand with academics.</p></article>
         </div>
       </div>
     </div>
@@ -246,20 +246,20 @@
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div class="max-w-3xl">
           <p class="cbe-eyebrow">Our Three Career Pathways</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#1E3A5F] sm:text-4xl">Choose a pathway. Grow your potential.</h2>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-900 sm:text-4xl">Choose a pathway. Grow your potential.</h2>
         </div>
-        <p class="max-w-md text-sm leading-6 text-[#475569]">Each pathway connects learner interests and abilities with meaningful skills and future opportunities.</p>
+        <p class="max-w-md text-sm leading-6 text-slate-600">Each pathway connects learner interests and abilities with meaningful skills and future opportunities.</p>
       </div>
 
       <div class="mt-10 grid gap-5 lg:grid-cols-3">
         <article class="cbe-card bg-white p-6 shadow-md" tabindex="0">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <div class="pathway-rule bg-[#2B6CB0]"></div>
-              <h3 class="mt-5 text-2xl font-black text-[#1E3A5F]">STEM</h3>
-              <p class="mt-1 text-sm font-semibold text-[#2B6CB0]">Science, Technology, Engineering &amp; Mathematics</p>
+              <div class="pathway-rule bg-brand-800"></div>
+              <h3 class="mt-5 text-2xl font-black text-brand-900">STEM</h3>
+              <p class="mt-1 text-sm font-semibold text-brand-800">Science, Technology, Engineering &amp; Mathematics</p>
             </div>
-              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBF4FF] text-[#2B6CB0]">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 text-brand-800">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="4.5"/><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(60 12 12)"/></svg>
             </span>
           </div>
@@ -275,10 +275,10 @@
             {% endfor %}
           </div>
           {% endif %}
-          <p class="mt-4 text-sm leading-6 text-[#475569]">Problem-solving, innovation, scientific thinking, and technology.</p>
-          <div class="mt-6 border-t border-[#1E3A5F/10] pt-5">
-            <h4 class="text-xs font-black uppercase tracking-[.16em] text-[#2B6CB0]">Possible Careers</h4>
-            <ul class="mt-3 grid gap-2 text-sm font-medium leading-6 text-[#334155]">
+          <p class="mt-4 text-sm leading-6 text-slate-600">Problem-solving, innovation, scientific thinking, and technology.</p>
+          <div class="mt-6 border-t border-[#1E5FA3/10] pt-5">
+            <h4 class="text-xs font-black uppercase tracking-[.16em] text-brand-800">Possible Careers</h4>
+            <ul class="mt-3 grid gap-2 text-sm font-medium leading-6 text-slate-700">
               <li>Medicine, Nursing, Engineering, Computer Science</li>
               <li>Agriculture, Architecture, Data Science</li>
               <li>Environmental Science, Pharmacy</li>
@@ -289,11 +289,11 @@
         <article class="cbe-card bg-white p-6 shadow-md" tabindex="0">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <div class="pathway-rule bg-[#2B6CB0]"></div>
-              <h3 class="mt-5 text-2xl font-black text-[#1E3A5F]">Social Sciences</h3>
-              <p class="mt-1 text-sm font-semibold text-[#2B6CB0]">Languages, Humanities &amp; Business</p>
+              <div class="pathway-rule bg-brand-800"></div>
+              <h3 class="mt-5 text-2xl font-black text-brand-900">Social Sciences</h3>
+              <p class="mt-1 text-sm font-semibold text-brand-800">Languages, Humanities &amp; Business</p>
             </div>
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8F1E3] text-[#2B6CB0]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-800">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3 9 9-5 9 5M4 20h16M6 10v7m4-7v7m4-7v7m4-7v7"/></svg>
             </span>
           </div>
@@ -309,10 +309,10 @@
             {% endfor %}
           </div>
           {% endif %}
-          <p class="mt-4 text-sm leading-6 text-[#475569]">Communication, leadership, society, and enterprise.</p>
-          <div class="mt-6 border-t border-[#1E3A5F/10] pt-5">
-            <h4 class="text-xs font-black uppercase tracking-[.16em] text-[#2B6CB0]">Possible Careers</h4>
-            <ul class="mt-3 grid gap-2 text-sm font-medium leading-6 text-[#334155]">
+          <p class="mt-4 text-sm leading-6 text-slate-600">Communication, leadership, society, and enterprise.</p>
+          <div class="mt-6 border-t border-[#1E5FA3/10] pt-5">
+            <h4 class="text-xs font-black uppercase tracking-[.16em] text-brand-800">Possible Careers</h4>
+            <ul class="mt-3 grid gap-2 text-sm font-medium leading-6 text-slate-700">
               <li>Law, Journalism, Teaching, Business, Banking</li>
               <li>Diplomacy, Public Administration, Social Work</li>
               <li>Entrepreneurship</li>
@@ -323,11 +323,11 @@
         <article class="cbe-card bg-white p-6 shadow-md" tabindex="0">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <div class="pathway-rule bg-[#2B6CB0]"></div>
-              <h3 class="mt-5 text-2xl font-black text-[#1E3A5F]">Arts &amp; Sports Science</h3>
-              <p class="mt-1 text-sm font-semibold text-[#2B6CB0]">Creative Arts &amp; Sports</p>
+              <div class="pathway-rule bg-brand-800"></div>
+              <h3 class="mt-5 text-2xl font-black text-brand-900">Arts &amp; Sports Science</h3>
+              <p class="mt-1 text-sm font-semibold text-brand-800">Creative Arts &amp; Sports</p>
             </div>
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBF4FF] text-[#2B6CB0]">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 text-brand-800">
               <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.9 1.9 0 0 1 1.4-3.2H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/></svg>
             </span>
           </div>
@@ -340,10 +340,10 @@
             {% endfor %}
           </div>
           {% endif %}
-          <p class="mt-4 text-sm leading-6 text-[#475569]">Creativity, talent development, performance, and physical excellence.</p>
-          <div class="mt-6 border-t border-[#1E3A5F/10] pt-5">
-            <h4 class="text-xs font-black uppercase tracking-[.16em] text-[#2B6CB0]">Possible Careers</h4>
-            <ul class="mt-3 grid gap-2 text-sm font-medium leading-6 text-[#334155]">
+          <p class="mt-4 text-sm leading-6 text-slate-600">Creativity, talent development, performance, and physical excellence.</p>
+          <div class="mt-6 border-t border-[#1E5FA3/10] pt-5">
+            <h4 class="text-xs font-black uppercase tracking-[.16em] text-brand-800">Possible Careers</h4>
+            <ul class="mt-3 grid gap-2 text-sm font-medium leading-6 text-slate-700">
               <li>Music, Theatre, Film, Fine Arts</li>
               <li>Sports Coaching, Sports Management</li>
               <li>Media Production, Event Management, Creative Design</li>
@@ -354,38 +354,38 @@
     </div>
   </section>
 
-  <section class="cbe-section cbe-reveal bg-[#F8FAFC]" data-cbe-reveal>
+  <section class="cbe-section cbe-reveal bg-brand-50" data-cbe-reveal>
     <div class="cbe-wrap">
       <div class="grid gap-8 lg:grid-cols-2">
-        <article class="rounded-3xl border border-[#1E3A5F/10] bg-white p-6 shadow-sm sm:p-8">
+        <article class="rounded-3xl border border-[#1E5FA3/10] bg-white p-6 shadow-sm sm:p-8">
           <p class="cbe-eyebrow">Core Values</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#1E3A5F]">Guiding learning and life.</h2>
-          <p class="mt-4 text-sm leading-7 text-[#475569]">These values guide learning and life at Busiada under CBE.</p>
-          <ul class="mt-6 grid grid-cols-2 gap-3 text-sm font-bold text-[#334155] sm:grid-cols-3">
-            <li class="rounded-lg bg-[#F8FAFC] p-4">Integrity</li>
-            <li class="rounded-lg bg-[#EBF4FF] p-4">Responsibility</li>
-            <li class="rounded-lg bg-[#F8FAFC] p-4">Respect</li>
-            <li class="rounded-lg bg-[#EBF4FF] p-4">Excellence</li>
-            <li class="rounded-lg bg-[#F8FAFC] p-4">Service</li>
-            <li class="rounded-lg bg-[#EBF4FF] p-4">Discipline</li>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-900">Guiding learning and life.</h2>
+          <p class="mt-4 text-sm leading-7 text-slate-600">These values guide learning and life at Busiada under CBE.</p>
+          <ul class="mt-6 grid grid-cols-2 gap-3 text-sm font-bold text-slate-700 sm:grid-cols-3">
+            <li class="rounded-lg bg-brand-50 p-4">Integrity</li>
+            <li class="rounded-lg bg-brand-100 p-4">Responsibility</li>
+            <li class="rounded-lg bg-brand-50 p-4">Respect</li>
+            <li class="rounded-lg bg-brand-100 p-4">Excellence</li>
+            <li class="rounded-lg bg-brand-50 p-4">Service</li>
+            <li class="rounded-lg bg-brand-100 p-4">Discipline</li>
           </ul>
         </article>
 
-        <article class="rounded-3xl border border-[#1E3A5F/10] bg-white p-6 shadow-sm sm:p-8">
+        <article class="rounded-3xl border border-[#1E5FA3/10] bg-white p-6 shadow-sm sm:p-8">
           <p class="cbe-eyebrow">Pillars of CBE at Busiada</p>
-          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#1E3A5F]">What we stand on.</h2>
-          <ul class="mt-6 space-y-4 text-sm leading-6 text-[#475569]">
-            <li><strong class="text-[#1E3A5F]">Pathway Choice</strong> — Every girl selects a path that matches her strengths.</li>
-            <li><strong class="text-[#1E3A5F]">Skill Development</strong> — Focus on practical and useful competencies.</li>
-            <li><strong class="text-[#1E3A5F]">Character Formation</strong> — Values and discipline are part of daily learning.</li>
-            <li><strong class="text-[#1E3A5F]">Talent Nurturing</strong> — Arts, sports, and leadership are fully supported.</li>
-            <li><strong class="text-[#1E3A5F]">Future Readiness</strong> — Preparation for university, TVET, work, and life.</li>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-900">What we stand on.</h2>
+          <ul class="mt-6 space-y-4 text-sm leading-6 text-slate-600">
+            <li><strong class="text-brand-900">Pathway Choice</strong> — Every girl selects a path that matches her strengths.</li>
+            <li><strong class="text-brand-900">Skill Development</strong> — Focus on practical and useful competencies.</li>
+            <li><strong class="text-brand-900">Character Formation</strong> — Values and discipline are part of daily learning.</li>
+            <li><strong class="text-brand-900">Talent Nurturing</strong> — Arts, sports, and leadership are fully supported.</li>
+            <li><strong class="text-brand-900">Future Readiness</strong> — Preparation for university, TVET, work, and life.</li>
           </ul>
         </article>
       </div>
 
       <div class="cbe-parent-guidance mt-8 rounded-3xl border border-white/15 p-6 text-white shadow-sm sm:p-8">
-        <p class="text-xs font-black uppercase tracking-[.16em] text-[#F8F1E3]">What Parents Should Know</p>
+        <p class="text-xs font-black uppercase tracking-[.16em] text-brand-100">What Parents Should Know</p>
         <div class="mt-5 grid gap-4 sm:grid-cols-2">
           <p class="cbe-parent-note rounded-xl p-4 text-sm leading-6">CBE allows early specialisation through pathways.</p>
           <p class="cbe-parent-note rounded-xl p-4 text-sm leading-6">Learners still take core subjects: English, Kiswahili, PE, and Community Service Learning.</p>

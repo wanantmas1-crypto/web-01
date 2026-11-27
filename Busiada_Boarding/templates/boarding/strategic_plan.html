@@ -63,9 +63,9 @@
 </main>
 
 <style>
-  .strategic-plan-page { background: #fff; color: #475569; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+  .strategic-plan-page { background: #fff; color: #5F7085; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
   .strategic-plan-container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
-  .strategic-plan-hero { padding: clamp(2rem, 5vw, 3.5rem) 0; background: linear-gradient(115deg, #1E3A5F, #152A45); color: #fff; }
+  .strategic-plan-hero { padding: clamp(2rem, 5vw, 3.5rem) 0; background: #1E5FA3; color: #fff; }
   .strategic-plan-breadcrumb { display: flex; align-items: center; gap: .6rem; color: #E2E8F0; font-size: .9rem; }
   .strategic-plan-breadcrumb a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: underline; text-underline-offset: .18em; }
   .strategic-plan-breadcrumb a:focus-visible, .strategic-plan-action:focus-visible, .strategic-plan-content a:focus-visible, .strategic-plan-unavailable a:focus-visible, .strategic-plan-documents a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 3px; border-radius: .35rem; }
@@ -75,39 +75,39 @@
   .strategic-plan-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
   .strategic-plan-action { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem 1rem; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
   .strategic-plan-action:hover { background: rgba(255,255,255,.12); }
-  .strategic-plan-action-primary { border-color: #2B6CB0; background: #2B6CB0; }
-  .strategic-plan-action-primary:hover { background: #1E3A5F; }
+  .strategic-plan-action-primary { border-color: #2570B8; background: #2570B8; }
+  .strategic-plan-action-primary:hover { background: #1E5FA3; }
   .strategic-plan-body { padding-block: clamp(2rem, 5vw, 4rem); }
-  .strategic-plan-content { max-width: 68rem; margin-inline: auto; color: #475569; font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .strategic-plan-content { max-width: 68rem; margin-inline: auto; color: #5F7085; font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
   .strategic-plan-content > * + * { margin-top: 1.25rem; }
-  .strategic-plan-content h2, .strategic-plan-content h3, .strategic-plan-content h4 { color: #1E3A5F; font-weight: 600; line-height: 1.35; scroll-margin-top: 7rem; }
+  .strategic-plan-content h2, .strategic-plan-content h3, .strategic-plan-content h4 { color: #1E5FA3; font-weight: 600; line-height: 1.35; scroll-margin-top: 7rem; }
   .strategic-plan-content h2 { margin-top: 2rem; font-size: clamp(1.45rem, 3vw, 1.9rem); }
   .strategic-plan-content h3 { margin-top: 1.5rem; font-size: clamp(1.2rem, 2.5vw, 1.45rem); }
   .strategic-plan-content h4 { margin-top: 1.25rem; font-size: 1.1rem; }
   .strategic-plan-content p { margin: .8rem 0; }
   .strategic-plan-content ul, .strategic-plan-content ol { margin: .8rem 0; padding-left: 1.5rem; }
   .strategic-plan-content li + li { margin-top: .4rem; }
-  .strategic-plan-content a, .strategic-plan-unavailable a { color: #2B6CB0; text-decoration: underline; text-underline-offset: .18em; }
-  .strategic-plan-content blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid #2B6CB0; border-radius: 0 .75rem .75rem 0; background: #EBF4FF; }
+  .strategic-plan-content a, .strategic-plan-unavailable a { color: #2570B8; text-decoration: underline; text-underline-offset: .18em; }
+  .strategic-plan-content blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid #2570B8; border-radius: 0 .75rem .75rem 0; background: #EDF6FC; }
   .strategic-plan-content table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; border-spacing: 0; }
   .strategic-plan-content th, .strategic-plan-content td { min-width: 8rem; padding: .75rem 1rem; border: 1px solid #CBD5E1; text-align: left; vertical-align: top; }
-  .strategic-plan-content th { background: #EBF4FF; color: #1E3A5F; font-weight: 600; }
-  .strategic-plan-toc { margin: 0 0 2rem; padding: 1.25rem 1.5rem; border: 1px solid rgba(30,58,95,.1); border-radius: 1rem; background: #F8FAFC; }
-  .strategic-plan-toc h2 { margin: 0; color: #1E3A5F; font-size: 1.15rem; font-weight: 600; }
+  .strategic-plan-content th { background: #EDF6FC; color: #1E5FA3; font-weight: 600; }
+  .strategic-plan-toc { margin: 0 0 2rem; padding: 1.25rem 1.5rem; border: 1px solid rgba(30,95,163,.12); border-radius: 1rem; background: #F7FBFE; }
+  .strategic-plan-toc h2 { margin: 0; color: #1E5FA3; font-size: 1.15rem; font-weight: 600; }
   .strategic-plan-toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .35rem 1.5rem; margin: .7rem 0 0; padding-left: 1.25rem; }
-  .strategic-plan-toc a { color: #2B6CB0; text-decoration: underline; text-underline-offset: .15em; }
-  .strategic-plan-toc a:focus-visible { outline: 3px solid #2B6CB0; outline-offset: 3px; border-radius: .2rem; }
-  .strategic-plan-unavailable { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(30,58,95,.1); border-radius: 1rem; background: #F8FAFC; line-height: 1.75; }
-  .strategic-plan-unavailable h2, .strategic-plan-documents h2 { margin: 0; color: #1E3A5F; font-size: clamp(1.35rem, 2.8vw, 1.8rem); font-weight: 600; }
+  .strategic-plan-toc a { color: #2570B8; text-decoration: underline; text-underline-offset: .15em; }
+  .strategic-plan-toc a:focus-visible { outline: 3px solid #2570B8; outline-offset: 3px; border-radius: .2rem; }
+  .strategic-plan-unavailable { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(30,95,163,.12); border-radius: 1rem; background: #F7FBFE; line-height: 1.75; }
+  .strategic-plan-unavailable h2, .strategic-plan-documents h2 { margin: 0; color: #1E5FA3; font-size: clamp(1.35rem, 2.8vw, 1.8rem); font-weight: 600; }
   .strategic-plan-unavailable p { margin: .6rem 0 0; }
   .strategic-plan-documents { max-width: 68rem; margin: 2.5rem auto 0; padding-top: 1.75rem; border-top: 1px solid #E2E8F0; }
   .strategic-plan-documents ul { display: grid; gap: .85rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-  .strategic-plan-documents li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border: 1px solid rgba(30,58,95,.1); border-radius: 1rem; background: #F8FAFC; }
-  .strategic-plan-documents h3 { margin: 0; color: #1E3A5F; font-size: 1rem; font-weight: 600; }
+  .strategic-plan-documents li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border: 1px solid rgba(30,95,163,.12); border-radius: 1rem; background: #F7FBFE; }
+  .strategic-plan-documents h3 { margin: 0; color: #1E5FA3; font-size: 1rem; font-weight: 600; }
   .strategic-plan-documents p { margin: .3rem 0; line-height: 1.6; }
   .strategic-plan-documents time { color: #64748B; font-size: .85rem; }
-  .strategic-plan-documents a { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem .9rem; border-radius: 999px; background: #2B6CB0; color: #fff; font-size: .9rem; font-weight: 600; text-align: center; text-decoration: none; }
-  .strategic-plan-documents a:hover { background: #1E3A5F; }
+  .strategic-plan-documents a { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem .9rem; border-radius: 999px; background: #2570B8; color: #fff; font-size: .9rem; font-weight: 600; text-align: center; text-decoration: none; }
+  .strategic-plan-documents a:hover { background: #1E5FA3; }
   @media (max-width: 640px) {
     .strategic-plan-container { width: min(100% - 1.25rem, 72rem); }
     .strategic-plan-documents li { align-items: flex-start; }

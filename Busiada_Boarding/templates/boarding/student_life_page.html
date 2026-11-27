@@ -137,9 +137,9 @@
 </main>
 
 <style>
-  .student-life-page { background: #F8FAFC; color: #334155; }
+  .student-life-page { background: #F7FBFE; color: #334E68; }
   .student-life-container { width: min(100% - 2rem, 74rem); margin-inline: auto; }
-  .student-life-hero { padding: clamp(3rem, 8vw, 6.5rem) 0; color: #fff; background: linear-gradient(120deg, #1E3A5F, #152A45); }
+  .student-life-hero { padding: clamp(3rem, 8vw, 6.5rem) 0; color: #fff; background: #1E5FA3; }
   .student-life-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(16rem, .8fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
   .student-life-eyebrow { margin: 0 0 .75rem; color: #BFDBFE; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
   .student-life-hero h1 { max-width: 52rem; margin: 0; color: #fff !important; font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
@@ -148,43 +148,43 @@
   .student-life-hero-image img { display: block; width: 100%; max-height: 26rem; aspect-ratio: 4 / 3; object-fit: cover; }
   .student-life-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
   .student-life-section-cream { background: #FDF8F0; }
-  .student-life-section-blue { background: #EBF4FF; }
+  .student-life-section-blue { background: #EDF6FC; }
   .student-life-section-neutral { background: #F1F5F9; }
   .student-life-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem; }
-  .student-life-card, .student-life-detail-card { padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; box-shadow: 0 16px 45px -35px rgba(21,42,69,.38); }
-  .student-life-card-mark { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: 50%; background: #EBF4FF; color: #2B6CB0; font-size: .78rem; font-weight: 700; }
-  .student-life-card h2, .student-life-detail-card h2, .student-life-callout h2 { margin: 1rem 0 .55rem; color: #1E3A5F; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
-  .student-life-card p, .student-life-detail-card p, .student-life-callout p { margin: 0; color: #475569; line-height: 1.75; }
+  .student-life-card, .student-life-detail-card { padding: clamp(1.35rem, 3vw, 2rem); border: 1px solid rgba(30,95,163,.12); border-radius: 1.25rem; background: #fff; box-shadow: 0 16px 45px -35px rgba(21,42,69,.38); }
+  .student-life-card-mark { display: inline-flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: 50%; background: #EDF6FC; color: #2570B8; font-size: .78rem; font-weight: 700; }
+  .student-life-card h2, .student-life-detail-card h2, .student-life-callout h2 { margin: 1rem 0 .55rem; color: #1E5FA3; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+  .student-life-card p, .student-life-detail-card p, .student-life-callout p { margin: 0; color: #5F7085; line-height: 1.75; }
   .student-life-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
   .student-life-detail-card h2 { margin-top: 0; font-size: 1.35rem; }
-  .student-life-detail-card ul { display: grid; gap: .7rem; margin: 1rem 0 0; padding-left: 1.25rem; color: #475569; line-height: 1.7; }
-  .student-life-callout { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid rgba(43,108,176,.2); border-left: 5px solid #2B6CB0; border-radius: 1.25rem; background: #EBF4FF; }
+  .student-life-detail-card ul { display: grid; gap: .7rem; margin: 1rem 0 0; padding-left: 1.25rem; color: #5F7085; line-height: 1.7; }
+  .student-life-callout { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid rgba(37,112,184,.2); border-left: 5px solid #2570B8; border-radius: 1.25rem; background: #EDF6FC; }
   .student-life-callout h2 { margin-top: 0; font-size: 1.5rem; }
-  .student-life-admin-content { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; color: #475569; line-height: 1.8; }
-  .student-life-admin-content h2, .student-life-admin-content h3 { color: #1E3A5F; }
+  .student-life-admin-content { padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid rgba(30,95,163,.12); border-radius: 1.25rem; background: #fff; color: #5F7085; line-height: 1.8; }
+  .student-life-admin-content h2, .student-life-admin-content h3 { color: #1E5FA3; }
   .student-life-section-heading { margin-bottom: 1.5rem; }
-  .student-life-section-heading .student-life-eyebrow { color: #2B6CB0; }
-  .student-life-section-heading h2 { margin: 0; color: #1E3A5F; font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 600; }
+  .student-life-section-heading .student-life-eyebrow { color: #2570B8; }
+  .student-life-section-heading h2 { margin: 0; color: #1E5FA3; font-size: clamp(1.65rem, 4vw, 2.25rem); font-weight: 600; }
   .student-life-media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; }
-  .student-life-media-card { overflow: hidden; border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; box-shadow: 0 16px 45px -35px rgba(21,42,69,.38); }
-  .student-life-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #152A45; object-fit: contain; }
-  .student-life-external-video { position: relative; display: flex; min-height: 12rem; aspect-ratio: 16 / 9; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(120deg, #1E3A5F, #152A45); color: #fff; font-weight: 600; text-decoration: none; }
-  .student-life-external-video:hover { background: #152A45; color: #fff; }
+  .student-life-media-card { overflow: hidden; border: 1px solid rgba(30,95,163,.12); border-radius: 1.25rem; background: #fff; box-shadow: 0 16px 45px -35px rgba(21,42,69,.38); }
+  .student-life-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #1A4F8A; object-fit: contain; }
+  .student-life-external-video { position: relative; display: flex; min-height: 12rem; aspect-ratio: 16 / 9; align-items: center; justify-content: center; overflow: hidden; background: #1E5FA3; color: #fff; font-weight: 600; text-decoration: none; }
+  .student-life-external-video:hover { background: #1A4F8A; color: #fff; }
   .student-life-external-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .student-life-external-video > svg { width: 1.5rem; fill: currentColor; }
   .student-life-external-video-play { position: absolute; display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border-radius: 50%; background: rgba(15, 42, 69, .78); }
   .student-life-external-video-play svg { width: 1.6rem; fill: currentColor; }
   .student-life-media-copy { padding: 1.2rem 1.35rem 1.4rem; }
-  .student-life-media-copy h3, .student-life-document-copy h3 { margin: 0; color: #1E3A5F; font-size: 1.1rem; font-weight: 600; }
-  .student-life-media-copy p, .student-life-document-copy p { margin: .4rem 0 0; color: #475569; line-height: 1.65; }
+  .student-life-media-copy h3, .student-life-document-copy h3 { margin: 0; color: #1E5FA3; font-size: 1.1rem; font-weight: 600; }
+  .student-life-media-copy p, .student-life-document-copy p { margin: .4rem 0 0; color: #5F7085; line-height: 1.65; }
   .student-life-document-list { display: grid; gap: .85rem; }
-  .student-life-document-card { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; box-shadow: 0 12px 32px -28px rgba(21,42,69,.38); }
-  .student-life-document-icon { display: grid; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; place-items: center; border-radius: .9rem; background: #EBF4FF; color: #2B6CB0; }
+  .student-life-document-card { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; border: 1px solid rgba(30,95,163,.12); border-radius: 1.25rem; background: #fff; box-shadow: 0 12px 32px -28px rgba(21,42,69,.38); }
+  .student-life-document-icon { display: grid; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; place-items: center; border-radius: .9rem; background: #EDF6FC; color: #2570B8; }
   .student-life-document-icon svg { width: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .student-life-document-copy { flex: 1; min-width: 0; }
   .student-life-document-copy time { display: block; margin-top: .45rem; color: #64748B; font-size: .8rem; }
-  .student-life-download-button { flex: 0 0 auto; padding: .65rem 1rem; border-radius: 999px; background: #2B6CB0; color: #fff; font-size: .9rem; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
-  .student-life-download-button:hover { background: #152A45; color: #fff; }
+  .student-life-download-button { flex: 0 0 auto; padding: .65rem 1rem; border-radius: 999px; background: #2570B8; color: #fff; font-size: .9rem; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
+  .student-life-download-button:hover { background: #1A4F8A; color: #fff; }
   .student-life-download-button:focus-visible, .student-life-external-video:focus-visible { outline: 3px solid rgba(43,108,176,.4); outline-offset: 3px; }
   @media (max-width: 700px) { .student-life-hero-grid { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .student-life-document-card { align-items: flex-start; flex-wrap: wrap; } .student-life-download-button { margin-left: 3.75rem; } }

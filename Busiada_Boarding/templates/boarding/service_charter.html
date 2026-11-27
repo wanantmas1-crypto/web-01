@@ -54,9 +54,9 @@
 </main>
 
 <style>
-  .service-charter-page { background: #fff; color: #475569; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
+  .service-charter-page { background: #fff; color: #5F7085; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
   .service-charter-container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
-  .service-charter-hero { padding: clamp(2rem, 5vw, 3.5rem) 0; background: linear-gradient(115deg, #29496B, #1E3A5F); color: #fff; }
+  .service-charter-hero { padding: clamp(2rem, 5vw, 3.5rem) 0; background: #1E5FA3; color: #fff; }
   .service-charter-breadcrumb { display: flex; align-items: center; gap: .6rem; color: #E2E8F0; font-size: .9rem; }
   .service-charter-breadcrumb a { min-height: 44px; display: inline-flex; align-items: center; color: inherit; text-decoration: underline; text-underline-offset: .18em; }
   .service-charter-breadcrumb a:focus-visible, .service-charter-hero-action:focus-visible, .service-charter-documents a:focus-visible, .service-charter-unavailable a:focus-visible { outline: 3px solid #93C5FD; outline-offset: 3px; border-radius: .35rem; }
@@ -66,32 +66,32 @@
   .service-charter-hero-action { display: inline-flex; min-height: 44px; align-items: center; margin-top: 1.25rem; padding: .55rem 1rem; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; color: #fff; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
   .service-charter-hero-action:hover { background: rgba(255,255,255,.12); }
   .service-charter-body { padding-block: clamp(2rem, 5vw, 4rem); }
-  .service-charter-content { max-width: 68rem; margin-inline: auto; color: #475569; font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .service-charter-content { max-width: 68rem; margin-inline: auto; color: #5F7085; font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
   .service-charter-content > * + * { margin-top: 1.25rem; }
-  .service-charter-content h2, .service-charter-content h3, .service-charter-content h4 { color: #1E3A5F; font-weight: 600; line-height: 1.35; scroll-margin-top: 7rem; }
+  .service-charter-content h2, .service-charter-content h3, .service-charter-content h4 { color: #1E5FA3; font-weight: 600; line-height: 1.35; scroll-margin-top: 7rem; }
   .service-charter-content h2 { margin-top: 2rem; font-size: clamp(1.45rem, 3vw, 1.9rem); }
   .service-charter-content h3 { margin-top: 1.5rem; font-size: clamp(1.2rem, 2.5vw, 1.45rem); }
   .service-charter-content h4 { margin-top: 1.25rem; font-size: 1.1rem; }
   .service-charter-content p { margin: .8rem 0; }
   .service-charter-content ul, .service-charter-content ol { margin: .8rem 0; padding-left: 1.5rem; }
   .service-charter-content li + li { margin-top: .4rem; }
-  .service-charter-content a, .service-charter-unavailable a { color: #2B6CB0; text-decoration: underline; text-underline-offset: .18em; }
-  .service-charter-content a:focus-visible { outline: 3px solid #2B6CB0; outline-offset: 3px; border-radius: .2rem; }
-  .service-charter-content blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid #2B6CB0; border-radius: 0 .75rem .75rem 0; background: #EBF4FF; }
+  .service-charter-content a, .service-charter-unavailable a { color: #2570B8; text-decoration: underline; text-underline-offset: .18em; }
+  .service-charter-content a:focus-visible { outline: 3px solid #2570B8; outline-offset: 3px; border-radius: .2rem; }
+  .service-charter-content blockquote { margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 4px solid #2570B8; border-radius: 0 .75rem .75rem 0; background: #EDF6FC; }
   .service-charter-content table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; border-spacing: 0; }
   .service-charter-content th, .service-charter-content td { min-width: 8rem; padding: .75rem 1rem; border: 1px solid #CBD5E1; text-align: left; vertical-align: top; }
-  .service-charter-content th { background: #EBF4FF; color: #1E3A5F; font-weight: 600; }
-  .service-charter-unavailable { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(30,58,95,.1); border-radius: 1rem; background: #F8FAFC; line-height: 1.75; }
-  .service-charter-unavailable h2, .service-charter-documents h2 { margin: 0; color: #1E3A5F; font-size: clamp(1.35rem, 2.8vw, 1.8rem); font-weight: 600; }
+  .service-charter-content th { background: #EDF6FC; color: #1E5FA3; font-weight: 600; }
+  .service-charter-unavailable { max-width: 68rem; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid rgba(30,95,163,.12); border-radius: 1rem; background: #F7FBFE; line-height: 1.75; }
+  .service-charter-unavailable h2, .service-charter-documents h2 { margin: 0; color: #1E5FA3; font-size: clamp(1.35rem, 2.8vw, 1.8rem); font-weight: 600; }
   .service-charter-unavailable p { margin: .6rem 0 0; }
   .service-charter-documents { max-width: 68rem; margin: 2.5rem auto 0; padding-top: 1.75rem; border-top: 1px solid #E2E8F0; }
   .service-charter-documents ul { display: grid; gap: .85rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-  .service-charter-documents li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border: 1px solid rgba(30,58,95,.1); border-radius: 1rem; background: #F8FAFC; }
-  .service-charter-documents h3 { margin: 0; color: #1E3A5F; font-size: 1rem; font-weight: 600; }
+  .service-charter-documents li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem; border: 1px solid rgba(30,95,163,.12); border-radius: 1rem; background: #F7FBFE; }
+  .service-charter-documents h3 { margin: 0; color: #1E5FA3; font-size: 1rem; font-weight: 600; }
   .service-charter-documents p { margin: .3rem 0; line-height: 1.6; }
   .service-charter-documents time { color: #64748B; font-size: .85rem; }
-  .service-charter-documents a { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem .9rem; border-radius: 999px; background: #2B6CB0; color: #fff; font-size: .9rem; font-weight: 600; text-align: center; text-decoration: none; }
-  .service-charter-documents a:hover { background: #1E3A5F; }
+  .service-charter-documents a { display: inline-flex; min-height: 44px; align-items: center; padding: .55rem .9rem; border-radius: 999px; background: #2570B8; color: #fff; font-size: .9rem; font-weight: 600; text-align: center; text-decoration: none; }
+  .service-charter-documents a:hover { background: #1E5FA3; }
   @media (max-width: 640px) {
     .service-charter-container { width: min(100% - 1.25rem, 72rem); }
     .service-charter-documents li { align-items: flex-start; }

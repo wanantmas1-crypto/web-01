@@ -54,28 +54,28 @@
 </main>
 
 <style>
-  .school-gallery-page { min-height: 60vh; padding-bottom: 4rem; background: #F8FAFC; color: #334155; }
+  .school-gallery-page { min-height: 60vh; padding-bottom: 4rem; background: #F7FBFE; color: #334E68; }
   .school-gallery-container { width: min(100% - 2rem, 76rem); margin-inline: auto; }
-  .school-gallery-hero { padding: clamp(3.25rem, 8vw, 6rem) 0; color: #fff; background: linear-gradient(120deg, #1E3A5F, #152A45); }
+  .school-gallery-hero { padding: clamp(3.25rem, 8vw, 6rem) 0; color: #fff; background: #1E5FA3; }
   .school-gallery-eyebrow { margin: 0 0 .75rem; color: #BFDBFE; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
   .school-gallery-hero h1 { margin: 0; color: #fff !important; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.1; }
   .school-gallery-hero p:last-child { max-width: 48rem; margin: 1.1rem 0 0; color: #E2E8F0; font-size: 1.1rem; line-height: 1.8; }
-  .school-gallery-intro { margin-top: 2rem; padding: 1.5rem; border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; color: #475569; line-height: 1.8; }
+  .school-gallery-intro { margin-top: 2rem; padding: 1.5rem; border: 1px solid rgba(30,95,163,.12); border-radius: 1.25rem; background: #fff; color: #5F7085; line-height: 1.8; }
   .school-gallery-content { padding-top: clamp(2rem, 5vw, 3.5rem); }
-  .school-gallery-photo-notice { margin: 0 0 1.25rem; padding: .9rem 1rem; border-left: 4px solid #2B6CB0; border-radius: .5rem; background: #EFF6FF; color: #1E3A5F; font-size: .9rem; line-height: 1.6; }
+  .school-gallery-photo-notice { margin: 0 0 1.25rem; padding: .9rem 1rem; border-left: 4px solid #2570B8; border-radius: .5rem; background: #EFF6FF; color: #1E5FA3; font-size: .9rem; line-height: 1.6; }
   .school-gallery-filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1.5rem; }
-  .school-gallery-filter { min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid rgba(30,58,95,.14); border-radius: 999px; background: #fff; color: #1E3A5F; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
-  .school-gallery-filter:hover, .school-gallery-filter:focus-visible { border-color: #2B6CB0; outline: 3px solid rgba(43,108,176,.2); outline-offset: 2px; }
-  .school-gallery-filter.is-active { border-color: #2B6CB0; background: #2B6CB0; color: #fff; }
+  .school-gallery-filter { min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid rgba(30,95,163,.16); border-radius: 999px; background: #fff; color: #1E5FA3; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+  .school-gallery-filter:hover, .school-gallery-filter:focus-visible { border-color: #2570B8; outline: 3px solid rgba(37,112,184,.2); outline-offset: 2px; }
+  .school-gallery-filter.is-active { border-color: #2570B8; background: #2570B8; color: #fff; }
   .school-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1.15rem; }
   .school-gallery-item[hidden], .school-gallery-empty[hidden] { display: none; }
-  .school-gallery-photo { position: relative; display: block; width: 100%; overflow: hidden; padding: 0; border: 1px solid rgba(30,58,95,.1); border-radius: 1.25rem; background: #fff; text-align: left; cursor: zoom-in; box-shadow: 0 10px 28px -22px rgba(21,42,69,.4); }
+  .school-gallery-photo { position: relative; display: block; width: 100%; overflow: hidden; padding: 0; border: 1px solid rgba(30,95,163,.12); border-radius: 1.25rem; background: #fff; text-align: left; cursor: zoom-in; box-shadow: 0 10px 28px -22px rgba(21,42,69,.4); }
   .school-gallery-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .35s ease; }
   .school-gallery-photo:hover img, .school-gallery-photo:focus-visible img { transform: scale(1.035); }
-  .school-gallery-photo:focus-visible { outline: 3px solid #2B6CB0; outline-offset: 3px; }
-  .school-gallery-photo-caption { display: grid; gap: .2rem; padding: .9rem 1rem 1rem; color: #1E3A5F; }
-  .school-gallery-photo-caption span { color: #475569; font-size: .9rem; line-height: 1.5; }
-  .school-gallery-empty { margin: 2rem 0; padding: 2rem; border: 1px dashed rgba(30,58,95,.2); border-radius: 1rem; background: #fff; color: #475569; text-align: center; }
+  .school-gallery-photo:focus-visible { outline: 3px solid #2570B8; outline-offset: 3px; }
+  .school-gallery-photo-caption { display: grid; gap: .2rem; padding: .9rem 1rem 1rem; color: #1E5FA3; }
+  .school-gallery-photo-caption span { color: #5F7085; font-size: .9rem; line-height: 1.5; }
+  .school-gallery-empty { margin: 2rem 0; padding: 2rem; border: 1px dashed rgba(30,95,163,.2); border-radius: 1rem; background: #fff; color: #5F7085; text-align: center; }
   .school-gallery-lightbox[hidden] { display: none; }
   .school-gallery-lightbox { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: clamp(1rem, 4vw, 2.5rem); background: rgba(9,22,38,.94); }
   .school-gallery-lightbox figure { display: grid; justify-items: center; gap: .8rem; width: min(100%, 90rem); max-height: 100%; margin: 0; }
