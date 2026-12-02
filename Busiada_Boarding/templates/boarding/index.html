@@ -22,7 +22,7 @@
 
     <div class="relative page-shell py-16 lg:py-24">
         <div class="max-w-2xl">
-            <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/90 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-brand-900">
+            <p class="inline-flex items-center gap-2 rounded-md border border-brand-200 bg-white/95 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[0.08em] uppercase text-brand-900">
                 Busiada Girls Senior School
             </p>
             <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-slate-900">
@@ -52,17 +52,17 @@
             <h2 class="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">A foundation built on care and excellence</h2>
         </div>
         <div class="grid gap-5 md:grid-cols-3">
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1 border-t-4 !border-t-brand-700">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1">
                 <div class="icon-badge mb-4 !bg-brand-100 !text-brand-800 !border-brand-200"><i data-lucide="shield-check"></i></div>
                 <h3 class="font-display text-xl font-bold text-brand-900">Safe &amp; Caring Home</h3>
                 <p class="mt-2 text-slate-600 leading-7">A secure boarding environment where every learner feels supported, known, and at home.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2 border-t-4 !border-t-maroon-800">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2">
                 <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
                 <h3 class="font-display text-xl font-bold text-brand-900">Academic Excellence</h3>
                 <p class="mt-2 text-slate-600 leading-7">Strong teaching, structured pathways, and a culture that encourages curiosity and achievement.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3 border-t-4 !border-t-tie-700">
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3">
                 <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="sparkles"></i></div>
                 <h3 class="font-display text-xl font-bold text-brand-900">Character &amp; Confidence</h3>
                 <p class="mt-2 text-slate-600 leading-7">We nurture well-rounded young women ready to lead with compassion, purpose, and resilience.</p>
@@ -77,7 +77,7 @@
     <div class="page-shell">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] items-center">
             <div class="surface-card p-5 sm:p-6" data-reveal="left">
-                <div class="overflow-hidden rounded-[1.25rem] bg-brand-100 aspect-[4/5]">
+                <div class="overflow-hidden rounded-lg bg-brand-100 aspect-[4/5]">
                     {% if site_settings.principal_image %}
                         <img src="{{ site_settings.principal_image.url }}" alt="Portrait of {{ site_settings.principal_name|default:'the Principal' }}" class="w-full h-full object-cover" loading="lazy">
                     {% else %}
@@ -130,10 +130,10 @@
         </div>
 
         <div class="mt-12 grid gap-6 lg:grid-cols-2">
-            <article class="surface-card surface-card-hover p-7 reveal-on-scroll stagger-1 border-l-4 !border-l-brand-700">
+            <article class="surface-card surface-card-hover p-7 reveal-on-scroll stagger-1">
                 <div class="flex items-center justify-between gap-4 mb-6">
                     <div class="icon-badge"><i data-lucide="library-big"></i></div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-full">Established pathway</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1.5 rounded-md">Established pathway</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold text-brand-900">8-4-4 Curriculum</h3>
                 <p class="mt-3 text-slate-600 leading-7">A strong academic foundation with subject depth, structured preparation, and guidance through key secondary school milestones.</p>
@@ -144,24 +144,24 @@
                 <a href="{% url 'academics_844' %}" class="btn btn-outline mt-7">Explore 8-4-4</a>
             </article>
 
-            <article class="surface-card surface-card-hover p-7 reveal-on-scroll stagger-2 border-l-4 !border-l-maroon-800">
+            <article class="surface-card surface-card-hover p-7 reveal-on-scroll stagger-2">
 
                 <div class="flex items-center justify-between gap-4 mb-6">
                     <div class="icon-badge !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-maroon-800 bg-maroon-100 px-3 py-1.5 rounded-full">CBE pathway</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-maroon-800 bg-maroon-100 px-3 py-1.5 rounded-md">CBE pathway</span>
                 </div>
                 <h3 class="font-display text-2xl font-bold text-brand-900">Senior School (2-6-3-3-3)</h3>
                 <p class="mt-3 text-slate-600 leading-7">Competency-based education that develops skills, creativity, and readiness through practical learning experiences.</p>
                 <div class="mt-6 grid grid-cols-3 gap-3">
-                    <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-center">
+                    <div class="rounded-lg bg-brand-50 border border-brand-100 p-4 text-center">
                         <p class="font-display text-2xl font-bold text-brand-800">10</p>
                         <p class="text-xs text-slate-500 mt-1">Grade</p>
                     </div>
-                    <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-center">
+                    <div class="rounded-lg bg-brand-50 border border-brand-100 p-4 text-center">
                         <p class="font-display text-2xl font-bold text-brand-800">11</p>
                         <p class="text-xs text-slate-500 mt-1">Grade</p>
                     </div>
-                    <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4 text-center">
+                    <div class="rounded-lg bg-brand-50 border border-brand-100 p-4 text-center">
                         <p class="font-display text-2xl font-bold text-brand-800">12</p>
                         <p class="text-xs text-slate-500 mt-1">Grade</p>
                     </div>
@@ -208,16 +208,16 @@
 <!-- CTA BANNER -->
 <section class="py-8 sm:py-12">
     <div class="page-shell">
-        <div class="section-deep rounded-xl p-8 sm:p-10 lg:p-12" data-reveal="fade">
+        <div class="section-deep rounded-lg p-8 sm:p-10 lg:p-12" data-reveal="fade">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
                 <div class="max-w-2xl">
                     <p class="eyebrow">Admissions</p>
-                    <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Ready to join the Busiada community?</h2>
-                    <p class="mt-4 text-slate-600 leading-8 text-lg">Learn about our admission process, requirements, and how to give your daughter a strong foundation for the future.</p>
+                    <h2 class="font-display mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">Ready to join the Busiada community?</h2>
+                    <p class="mt-4 text-white/80 leading-8 text-lg">Learn about our admission process, requirements, and how to give your daughter a strong foundation for the future.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-4 lg:flex-shrink-0">
-                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn btn-primary">Start Admission</a>
-                    <a href="{% url 'contact_page' %}" class="btn btn-secondary">Talk to Us</a>
+                    <a href="{% url 'site_page' slug='admission-process' %}" class="btn bg-white !text-brand-900 hover:bg-brand-50">Start Admission</a>
+                    <a href="{% url 'contact_page' %}" class="btn border border-white/40 !text-white hover:bg-white/10">Talk to Us</a>
                 </div>
             </div>
         </div>
