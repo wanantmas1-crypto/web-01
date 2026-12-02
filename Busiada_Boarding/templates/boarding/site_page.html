@@ -6,7 +6,7 @@
 
 {% block page_content %}
     {% if featured_image_url %}
-    <figure class="dynamic-hero-figure dynamic-panel reveal-on-scroll mb-4 overflow-hidden border border-slate-200 bg-slate-50 shadow-sm section-shell" style="border-radius:1.35rem; box-shadow:0 24px 70px rgba(15,23,42,.12);">
+    <figure class="dynamic-hero-figure dynamic-panel reveal-on-scroll mb-4 overflow-hidden border border-slate-200 bg-slate-50 shadow-sm section-shell" style="border-radius:1.35rem; box-shadow: 0 8px 24px -12px rgba(15, 23, 42, .1);">
         <img
             src="{{ featured_image_url }}"
             {% if featured_image_srcset %}srcset="{{ featured_image_srcset }}"{% endif %}
@@ -375,7 +375,7 @@
             overflow: hidden;
             transition: transform .3s ease, box-shadow .3s ease;
         }
-        .video-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15,23,42,0.08); }
+        .video-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px -12px rgba(15, 23, 42, .1); }
         .video-card__media {
             position: relative;
             overflow: hidden;
