@@ -44,14 +44,32 @@
     }
 
     .dynamic-page-hero {
-        border-bottom: 1px solid rgba(148, 163, 184, .2);
-        background: #fff;
+        background: #1E5FA3;
+        color: #fff;
+        text-align: center;
+        padding: clamp(3rem, 7vw, 5rem) 1.25rem;
     }
 
     .dynamic-page-has-video .dynamic-page-hero {
         color: #fff;
         background: rgba(6, 19, 32, .72);
-        border-bottom-color: rgba(255, 255, 255, .18);
+    }
+
+    .dynamic-page-title {
+        margin: 0 0 .75rem;
+        color: #fff;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: -.03em;
+        line-height: 1.15;
+    }
+
+    .dynamic-page-subtitle {
+        max-width: 42rem;
+        margin: 0 auto;
+        color: rgba(255, 255, 255, .88);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.7;
     }
 
     .dynamic-page-has-video .dynamic-page-title,
@@ -106,14 +124,12 @@
 
     <div class="dynamic-page-inner container-fluid px-0">
         {% block page_header %}
-        <header class="dynamic-page-hero container-fluid px-3 px-md-4 px-xl-5 py-4 py-lg-5 reveal-on-scroll">
-            <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-end justify-content-between gap-3 w-100">
-                <div class="min-w-0">
-                    <h1 class="dynamic-page-title mb-2 text-3xl md:text-5xl font-bold tracking-tight text-brand-900">{% block page_title %}{% endblock %}</h1>
-                    <p class="dynamic-page-subtitle mb-0 text-sm md:text-base text-slate-500">{% block page_subtitle %}{% endblock %}</p>
-                </div>
+        <header class="dynamic-page-hero reveal-on-scroll">
+            <div class="page-shell">
+                <h1 class="dynamic-page-title">{% block page_title %}{% endblock %}</h1>
+                <p class="dynamic-page-subtitle">{% block page_subtitle %}{% endblock %}</p>
                 {% if page.category %}
-                <span class="badge rounded-pill text-bg-light px-3 py-2 text-slate-700">{{ page.category }}</span>
+                <p class="mt-4 inline-flex items-center rounded-md border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-white/90">{{ page.category }}</p>
                 {% endif %}
             </div>
         </header>

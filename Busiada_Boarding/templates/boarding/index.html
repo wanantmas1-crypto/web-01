@@ -17,7 +17,7 @@
             <div class="absolute inset-0 bg-brand-100"></div>
         {% endif %}
         <!-- Higher overlay on left for text readability, fades to reveal image on right -->
-        <div class="absolute inset-0 bg-white/75 sm:bg-white/70 lg:bg-white/60"></div>
+        <div class="absolute inset-0 bg-white/45 sm:bg-white/35 lg:bg-white/25"></div>
     </div>
 
     <div class="relative page-shell py-16 lg:py-24">
@@ -52,18 +52,18 @@
             <h2 class="font-display mt-3 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">A foundation built on care and excellence</h2>
         </div>
         <div class="grid gap-5 md:grid-cols-3">
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1">
-                <div class="icon-badge mb-4 !bg-brand-100 !text-brand-800 !border-brand-200"><i data-lucide="shield-check"></i></div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1 !bg-brand-50 !border-black/5">
+                <div class="icon-badge mb-4 !bg-white !text-brand-800 !border-brand-200"><i data-lucide="shield-check"></i></div>
                 <h3 class="font-display text-xl font-bold text-brand-900">Safe &amp; Caring Home</h3>
                 <p class="mt-2 text-slate-600 leading-7">A secure boarding environment where every learner feels supported, known, and at home.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2">
-                <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2 !bg-maroon-100 !border-black/5">
+                <div class="icon-badge mb-4 !bg-white !text-maroon-800 !border-maroon-100"><i data-lucide="graduation-cap"></i></div>
                 <h3 class="font-display text-xl font-bold text-brand-900">Academic Excellence</h3>
                 <p class="mt-2 text-slate-600 leading-7">Strong teaching, structured pathways, and a culture that encourages curiosity and achievement.</p>
             </div>
-            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3">
-                <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="sparkles"></i></div>
+            <div class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3 !bg-tie-100 !border-black/5">
+                <div class="icon-badge mb-4 !bg-white !text-tie-700 !border-tie-100"><i data-lucide="sparkles"></i></div>
                 <h3 class="font-display text-xl font-bold text-brand-900">Character &amp; Confidence</h3>
                 <p class="mt-2 text-slate-600 leading-7">We nurture well-rounded young women ready to lead with compassion, purpose, and resilience.</p>
             </div>
@@ -181,22 +181,22 @@
             <p class="mt-4 text-lg text-slate-600 leading-8">Beyond academics, we support wellbeing, talent, leadership, and community.</p>
         </div>
         <div class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            <a href="{% url 'boarding' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1 block">
+            <a href="{% url 'boarding' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-1 block !bg-brand-50 !border-black/5">
                 <div class="icon-badge mb-4"><i data-lucide="home"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Boarding</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">A safe, structured, and caring home away from home.</p>
             </a>
-            <a href="{% url 'site_page' slug='games-sports' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2 block">
+            <a href="{% url 'site_page' slug='games-sports' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-2 block !bg-white !border-black/5">
                 <div class="icon-badge mb-4 !bg-maroon-100 !text-maroon-800 !border-maroon-100"><i data-lucide="trophy"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Games &amp; Sports</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Teamwork, discipline, and healthy competition.</p>
             </a>
-            <a href="{% url 'site_page' slug='clubs-societies' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3 block">
+            <a href="{% url 'site_page' slug='clubs-societies' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-3 block !bg-brand-50 !border-black/5">
                 <div class="icon-badge mb-4 !bg-tie-100 !text-tie-700 !border-tie-100"><i data-lucide="users-round"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Clubs &amp; Societies</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Spaces to explore interests and build leadership.</p>
             </a>
-            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-4 block">
+            <a href="{% url 'site_page' slug='guiding-and-counselling' %}" class="surface-card surface-card-hover p-6 reveal-on-scroll stagger-4 block !bg-white !border-black/5">
                 <div class="icon-badge mb-4"><i data-lucide="heart-handshake"></i></div>
                 <h3 class="font-display text-lg font-bold text-brand-900">Guidance &amp; Care</h3>
                 <p class="mt-2 text-sm text-slate-600 leading-7">Pastoral support for every learner's wellbeing.</p>
