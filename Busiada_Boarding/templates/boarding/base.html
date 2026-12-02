@@ -90,6 +90,9 @@
             padding-top: var(--nav-height);
             text-rendering: optimizeLegibility;
             -webkit-font-smoothing: antialiased;
+            hyphens: none;
+            -webkit-hyphens: none;
+            -ms-hyphens: none;
         }
         img { max-width: 100%; height: auto; }
         a { color: inherit; }
@@ -558,10 +561,10 @@
     </main>
 
     <footer class="site-footer mt-auto">
-        <div class="relative page-shell py-8 sm:py-10 lg:py-16">
-            <div class="grid gap-6 sm:gap-8 md:grid-cols-2 xl:grid-cols-4">
+        <div class="relative page-shell py-3 sm:py-10 lg:py-16">
+            <div class="grid gap-2 sm:gap-8 md:grid-cols-2 xl:grid-cols-4">
                 <div class="xl:col-span-1">
-                    <div class="flex items-center gap-3 mb-3 sm:mb-5">
+                    <div class="hidden sm:flex items-center gap-3 mb-3 sm:mb-5">
                         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center font-display font-extrabold text-lg">B</div>
                         <div>
                             <p class="font-display font-bold text-base sm:text-lg leading-tight">Busiada Girls</p>
@@ -569,7 +572,7 @@
                         </div>
                     </div>
                     <p class="hidden sm:block text-sm leading-7 text-white/75 max-w-sm">Nurturing confident, compassionate leaders through excellent education, strong pastoral care, and opportunities for every learner to thrive.</p>
-                    <div class="flex flex-wrap gap-2.5 sm:gap-3 mt-4 sm:mt-6" aria-label="Social media">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-3 mt-0 sm:mt-6" aria-label="Social media">
                         <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
                         </a>
@@ -610,18 +613,18 @@
                     </ul>
                 </div>
 
-                <div>
-                    <h2 class="font-display font-semibold text-sm sm:text-base mb-3 sm:mb-4">Contact</h2>
-                    <ul class="space-y-2.5 sm:space-y-4 text-sm text-white/78">
+                <div class="sm:col-span-1">
+                    <h2 class="hidden sm:block font-display font-semibold text-sm sm:text-base mb-3 sm:mb-4">Contact</h2>
+                    <ul class="flex flex-col sm:block items-center sm:items-start gap-1.5 sm:space-y-4 text-sm text-white/78 m-0 p-0 list-none">
                         <li class="hidden sm:flex gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-brand-300 flex-shrink-0 mt-0.5"></i><span>P.O. Box 35-50404, Bumala,<br>Busia County, Kenya</span></li>
-                        <li class="flex gap-3 items-center sm:items-start"><i data-lucide="phone" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-300 flex-shrink-0 sm:mt-0.5"></i><a href="tel:+2547000006758" class="footer-link">+254 700 000 6758</a></li>
-                        <li class="flex gap-3 items-center sm:items-start"><i data-lucide="mail" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-300 flex-shrink-0 sm:mt-0.5"></i><a href="mailto:info@busiadagirls.ac.ke" class="footer-link break-all">info@busiadagirls.ac.ke</a></li>
+                        <li class="flex gap-2 sm:gap-3 items-center sm:items-start"><i data-lucide="phone" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-300 flex-shrink-0 sm:mt-0.5"></i><a href="tel:+2547000006758" class="footer-link text-[13px] sm:text-sm">+254 700 000 6758</a></li>
+                        <li class="flex gap-2 sm:gap-3 items-center sm:items-start"><i data-lucide="mail" class="w-4 h-4 sm:w-5 sm:h-5 text-brand-300 flex-shrink-0 sm:mt-0.5"></i><a href="mailto:info@busiadagirls.ac.ke" class="footer-link text-[13px] sm:text-sm break-all">info@busiadagirls.ac.ke</a></li>
                     </ul>
                     <a href="{% url 'contact_page' %}" class="hidden sm:inline-flex btn btn-primary mt-6 !py-2.5 !px-5 !text-sm">Get in Touch</a>
                 </div>
             </div>
 
-            <div class="mt-6 sm:mt-10 lg:mt-12 pt-4 sm:pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-2 sm:gap-3 items-center justify-between text-xs sm:text-sm text-white/55 text-center sm:text-left">
+            <div class="hidden sm:flex mt-6 sm:mt-10 lg:mt-12 pt-4 sm:pt-6 border-t border-white/10 flex-col sm:flex-row gap-2 sm:gap-3 items-center justify-between text-xs sm:text-sm text-white/55 text-center sm:text-left">
                 <p>&copy; {% now "Y" %} Busiada Girls Senior School. All rights reserved.</p>
                 <p class="hidden sm:block">Vindex Hub</p>
             </div>
